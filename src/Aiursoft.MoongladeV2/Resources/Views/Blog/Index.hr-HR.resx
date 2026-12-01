@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="All tags" xml:space="preserve">
+      <data name="All Posts" xml:space="preserve">
+    <value>Svi postovi</value>
+  </data>
+  <data name="All tags" xml:space="preserve">
     <value>Sve oznake</value>
   </data>
   <data name="Archive" xml:space="preserve">
@@ -62,6 +65,9 @@
   </data>
   <data name="Sort posts" xml:space="preserve">
     <value>Poredaj objave</value>
+  </data>
+  <data name="Tag" xml:space="preserve">
+    <value>Oznaka</value>
   </data>
   <data name="Tags" xml:space="preserve">
     <value>Oznake</value>
