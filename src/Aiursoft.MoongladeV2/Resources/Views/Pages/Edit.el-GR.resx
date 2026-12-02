@@ -24,6 +24,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Ακύρωση</value>
   </data>
+  <data name="Create Custom Page" xml:space="preserve">
+    <value>Δημιουργία προσαρμοσμένης σελίδας</value>
+  </data>
+  <data name="Edit Custom Page" xml:space="preserve">
+    <value>Επεξεργασία προσαρμοσμένης σελίδας</value>
+  </data>
   <data name="HTML content" xml:space="preserve">
     <value>Περιεχόμενο HTML</value>
   </data>

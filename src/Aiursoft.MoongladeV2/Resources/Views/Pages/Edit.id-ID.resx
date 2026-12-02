@@ -24,6 +24,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Batal</value>
   </data>
+  <data name="Create Custom Page" xml:space="preserve">
+    <value>Buat Halaman Kustom</value>
+  </data>
+  <data name="Edit Custom Page" xml:space="preserve">
+    <value>Sunting Halaman Kustom</value>
+  </data>
   <data name="HTML content" xml:space="preserve">
     <value>Konten HTML</value>
   </data>

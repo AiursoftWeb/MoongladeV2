@@ -24,6 +24,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Cancelar</value>
   </data>
+  <data name="Create Custom Page" xml:space="preserve">
+    <value>Criar Página Personalizada</value>
+  </data>
+  <data name="Edit Custom Page" xml:space="preserve">
+    <value>Editar Página Personalizada</value>
+  </data>
   <data name="HTML content" xml:space="preserve">
     <value>Conteúdo HTML</value>
   </data>

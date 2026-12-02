@@ -24,6 +24,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Avbryt</value>
   </data>
+  <data name="Create Custom Page" xml:space="preserve">
+    <value>Skapa anpassad sida</value>
+  </data>
+  <data name="Edit Custom Page" xml:space="preserve">
+    <value>Redigera anpassad sida</value>
+  </data>
   <data name="HTML content" xml:space="preserve">
     <value>HTML-innehåll</value>
   </data>

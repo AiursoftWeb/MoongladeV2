@@ -24,6 +24,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>キャンセル</value>
   </data>
+  <data name="Create Custom Page" xml:space="preserve">
+    <value>カスタムページを作成</value>
+  </data>
+  <data name="Edit Custom Page" xml:space="preserve">
+    <value>カスタムページを編集</value>
+  </data>
   <data name="HTML content" xml:space="preserve">
     <value>HTMLコンテンツ</value>
   </data>

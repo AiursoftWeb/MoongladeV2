@@ -24,6 +24,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>रद्द करें</value>
   </data>
+  <data name="Create Custom Page" xml:space="preserve">
+    <value>कस्टम पेज बनाएं</value>
+  </data>
+  <data name="Edit Custom Page" xml:space="preserve">
+    <value>कस्टम पेज संपादित करें</value>
+  </data>
   <data name="HTML content" xml:space="preserve">
     <value>HTML सामग्री</value>
   </data>
