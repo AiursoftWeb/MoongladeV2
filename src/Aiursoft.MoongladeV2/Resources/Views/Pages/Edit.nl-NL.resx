@@ -24,6 +24,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Annuleren</value>
   </data>
+  <data name="Create Custom Page" xml:space="preserve">
+    <value>Aangepaste pagina maken</value>
+  </data>
+  <data name="Edit Custom Page" xml:space="preserve">
+    <value>Aangepaste pagina bewerken</value>
+  </data>
   <data name="HTML content" xml:space="preserve">
     <value>HTML-inhoud</value>
   </data>

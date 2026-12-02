@@ -24,6 +24,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Peruuta</value>
   </data>
+  <data name="Create Custom Page" xml:space="preserve">
+    <value>Luo mukautettu sivu</value>
+  </data>
+  <data name="Edit Custom Page" xml:space="preserve">
+    <value>Muokkaa mukautettua sivua</value>
+  </data>
   <data name="HTML content" xml:space="preserve">
     <value>HTML-sisältö</value>
   </data>

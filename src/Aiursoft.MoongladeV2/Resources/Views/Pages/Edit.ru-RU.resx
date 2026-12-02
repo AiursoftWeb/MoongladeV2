@@ -24,6 +24,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Отмена</value>
   </data>
+  <data name="Create Custom Page" xml:space="preserve">
+    <value>Создать пользовательскую страницу</value>
+  </data>
+  <data name="Edit Custom Page" xml:space="preserve">
+    <value>Редактировать пользовательскую страницу</value>
+  </data>
   <data name="HTML content" xml:space="preserve">
     <value>HTML-контент</value>
   </data>

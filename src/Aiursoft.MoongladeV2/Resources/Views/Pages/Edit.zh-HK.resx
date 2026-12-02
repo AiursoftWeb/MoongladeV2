@@ -24,6 +24,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>取消</value>
   </data>
+  <data name="Create Custom Page" xml:space="preserve">
+    <value>建立自訂頁面</value>
+  </data>
+  <data name="Edit Custom Page" xml:space="preserve">
+    <value>編輯自訂頁面</value>
+  </data>
   <data name="HTML content" xml:space="preserve">
     <value>HTML 內容</value>
   </data>

@@ -24,6 +24,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>ยกเลิก</value>
   </data>
+  <data name="Create Custom Page" xml:space="preserve">
+    <value>สร้างหน้ากำหนดเอง</value>
+  </data>
+  <data name="Edit Custom Page" xml:space="preserve">
+    <value>แก้ไขหน้าแบบกำหนดเอง</value>
+  </data>
   <data name="HTML content" xml:space="preserve">
     <value>เนื้อหา HTML</value>
   </data>
