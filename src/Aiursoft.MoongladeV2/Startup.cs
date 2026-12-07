@@ -4,6 +4,7 @@ using Aiursoft.Scanner;
 using Aiursoft.MoongladeV2.Configuration;
 using Aiursoft.WebTools.Abstractions.Models;
 using Aiursoft.WebTools;
+using Aiursoft.WebTools.OfficialPlugins;
 using Aiursoft.MoongladeV2.InMemory;
 using Aiursoft.MoongladeV2.MySql;
 using Aiursoft.MoongladeV2.Services.Authentication;
@@ -32,6 +33,18 @@ public class Startup : IWebStartup
         // AppSettings.
         services.Configure<AppSettings>(configuration.GetSection("AppSettings"));
         services.Configure<ViewCountOptions>(configuration.GetSection("ViewCount"));
+        services.Configure<HandleRobotsOptions>(options =>
+        {
+            options.SitemapUrl ??= "/sitemap.xml";
+            options.ExtraDisallowPaths.Add("/Admin/");
+            options.ExtraDisallowPaths.Add("/Comments/");
+            options.ExtraDisallowPaths.Add("/Home");
+            options.ExtraDisallowPaths.Add("/Pages/");
+            options.ExtraDisallowPaths.Add("/page/preview/");
+            options.ExtraDisallowPaths.Add("/search");
+            options.ExtraDisallowPaths.Add("/share/");
+            options.ExtraDisallowPaths.Add("/contract/");
+        });
 
         // Relational database
         var (connectionString, dbType, allowCache) = configuration.GetDbSettings();
