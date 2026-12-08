@@ -56,4 +56,15 @@ public class MoongladeV2ServiceTests
         StringAssert.Contains(html, "<table>");
         StringAssert.Contains(html, "<th>Header 1</th>");
     }
+
+    [TestMethod]
+    public void ConvertMarkdownToHtml_Images_AddsLazyLoadingAndAsyncDecoding()
+    {
+        var markdown = "![Screenshot](/images/demo.png)";
+        var html = _service.ConvertMarkdownToHtml(markdown);
+
+        StringAssert.Contains(html, "loading=\"lazy\"");
+        StringAssert.Contains(html, "decoding=\"async\"");
+        StringAssert.Contains(html, "src=\"/images/demo.png\"");
+    }
 }

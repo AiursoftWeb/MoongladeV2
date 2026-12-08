@@ -9,4 +9,5 @@ public class PageViewModel : UiStackLayoutViewModel
     public required string SanitizedHtmlContent { get; init; }
     public required string CssContent { get; init; }
     public bool IsPreview { get; init; }
+    public SocialMetaViewModel? SocialMeta { get; set; }
 }

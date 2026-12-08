@@ -1,18 +1,27 @@
+using System.Globalization;
 using Aiursoft.MoongladeV2.Authorization;
+using Aiursoft.MoongladeV2.Configuration;
 using Aiursoft.MoongladeV2.Entities;
 using Aiursoft.MoongladeV2.Models.CustomPageViewModels;
 using Aiursoft.MoongladeV2.Services;
+using Aiursoft.UiStack.Layout;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
+using Aiursoft.WebTools.OfficialPlugins;
 using Ganss.Xss;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 
 namespace Aiursoft.MoongladeV2.Controllers;
 
 [LimitPerMin]
-public class PagesController(TemplateDbContext context, HtmlSanitizer htmlSanitizer) : Controller
+public class PagesController(
+    TemplateDbContext context,
+    HtmlSanitizer htmlSanitizer,
+    GlobalSettingsService globalSettingsService,
+    IOptions<HandleRobotsOptions> robotsOptions) : Controller
 {
     [HttpGet("/page/{slug}")]
     [AllowAnonymous]
@@ -21,7 +30,15 @@ public class PagesController(TemplateDbContext context, HtmlSanitizer htmlSaniti
         var normalizedSlug = slug.Trim().ToLowerInvariant();
         var page = await context.CustomPages.AsNoTracking()
             .FirstOrDefaultAsync(p => p.Slug == normalizedSlug && p.IsPublished);
-        return page == null ? NotFound() : RenderPage(page, false);
+        if (page == null) return NotFound();
+
+        var lastMod = page.UpdatedAt is { } updated && updated > page.CreatedAt ? updated : page.CreatedAt;
+        if (TryHandleConditionalGet(lastMod))
+        {
+            return StatusCode(StatusCodes.Status304NotModified);
+        }
+
+        return await RenderPageAsync(page, isPreview: false);
     }
 
     [HttpGet("/page/preview/{id:guid}")]
@@ -29,7 +46,7 @@ public class PagesController(TemplateDbContext context, HtmlSanitizer htmlSaniti
     public async Task<IActionResult> Preview([FromRoute] Guid id)
     {
         var page = await context.CustomPages.AsNoTracking().FirstOrDefaultAsync(p => p.Id == id);
-        return page == null ? NotFound() : RenderPage(page, true);
+        return page == null ? NotFound() : await RenderPageAsync(page, isPreview: true);
     }
 
     [HttpGet]
@@ -152,17 +169,110 @@ public class PagesController(TemplateDbContext context, HtmlSanitizer htmlSaniti
         return RedirectToAction(nameof(Index));
     }
 
-    private IActionResult RenderPage(CustomPage page, bool isPreview)
+    private async Task<IActionResult> RenderPageAsync(CustomPage page, bool isPreview)
     {
-        ViewBag.MetaDescription = page.MetaDescription;
+        var sanitizedHtml = htmlSanitizer.Sanitize(page.HtmlContent);
+        var description = !string.IsNullOrWhiteSpace(page.MetaDescription)
+            ? SeoMetadataExtractor.FitToSeoLimit(page.MetaDescription)
+            : SeoMetadataExtractor.ExtractDescriptionFromHtml(sanitizedHtml);
+        if (string.IsNullOrWhiteSpace(description))
+        {
+            description = SeoMetadataExtractor.TruncateAtWordBoundary(page.Title);
+        }
+
+        UiStackSeoViewModel seo;
+        Models.SocialMetaViewModel? socialMeta = null;
+
+        if (isPreview)
+        {
+            seo = new UiStackSeoViewModel
+            {
+                Description = description,
+                Robots = "noindex, nofollow"
+            };
+        }
+        else
+        {
+            var baseUrl = SeoMetadataExtractor.GetPublicBaseUrl(Request);
+            var projectName = await globalSettingsService.GetSettingValueAsync(SettingsMap.ProjectName);
+            var resolvedProject = string.IsNullOrWhiteSpace(projectName) ? "MoongladeV2" : projectName.Trim();
+            var logoUrl = await globalSettingsService.GetLogoUrlAsync();
+            var canonicalUrl = $"{baseUrl}/page/{Uri.EscapeDataString(page.Slug)}";
+
+            seo = new UiStackSeoViewModel
+            {
+                Description = description,
+                CanonicalUrl = canonicalUrl,
+                Robots = robotsOptions.Value.DisallowAll ? "noindex, nofollow" : null,
+                JsonLdScripts =
+                [
+                    BlogStructuredDataBuilder.BuildWebPageJsonLd(
+                        baseUrl, canonicalUrl, page.Title, description, resolvedProject, page.CreatedAt, page.UpdatedAt ?? page.CreatedAt),
+                    BlogStructuredDataBuilder.BuildBreadcrumbListJsonLd(
+                    [
+                        (resolvedProject, $"{baseUrl}/"),
+                        (page.Title, canonicalUrl)
+                    ])
+                ]
+            };
+            socialMeta = SeoMetadataExtractor.BuildSocialMeta(
+                type: "website",
+                title: page.Title,
+                description: description,
+                url: canonicalUrl,
+                siteName: resolvedProject,
+                heroImageUrl: null,
+                renderedHtml: sanitizedHtml,
+                configuredLogoUrl: logoUrl,
+                baseUrl: baseUrl);
+        }
+
+        ViewBag.MetaDescription = description;
         return this.SimpleView(new PageViewModel
         {
             PageTitle = page.Title,
             Title = page.Title,
-            MetaDescription = page.MetaDescription,
-            SanitizedHtmlContent = htmlSanitizer.Sanitize(page.HtmlContent),
+            MetaDescription = description,
+            SanitizedHtmlContent = sanitizedHtml,
             CssContent = page.CssContent.Replace("<", "\\3C ", StringComparison.Ordinal),
-            IsPreview = isPreview
+            IsPreview = isPreview,
+            Seo = seo,
+            SocialMeta = socialMeta
         }, nameof(ViewPage));
+    }
+
+    private bool TryHandleConditionalGet(DateTime lastModifiedUtc)
+    {
+        if (lastModifiedUtc <= DateTime.MinValue)
+        {
+            return false;
+        }
+
+        var utc = lastModifiedUtc.Kind == DateTimeKind.Utc ? lastModifiedUtc : lastModifiedUtc.ToUniversalTime();
+        var truncated = new DateTime(utc.Year, utc.Month, utc.Day, utc.Hour, utc.Minute, utc.Second, DateTimeKind.Utc);
+        Response.Headers.LastModified = truncated.ToString("R", CultureInfo.InvariantCulture);
+
+        if (User.Identity?.IsAuthenticated == true)
+        {
+            return false;
+        }
+
+        if (!HttpMethods.IsGet(Request.Method) && !HttpMethods.IsHead(Request.Method))
+        {
+            return false;
+        }
+
+        if (Request.Headers.TryGetValue("If-Modified-Since", out var imsValues) &&
+            DateTimeOffset.TryParse(
+                imsValues.ToString(),
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal,
+                out var since) &&
+            truncated <= since.UtcDateTime)
+        {
+            return true;
+        }
+
+        return false;
     }
 }

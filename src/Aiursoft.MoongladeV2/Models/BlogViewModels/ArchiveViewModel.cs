@@ -11,6 +11,7 @@ public class ArchiveViewModel : UiStackLayoutViewModel
 
     public int TotalPosts { get; set; }
     public IReadOnlyList<ArchiveMonthViewModel> Months { get; set; } = [];
+    public SocialMetaViewModel? SocialMeta { get; set; }
 }
 
 public class ArchiveMonthViewModel

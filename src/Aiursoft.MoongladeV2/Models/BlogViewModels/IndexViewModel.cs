@@ -6,7 +6,7 @@ public class IndexViewModel : UiStackLayoutViewModel
 {
     public IndexViewModel()
     {
-        PageTitle = "Home";
+        PageTitle = "Latest Posts";
     }
 
     public IReadOnlyList<BlogPostSummaryViewModel> Posts { get; set; } = [];
@@ -19,4 +19,5 @@ public class IndexViewModel : UiStackLayoutViewModel
     public string? CurrentTag { get; set; }
     public bool UsedAiSearch { get; set; }
     public bool RateLimited { get; set; }
+    public SocialMetaViewModel? SocialMeta { get; set; }
 }

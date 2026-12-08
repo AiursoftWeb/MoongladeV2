@@ -67,7 +67,7 @@
             @if (!string.IsNullOrWhiteSpace(Model.HeroImageUrl))
             {
                 <div class="post-hero-image-container text-center mb-3">
-                    <img src="@Model.HeroImageUrl" alt="@Model.Title" class="post-hero-image img-fluid rounded-3 shadow-sm" loading="lazy" />
+                    <img src="@Model.HeroImageUrl" alt="@Model.Title" class="post-hero-image img-fluid rounded-3 shadow-sm" fetchpriority="high" decoding="async" />
                 </div>
             }
 
@@ -294,8 +294,7 @@
 
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section styles {
-    <link rel="canonical" href="@ViewBag.CanonicalUrl" />
-    <meta property="og:url" content="@ViewBag.CanonicalUrl" />
+    <partial name="_SocialMeta" model="Model.SocialMeta" />
     <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/rss" />
     <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="/atom" />
     <link rel="stylesheet" href="~/node_modules/@@fontsource/cascadia-code/index.css" asp-append-version="true" />
