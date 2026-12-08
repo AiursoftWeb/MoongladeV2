@@ -25,4 +25,5 @@ public class PostViewModel : UiStackLayoutViewModel
     public bool AllowAnonymousComments { get; set; }
     public string CaptchaImageBase64 { get; set; } = string.Empty;
     public string CaptchaToken { get; set; } = string.Empty;
+    public SocialMetaViewModel? SocialMeta { get; set; }
 }

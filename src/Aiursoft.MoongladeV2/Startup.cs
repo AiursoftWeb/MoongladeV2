@@ -118,6 +118,10 @@ public class Startup : IWebStartup
         var generateAbstractsJob = services.RegisterBackgroundJob<Services.BackgroundJobs.GenerateAbstractDocumentsJob>();
         services.RegisterScheduledTask(registration: generateAbstractsJob, period: TimeSpan.FromMinutes(30), startDelay: TimeSpan.FromMinutes(5));
 
+        // AI: SEO metadata generation — generates concise search-engine meta descriptions
+        var generateSeoMetadataJob = services.RegisterBackgroundJob<Services.BackgroundJobs.GenerateSeoMetadataJob>();
+        services.RegisterScheduledTask(registration: generateSeoMetadataJob, period: TimeSpan.FromMinutes(30), startDelay: TimeSpan.FromMinutes(6));
+
         // AI: cleanup stale/orphaned abstract rows
         var cleanupAbstractsJob = services.RegisterBackgroundJob<Services.BackgroundJobs.CleanupAbstractDocumentsJob>();
         services.RegisterScheduledTask(registration: cleanupAbstractsJob, period: TimeSpan.FromHours(6), startDelay: TimeSpan.FromMinutes(20));
@@ -151,6 +155,8 @@ public class Startup : IWebStartup
             var sanitizer = new HtmlSanitizer();
             sanitizer.AllowedTags.Add("br");
             sanitizer.AllowedAttributes.Add("class");
+            sanitizer.AllowedAttributes.Add("loading");
+            sanitizer.AllowedAttributes.Add("decoding");
             return sanitizer;
         });
     }

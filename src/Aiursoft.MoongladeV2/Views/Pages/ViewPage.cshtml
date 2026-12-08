@@ -16,7 +16,7 @@
 
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section styles {
-    <meta name="description" content="@Model.MetaDescription" />
+    <partial name="_SocialMeta" model="Model.SocialMeta" />
     @if (!string.IsNullOrWhiteSpace(Model.CssContent))
     {
         <style>@Html.Raw(Model.CssContent)</style>

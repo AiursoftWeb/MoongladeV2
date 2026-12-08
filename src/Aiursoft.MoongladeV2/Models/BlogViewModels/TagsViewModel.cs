@@ -10,4 +10,5 @@ public class TagsViewModel : UiStackLayoutViewModel
     }
 
     public IReadOnlyList<TagCountViewModel> Tags { get; set; } = [];
+    public SocialMetaViewModel? SocialMeta { get; set; }
 }

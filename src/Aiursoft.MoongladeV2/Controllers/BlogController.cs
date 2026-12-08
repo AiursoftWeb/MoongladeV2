@@ -1,12 +1,15 @@
 using System.Globalization;
 using Aiursoft.MoongladeV2.Configuration;
 using Aiursoft.MoongladeV2.Entities;
-
+using Aiursoft.MoongladeV2.Models;
 using Aiursoft.MoongladeV2.Models.BlogViewModels;
 using Aiursoft.MoongladeV2.Services;
+using Aiursoft.UiStack.Layout;
 using Aiursoft.WebTools.Attributes;
+using Aiursoft.WebTools.OfficialPlugins;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 
 namespace Aiursoft.MoongladeV2.Controllers;
 
@@ -19,7 +22,8 @@ public class BlogController(
     SearchRateLimiter rateLimiter,
     GlobalSettingsService globalSettingsService,
     CommentCaptchaService commentCaptchaService,
-    ViewCountService viewCountService) : Controller
+    ViewCountService viewCountService,
+    IOptions<HandleRobotsOptions> robotsOptions) : Controller
 {
     private const int PageSize = 10;
 
@@ -38,25 +42,66 @@ public class BlogController(
     [HttpGet("/tags")]
     public async Task<IActionResult> Tags()
     {
-        var rawTags = await dbContext.MarkdownDocuments
+        var rawDocs = await dbContext.MarkdownDocuments
             .AsNoTracking()
             .Where(d => d.IsPublic && d.Tags != null)
-            .Select(d => d.Tags!)
+            .Select(d => new { d.Tags, d.CreationTime, d.UpdatedAt })
             .ToListAsync();
+
+        var latestMod = rawDocs.Count > 0
+            ? rawDocs.Max(d => d.UpdatedAt > d.CreationTime ? d.UpdatedAt : d.CreationTime)
+            : (DateTime?)null;
+        if (TryHandleConditionalGet(latestMod))
+        {
+            return StatusCode(StatusCodes.Status304NotModified);
+        }
+
+        var tags = rawDocs
+            .SelectMany(d => BlogTagParser.ParseTags(d.Tags))
+            .GroupBy(tag => tag, StringComparer.OrdinalIgnoreCase)
+            .OrderByDescending(g => g.Count())
+            .ThenBy(g => g.Key, StringComparer.CurrentCulture)
+            .Select(g => new TagCountViewModel
+            {
+                Tag = g.Key,
+                Count = g.Count()
+            })
+            .ToArray();
+
+        var ctx = await GetSiteSeoContextAsync();
+        var canonicalUrl = $"{ctx.BaseUrl}/tags";
+        var description = SeoMetadataExtractor.FitToSeoLimit(
+            $"Explore {tags.Length} topics and tags published on {ctx.ProjectName}.");
 
         var model = new TagsViewModel
         {
-            Tags = rawTags
-                .SelectMany(BlogTagParser.ParseTags)
-                .GroupBy(tag => tag, StringComparer.OrdinalIgnoreCase)
-                .OrderByDescending(g => g.Count())
-                .ThenBy(g => g.Key, StringComparer.CurrentCulture)
-                .Select(g => new TagCountViewModel
-                {
-                    Tag = g.Key,
-                    Count = g.Count()
-                })
-                .ToArray()
+            Tags = tags,
+            Seo = new UiStackSeoViewModel
+            {
+                Description = description,
+                CanonicalUrl = canonicalUrl,
+                Robots = ctx.DisallowAll ? "noindex, nofollow" : null,
+                JsonLdScripts =
+                [
+                    BlogStructuredDataBuilder.BuildCollectionPageJsonLd(
+                        ctx.BaseUrl, canonicalUrl, $"Tags - {ctx.ProjectName}", description, ctx.ProjectName),
+                    BlogStructuredDataBuilder.BuildBreadcrumbListJsonLd(
+                    [
+                        (ctx.ProjectName, $"{ctx.BaseUrl}/"),
+                        ("Tags", canonicalUrl)
+                    ])
+                ]
+            },
+            SocialMeta = SeoMetadataExtractor.BuildSocialMeta(
+                type: "website",
+                title: $"Tags | {ctx.ProjectName}",
+                description: description,
+                url: canonicalUrl,
+                siteName: ctx.ProjectName,
+                heroImageUrl: null,
+                renderedHtml: null,
+                configuredLogoUrl: ctx.LogoUrl,
+                baseUrl: ctx.BaseUrl)
         };
         return this.SimpleView(model);
     }
@@ -75,6 +120,14 @@ public class BlogController(
             .Where(d => d.IsPublic)
             .OrderByDescending(d => d.CreationTime)
             .ToListAsync();
+
+        var latestMod = documents.Count > 0
+            ? documents.Max(d => d.UpdatedAt > d.CreationTime ? d.UpdatedAt : d.CreationTime)
+            : (DateTime?)null;
+        if (TryHandleConditionalGet(latestMod))
+        {
+            return StatusCode(StatusCodes.Status304NotModified);
+        }
 
         var (localizedTitles, _) = await localizationService.LoadLocalizedStringsAsync(documents);
         var localizedAbstracts = await localizationService.LoadLocalizedAbstractsAsync(documents);
@@ -105,10 +158,41 @@ public class BlogController(
             })
             .ToArray();
 
+        var ctx = await GetSiteSeoContextAsync();
+        var canonicalUrl = $"{ctx.BaseUrl}/archive";
+        var description = SeoMetadataExtractor.FitToSeoLimit(
+            $"Complete chronological archive of {documents.Count} posts published on {ctx.ProjectName}.");
+
         var model = new ArchiveViewModel
         {
             TotalPosts = documents.Count,
-            Months = months
+            Months = months,
+            Seo = new UiStackSeoViewModel
+            {
+                Description = description,
+                CanonicalUrl = canonicalUrl,
+                Robots = ctx.DisallowAll ? "noindex, nofollow" : null,
+                JsonLdScripts =
+                [
+                    BlogStructuredDataBuilder.BuildCollectionPageJsonLd(
+                        ctx.BaseUrl, canonicalUrl, $"Archive - {ctx.ProjectName}", description, ctx.ProjectName),
+                    BlogStructuredDataBuilder.BuildBreadcrumbListJsonLd(
+                    [
+                        (ctx.ProjectName, $"{ctx.BaseUrl}/"),
+                        ("Archive", canonicalUrl)
+                    ])
+                ]
+            },
+            SocialMeta = SeoMetadataExtractor.BuildSocialMeta(
+                type: "website",
+                title: $"Archive | {ctx.ProjectName}",
+                description: description,
+                url: canonicalUrl,
+                siteName: ctx.ProjectName,
+                heroImageUrl: null,
+                renderedHtml: null,
+                configuredLogoUrl: ctx.LogoUrl,
+                baseUrl: ctx.BaseUrl)
         };
         return this.SimpleView(model);
     }
@@ -165,6 +249,9 @@ public class BlogController(
         }
 
         var (localizedTitles, localizedContents) = await localizationService.LoadLocalizedStringsAsync([document]);
+        var (localizedMetaDescriptions, localizedTimestamps) = await localizationService.LoadLocalizedSeoAsync([document]);
+        var localizedAbstracts = await localizationService.LoadLocalizedAbstractsAsync([document]);
+
         var title = localizedTitles.TryGetValue(document.Id, out var localizedTitle)
             ? localizedTitle
             : document.Title ?? "Untitled";
@@ -181,34 +268,142 @@ public class BlogController(
             .OrderByDescending(c => c.CreatedAt)
             .ToListAsync();
 
+        var effectiveDocModified = document.UpdatedAt > document.CreationTime ? document.UpdatedAt : document.CreationTime;
+        var lastModified = effectiveDocModified;
+        if (localizedTimestamps.TryGetValue(document.Id, out var locAt) && locAt > lastModified)
+        {
+            lastModified = locAt;
+        }
+
+        foreach (var comment in comments)
+        {
+            if (comment.CreatedAt > lastModified)
+            {
+                lastModified = comment.CreatedAt;
+            }
+            foreach (var reply in comment.Replies)
+            {
+                if (reply.CreatedAt > lastModified)
+                {
+                    lastModified = reply.CreatedAt;
+                }
+            }
+        }
+
+        if (TryHandleConditionalGet(lastModified))
+        {
+            return StatusCode(StatusCodes.Status304NotModified);
+        }
+
         var showAuthorInfo = await globalSettingsService.GetBoolSettingAsync(SettingsMap.ShowAuthorInfo);
         var enableComments = await globalSettingsService.GetBoolSettingAsync(SettingsMap.EnableComments);
         var allowAnonymousComments = await globalSettingsService.GetBoolSettingAsync(SettingsMap.AllowAnonymousComments);
         var (captchaImageBase64, captchaToken) = commentCaptchaService.Create(document.Id);
         var viewCount = viewCountService.Increment(document.Id);
 
+        var contentHtml = moongladeV2Service.ConvertMarkdownToHtml(markdownContent);
+        var tags = BlogTagParser.ParseTags(document.Tags);
+        var authorName = !string.IsNullOrWhiteSpace(document.User.DisplayName)
+            ? document.User.DisplayName
+            : document.User.UserName ?? "Unknown Author";
+
+        var ctx = await GetSiteSeoContextAsync();
+        var canonicalUrl = $"{ctx.BaseUrl}{PostUrlService.BuildUrl(document)}";
+
+        var metaDescription = ResolvePostMetaDescription(
+            document,
+            localizedMetaDescriptions.GetValueOrDefault(document.Id),
+            localizedAbstracts.GetValueOrDefault(document.Id),
+            contentHtml,
+            title);
+
+        var socialMeta = SeoMetadataExtractor.BuildSocialMeta(
+            type: "article",
+            title: title,
+            description: metaDescription,
+            url: canonicalUrl,
+            siteName: ctx.ProjectName,
+            heroImageUrl: document.HeroImageUrl,
+            renderedHtml: contentHtml,
+            configuredLogoUrl: ctx.LogoUrl,
+            baseUrl: ctx.BaseUrl,
+            publishedAt: document.CreationTime,
+            modifiedAt: effectiveDocModified,
+            author: showAuthorInfo ? authorName : null,
+            tags: tags);
+
+        var currentCulture = localizationService.GetCurrentCulture();
+        var inLanguage = !string.IsNullOrWhiteSpace(currentCulture)
+            ? currentCulture
+            : (!string.IsNullOrWhiteSpace(document.SourceCulture)
+                ? document.SourceCulture
+                : CultureInfo.CurrentCulture.Name);
+
+        var breadcrumbTrail = new List<(string Name, string Url)>
+        {
+            (ctx.ProjectName, $"{ctx.BaseUrl}/")
+        };
+        if (tags.Count > 0)
+        {
+            breadcrumbTrail.Add((tags[0], $"{ctx.BaseUrl}/tags/{Uri.EscapeDataString(tags[0])}"));
+        }
+        else
+        {
+            breadcrumbTrail.Add(("Archive", $"{ctx.BaseUrl}/archive"));
+        }
+        breadcrumbTrail.Add((title, canonicalUrl));
+
+        var seo = new UiStackSeoViewModel
+        {
+            Description = metaDescription,
+            CanonicalUrl = canonicalUrl,
+            Robots = ctx.DisallowAll ? "noindex, nofollow" : null,
+            JsonLdScripts =
+            [
+                BlogStructuredDataBuilder.BuildBlogPostingJsonLd(new BlogPostingStructuredData
+                {
+                    Headline = title,
+                    Description = metaDescription,
+                    CanonicalUrl = canonicalUrl,
+                    BaseUrl = ctx.BaseUrl,
+                    SiteName = ctx.ProjectName,
+                    PublisherName = ctx.BrandName,
+                    PublisherUrl = ctx.BrandHomeUrl,
+                    PublisherLogoUrl = ctx.RasterLogoUrl,
+                    ImageUrl = socialMeta.ImageUrl,
+                    AuthorName = showAuthorInfo ? authorName : null,
+                    InLanguage = inLanguage,
+                    DatePublished = document.CreationTime,
+                    DateModified = effectiveDocModified,
+                    WordCount = SeoMetadataExtractor.CountWordsFromHtml(contentHtml),
+                    Tags = tags
+                }),
+                BlogStructuredDataBuilder.BuildBreadcrumbListJsonLd(breadcrumbTrail)
+            ]
+        };
+
         var model = new PostViewModel
         {
             PageTitle = title,
             DocumentId = document.Id,
             Title = title,
-            AuthorName = !string.IsNullOrWhiteSpace(document.User.DisplayName)
-                ? document.User.DisplayName
-                : document.User.UserName ?? "Unknown Author",
+            AuthorName = authorName,
             AuthorAvatarPath = document.User.AvatarRelativePath,
             PublishedAt = document.CreationTime,
             ViewCount = viewCount,
             HeroImageUrl = document.HeroImageUrl,
-            ContentHtml = moongladeV2Service.ConvertMarkdownToHtml(markdownContent),
-            Tags = BlogTagParser.ParseTags(document.Tags),
+            ContentHtml = contentHtml,
+            Tags = tags,
             Comments = comments,
             EnableComments = enableComments,
             AllowAnonymousComments = allowAnonymousComments,
             CaptchaImageBase64 = captchaImageBase64,
-            CaptchaToken = captchaToken
+            CaptchaToken = captchaToken,
+            Seo = seo,
+            SocialMeta = socialMeta
         };
         ViewBag.ShowAuthorInfo = showAuthorInfo;
-        ViewBag.CanonicalUrl = $"{Request.Scheme}://{Request.Host}{PostUrlService.BuildUrl(document)}";
+        ViewBag.CanonicalUrl = canonicalUrl;
         return this.SimpleView(model, viewName: nameof(Post));
     }
 
@@ -219,6 +414,8 @@ public class BlogController(
             : "Recent";
         var normalizedTag = string.IsNullOrWhiteSpace(tag) ? null : tag.Trim();
         var normalizedQuery = string.IsNullOrWhiteSpace(query) ? null : query.Trim();
+        var isSearch = HttpContext.Request.Path.StartsWithSegments("/search", StringComparison.OrdinalIgnoreCase) ||
+                       !string.IsNullOrWhiteSpace(normalizedQuery);
 
         // ── Vector search path (only when no tag filter is active) ──────────
         List<MarkdownDocument>? aiResults = null;
@@ -302,6 +499,15 @@ public class BlogController(
                 .ToList();
         }
 
+        if (!isSearch && allFiltered.Count > 0)
+        {
+            var latestMod = allFiltered.Max(d => d.UpdatedAt > d.CreationTime ? d.UpdatedAt : d.CreationTime);
+            if (TryHandleConditionalGet(latestMod))
+            {
+                return StatusCode(StatusCodes.Status304NotModified);
+            }
+        }
+
         var totalPagesFinal = Math.Max(1, (int)Math.Ceiling(totalPosts / (double)PageSize));
         var currentPageFinal = Math.Max(1, Math.Min(page, totalPagesFinal));
 
@@ -350,9 +556,92 @@ public class BlogController(
             })
             .ToArray();
 
+        var ctx = await GetSiteSeoContextAsync();
+        var pageTitle = BuildIndexPageTitle(normalizedTag, normalizedQuery, currentPageFinal);
+        UiStackSeoViewModel seo;
+        SocialMetaViewModel? socialMeta = null;
+
+        if (isSearch)
+        {
+            var searchDesc = string.IsNullOrWhiteSpace(normalizedQuery)
+                ? $"Search blog posts on {ctx.ProjectName}."
+                : $"Search results for \"{normalizedQuery}\" on {ctx.ProjectName}.";
+            seo = new UiStackSeoViewModel
+            {
+                Description = SeoMetadataExtractor.FitToSeoLimit(searchDesc),
+                Robots = "noindex, nofollow"
+            };
+        }
+        else if (!string.IsNullOrWhiteSpace(normalizedTag))
+        {
+            var baseTagUrl = $"{ctx.BaseUrl}/tags/{Uri.EscapeDataString(normalizedTag)}";
+            var canonicalUrl = currentPageFinal > 1 ? $"{baseTagUrl}?page={currentPageFinal}" : baseTagUrl;
+            var description = SeoMetadataExtractor.FitToSeoLimit(
+                $"Browse {totalPosts} posts tagged \"{normalizedTag}\" on {ctx.ProjectName}.");
+            var firstHero = postCards.Select(p => p.HeroImageUrl).FirstOrDefault(SeoMetadataExtractor.IsRasterImageUrl);
+
+            seo = new UiStackSeoViewModel
+            {
+                Description = description,
+                CanonicalUrl = canonicalUrl,
+                Robots = ctx.DisallowAll ? "noindex, nofollow" : null,
+                JsonLdScripts =
+                [
+                    BlogStructuredDataBuilder.BuildCollectionPageJsonLd(
+                        ctx.BaseUrl, canonicalUrl, $"Tag: {normalizedTag} - {ctx.ProjectName}", description, ctx.ProjectName),
+                    BlogStructuredDataBuilder.BuildBreadcrumbListJsonLd(
+                    [
+                        (ctx.ProjectName, $"{ctx.BaseUrl}/"),
+                        ("Tags", $"{ctx.BaseUrl}/tags"),
+                        (normalizedTag, baseTagUrl)
+                    ])
+                ]
+            };
+            socialMeta = SeoMetadataExtractor.BuildSocialMeta(
+                type: "website",
+                title: $"{pageTitle} | {ctx.ProjectName}",
+                description: description,
+                url: canonicalUrl,
+                siteName: ctx.ProjectName,
+                heroImageUrl: firstHero,
+                renderedHtml: null,
+                configuredLogoUrl: ctx.LogoUrl,
+                baseUrl: ctx.BaseUrl);
+        }
+        else
+        {
+            var canonicalUrl = currentPageFinal > 1 ? $"{ctx.BaseUrl}/?page={currentPageFinal}" : $"{ctx.BaseUrl}/";
+            var description = SeoMetadataExtractor.FitToSeoLimit(
+                $"{ctx.ProjectName} — Latest articles, announcements, and technical updates from {ctx.BrandName}.");
+
+            seo = new UiStackSeoViewModel
+            {
+                Description = description,
+                CanonicalUrl = canonicalUrl,
+                Robots = ctx.DisallowAll ? "noindex, nofollow" : null,
+                JsonLdScripts =
+                [
+                    BlogStructuredDataBuilder.BuildWebSiteJsonLd(
+                        ctx.BaseUrl, ctx.ProjectName, description, ctx.BrandName, ctx.BrandHomeUrl, ctx.RasterLogoUrl),
+                    BlogStructuredDataBuilder.BuildBlogJsonLd(
+                        ctx.BaseUrl, ctx.ProjectName, description, ctx.BrandName, ctx.BrandHomeUrl, ctx.RasterLogoUrl)
+                ]
+            };
+            socialMeta = SeoMetadataExtractor.BuildSocialMeta(
+                type: "website",
+                title: currentPageFinal > 1 ? $"{pageTitle} | {ctx.ProjectName}" : ctx.ProjectName,
+                description: description,
+                url: canonicalUrl,
+                siteName: ctx.ProjectName,
+                heroImageUrl: null,
+                renderedHtml: null,
+                configuredLogoUrl: ctx.LogoUrl,
+                baseUrl: ctx.BaseUrl);
+        }
+
         var model = new IndexViewModel
         {
-            PageTitle = BuildIndexPageTitle(normalizedTag, normalizedQuery),
+            PageTitle = pageTitle,
             SortBy = normalizedSort,
             SearchQuery = normalizedQuery,
             CurrentTag = normalizedTag,
@@ -362,16 +651,114 @@ public class BlogController(
             Posts = postCards,
             TopTags = topTags,
             UsedAiSearch = usedAi,
-            RateLimited = rateLimited
+            RateLimited = rateLimited,
+            Seo = seo,
+            SocialMeta = socialMeta
         };
         return this.SimpleView(model, viewName: nameof(Index));
     }
 
-    private static string BuildIndexPageTitle(string? tag, string? query)
+    private static string ResolvePostMetaDescription(
+        MarkdownDocument document,
+        string? localizedMetaDescription,
+        string? localizedAbstract,
+        string contentHtml,
+        string title)
+    {
+        if (!string.IsNullOrWhiteSpace(localizedMetaDescription))
+        {
+            return SeoMetadataExtractor.FitToSeoLimit(localizedMetaDescription);
+        }
+
+        if (!string.IsNullOrWhiteSpace(document.MetaDescription))
+        {
+            return SeoMetadataExtractor.FitToSeoLimit(document.MetaDescription);
+        }
+
+        if (!string.IsNullOrWhiteSpace(localizedAbstract))
+        {
+            return SeoMetadataExtractor.FitToSeoLimit(localizedAbstract);
+        }
+
+        var extracted = SeoMetadataExtractor.ExtractDescriptionFromHtml(contentHtml);
+        return string.IsNullOrWhiteSpace(extracted)
+            ? SeoMetadataExtractor.TruncateAtWordBoundary(title)
+            : extracted;
+    }
+
+    private bool TryHandleConditionalGet(DateTime? lastModifiedUtc)
+    {
+        if (lastModifiedUtc is not { } dt || dt <= DateTime.MinValue)
+        {
+            return false;
+        }
+
+        var utc = dt.Kind == DateTimeKind.Utc ? dt : dt.ToUniversalTime();
+        var truncated = new DateTime(utc.Year, utc.Month, utc.Day, utc.Hour, utc.Minute, utc.Second, DateTimeKind.Utc);
+        Response.Headers.LastModified = truncated.ToString("R", CultureInfo.InvariantCulture);
+
+        if (User.Identity?.IsAuthenticated == true)
+        {
+            return false;
+        }
+
+        if (!HttpMethods.IsGet(Request.Method) && !HttpMethods.IsHead(Request.Method))
+        {
+            return false;
+        }
+
+        if (Request.Headers.TryGetValue("If-Modified-Since", out var imsValues) &&
+            DateTimeOffset.TryParse(
+                imsValues.ToString(),
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal,
+                out var since) &&
+            truncated <= since.UtcDateTime)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    private async Task<SiteSeoContext> GetSiteSeoContextAsync()
+    {
+        var baseUrl = SeoMetadataExtractor.GetPublicBaseUrl(Request);
+        var projectName = await globalSettingsService.GetSettingValueAsync(SettingsMap.ProjectName);
+        var brandName = await globalSettingsService.GetSettingValueAsync(SettingsMap.BrandName);
+        var brandHomeUrl = await globalSettingsService.GetSettingValueAsync(SettingsMap.BrandHomeUrl);
+        var logoUrl = await globalSettingsService.GetLogoUrlAsync();
+        var rasterLogoUrl = SeoMetadataExtractor.IsRasterImageUrl(logoUrl)
+            ? SeoMetadataExtractor.ResolveAbsoluteUrl(logoUrl, baseUrl)
+            : $"{baseUrl.TrimEnd('/')}/apple-touch-icon.png";
+
+        var resolvedProject = string.IsNullOrWhiteSpace(projectName) ? "MoongladeV2" : projectName.Trim();
+        var resolvedBrand = string.IsNullOrWhiteSpace(brandName) ? resolvedProject : brandName.Trim();
+
+        return new SiteSeoContext(
+            BaseUrl: baseUrl,
+            ProjectName: resolvedProject,
+            BrandName: resolvedBrand,
+            BrandHomeUrl: brandHomeUrl,
+            LogoUrl: logoUrl,
+            RasterLogoUrl: rasterLogoUrl,
+            DisallowAll: robotsOptions.Value.DisallowAll);
+    }
+
+    private sealed record SiteSeoContext(
+        string BaseUrl,
+        string ProjectName,
+        string BrandName,
+        string BrandHomeUrl,
+        string LogoUrl,
+        string? RasterLogoUrl,
+        bool DisallowAll);
+
+    private static string BuildIndexPageTitle(string? tag, string? query, int currentPage)
     {
         if (!string.IsNullOrWhiteSpace(tag))
         {
-            return $"Tag: {tag}";
+            return currentPage > 1 ? $"Tag: {tag} - Page {currentPage}" : $"Tag: {tag}";
         }
 
         if (!string.IsNullOrWhiteSpace(query))
@@ -379,7 +766,7 @@ public class BlogController(
             return $"Search: {query}";
         }
 
-        return "Home";
+        return currentPage > 1 ? $"Page {currentPage}" : "Latest Posts";
     }
 
     private static string BuildExcerpt(string markdown) =>
