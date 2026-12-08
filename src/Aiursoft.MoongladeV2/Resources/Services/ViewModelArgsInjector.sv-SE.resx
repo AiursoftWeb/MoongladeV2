@@ -135,6 +135,9 @@
   <data name="Internal Server Error" xml:space="preserve">
     <value>Internt serverfel</value>
   </data>
+  <data name="Latest Posts" xml:space="preserve">
+    <value>Senaste inläggen</value>
+  </data>
   <data name="Localization" xml:space="preserve">
     <value>Lokalisering</value>
   </data>

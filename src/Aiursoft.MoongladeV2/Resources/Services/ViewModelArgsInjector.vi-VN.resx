@@ -138,6 +138,9 @@
   <data name="Internal Server Error" xml:space="preserve">
     <value>Lỗi máy chủ nội bộ</value>
   </data>
+  <data name="Latest Posts" xml:space="preserve">
+    <value>Bài viết mới nhất</value>
+  </data>
   <data name="Localization" xml:space="preserve">
     <value>Bản địa hóa</value>
   </data>

@@ -135,6 +135,9 @@
   <data name="Internal Server Error" xml:space="preserve">
     <value>خطأ الخادم الداخلي</value>
   </data>
+  <data name="Latest Posts" xml:space="preserve">
+    <value>أحدث المقالات</value>
+  </data>
   <data name="Localization" xml:space="preserve">
     <value>التوطين</value>
   </data>
