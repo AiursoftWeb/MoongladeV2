@@ -138,6 +138,9 @@
   <data name="Internal Server Error" xml:space="preserve">
     <value>Internal Server Error</value>
   </data>
+  <data name="Latest Posts" xml:space="preserve">
+    <value>Latest Posts</value>
+  </data>
   <data name="Localization" xml:space="preserve">
     <value>Localisation</value>
   </data>

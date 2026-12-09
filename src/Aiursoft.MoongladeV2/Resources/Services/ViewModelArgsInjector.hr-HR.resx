@@ -126,6 +126,9 @@
   <data name="Internal Server Error" xml:space="preserve">
     <value>Interna greška poslužitelja</value>
   </data>
+  <data name="Latest Posts" xml:space="preserve">
+    <value>Najnoviji postovi</value>
+  </data>
   <data name="Localization" xml:space="preserve">
     <value>Lokalizacija</value>
   </data>
