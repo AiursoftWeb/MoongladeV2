@@ -105,6 +105,9 @@
   <data name="Directory" xml:space="preserve">
     <value>目錄</value>
   </data>
+  <data name="Document Assistant" xml:space="preserve">
+    <value>文件助理</value>
+  </data>
   <data name="Documents" xml:space="preserve">
     <value>文件</value>
   </data>

@@ -124,6 +124,7 @@ public class ViewModelArgsInjector(
         _ = localizer["Custom Page Editor"];
         _ = localizer["Custom Pages"];
         _ = localizer["Latest Posts"];
+        _ = localizer["Document Assistant"];
     }
 
     public void InjectSimple(
