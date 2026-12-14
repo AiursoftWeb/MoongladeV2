@@ -11,14 +11,12 @@ namespace Aiursoft.MoongladeV2.Services.Agents;
 
 public sealed record CurrentDocumentContext(
     string Title,
-    string Path,
     string Url,
     string PublishedDate,
     string Tags,
     IReadOnlyList<string> OutlineHeadings,
     string Excerpt,
-    bool SwitchedFromPreviousPage = false,
-    string? PreviousPagePath = null);
+    bool SwitchedFromPreviousPage = false);
 
 public sealed record DocumentTurnContext(
     IReadOnlyList<DocumentCitation>? PriorCitations = null,
@@ -49,7 +47,6 @@ public sealed class CurrentDocumentContextProvider(TemplateDbContext db) : IScop
         string? rawDocumentPath,
         string? culture = null,
         bool switchedFromPreviousPage = false,
-        string? previousPagePath = null,
         CancellationToken cancellationToken = default)
     {
         var normalized = NormalizeDocumentPath(rawDocumentPath);
@@ -86,14 +83,12 @@ public sealed class CurrentDocumentContextProvider(TemplateDbContext db) : IScop
 
         return new CurrentDocumentContext(
             Title: string.IsNullOrWhiteSpace(title) ? "Untitled" : title,
-            Path: normalized,
             Url: PostUrlService.BuildUrl(document),
             PublishedDate: document.CreationTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
             Tags: SanitizeInline(document.Tags, 160),
             OutlineHeadings: headings,
             Excerpt: excerpt,
-            SwitchedFromPreviousPage: switchedFromPreviousPage,
-            PreviousPagePath: NormalizeDocumentPath(previousPagePath));
+            SwitchedFromPreviousPage: switchedFromPreviousPage);
     }
 
     public static string FormatForPrompt(CurrentDocumentContext context)

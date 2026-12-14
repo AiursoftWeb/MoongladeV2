@@ -247,7 +247,6 @@ public sealed class DocumentConversationService : IDisposable
             var turnRequest = new TurnRequest(
                 message.Trim(),
                 normalizedDocPath,
-                previousDocPath,
                 switchedPage,
                 priorCitations);
             try
@@ -383,7 +382,6 @@ public sealed class DocumentConversationService : IDisposable
                         request.CurrentDocumentPath,
                         conversation.Culture,
                         request.SwitchedPage,
-                        request.PreviousDocumentPath,
                         run.Cancellation.Token);
                 }
 
@@ -722,7 +720,6 @@ public sealed class DocumentConversationService : IDisposable
     private sealed record TurnRequest(
         string Message,
         string? CurrentDocumentPath,
-        string? PreviousDocumentPath,
         bool SwitchedPage,
         IReadOnlyList<DocumentCitation> PriorCitations);
 

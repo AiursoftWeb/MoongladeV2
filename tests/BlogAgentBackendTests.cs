@@ -10,10 +10,8 @@ using Aiursoft.MoongladeV2.Services;
 using Aiursoft.MoongladeV2.Services.Agents;
 using Aiursoft.MoongladeV2.Services.FileStorage;
 using Microsoft.AspNetCore.DataProtection;
-using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 using Newtonsoft.Json.Linq;
 
@@ -146,9 +144,9 @@ public sealed class BlogAgentBackendTests
         var result = await tool.ExecuteAsync(new JObject { ["query"] = "Linux Desktops" }, CancellationToken.None);
         var items = (JArray)result["results"]!;
         Assert.AreEqual(1, items.Count);
-        Assert.AreEqual("[D1]", items[0]!["label"]!.Value<string>());
-        Assert.AreEqual(published.Title, items[0]!["title"]!.Value<string>());
-        Assert.AreEqual("/post/2026/12/10/building-reliable-linux-desktops", items[0]!["url"]!.Value<string>());
+        Assert.AreEqual("[D1]", items[0]["label"]!.Value<string>());
+        Assert.AreEqual(published.Title, items[0]["title"]!.Value<string>());
+        Assert.AreEqual("/post/2026/12/10/building-reliable-linux-desktops", items[0]["url"]!.Value<string>());
 
         var secretSearch = await tool.ExecuteAsync(new JObject { ["query"] = "TOP_SECRET_DRAFT_TOKEN_99999" }, CancellationToken.None);
         Assert.AreEqual(0, ((JArray)secretSearch["results"]!).Count);
@@ -197,7 +195,7 @@ public sealed class BlogAgentBackendTests
             req =>
             {
                 Assert.AreEqual(0, req.Tools.Count, "Final synthesis pass must omit tools.");
-                return new AgentModelResponse([new TextBlock("The author uses immutable snapshots and automatic security updates [D1].")], AgentFinishReason.Stop);
+                return new AgentModelResponse([new TextBlock("The author uses immutable snapshots and automatic security updates [D1].")]);
             });
 
         var runner = AgentRunnerFactory.CreateBounded(client);
