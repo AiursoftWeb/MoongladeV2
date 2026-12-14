@@ -1,7 +1,10 @@
+using Aiursoft.AgentKit;
+using Aiursoft.AgentKit.AgentRunner;
 using Aiursoft.CSTools.Tools;
 using Aiursoft.DbTools.Switchable;
 using Aiursoft.Scanner;
 using Aiursoft.MoongladeV2.Configuration;
+using Aiursoft.MoongladeV2.Services.Agents;
 using Aiursoft.WebTools.Abstractions.Models;
 using Aiursoft.WebTools;
 using Aiursoft.WebTools.OfficialPlugins;
@@ -37,6 +40,7 @@ public class Startup : IWebStartup
         {
             options.SitemapUrl ??= "/sitemap.xml";
             options.ExtraDisallowPaths.Add("/Admin/");
+            options.ExtraDisallowPaths.Add("/Agent");
             options.ExtraDisallowPaths.Add("/Comments/");
             options.ExtraDisallowPaths.Add("/Home");
             options.ExtraDisallowPaths.Add("/Pages/");
@@ -70,6 +74,8 @@ public class Startup : IWebStartup
         services.AddMacroRateLimiting(options => configuration.GetSection("MacroRateLimit").Bind(options));
         services.AddMemoryCache();
         services.AddHttpClient();
+        services.AddHttpClient("MoongladeV2AgentModel", client => client.Timeout = TimeSpan.FromSeconds(60));
+        services.AddHttpContextAccessor();
         services.AddAssemblyDependencies(typeof(Startup).Assembly);
         services.AddStatelessCaptcha();
         services.AddSingleton<NavigationState<Startup>>();
@@ -93,6 +99,19 @@ public class Startup : IWebStartup
         services.AddSingleton<Services.DocumentEmbeddingCache>();
         services.AddSingleton<Services.SearchRateLimiter>();
         services.AddScoped<Services.DocumentVectorSearchService>();
+
+        // AI: read-only grounded blog assistant
+        services.AddScoped<OpenAiCompatibleAgentModelClient>();
+        services.AddScoped<IAgentModelClient>(sp => sp.GetRequiredService<OpenAiCompatibleAgentModelClient>());
+        services.AddScoped<IAgentRunner>(sp => AgentRunnerFactory.CreateBounded(sp.GetRequiredService<IAgentModelClient>()));
+        services.AddScoped<DocumentSearchAgentTool>();
+        services.AddScoped<IDocumentAgentToolCatalog, DocumentAgentToolCatalog>();
+        services.AddSingleton(TimeProvider.System);
+        services.AddSingleton<AgentRequestLimiter>();
+        services.AddSingleton<IDocumentConversationQueue, DocumentConversationQueue>();
+        services.AddSingleton<DocumentConversationService>();
+        services.AddScoped<GroundedDocumentAnswerService>();
+        services.AddScoped<IDocumentTurnExecutor>(sp => sp.GetRequiredService<GroundedDocumentAnswerService>());
 
         // AI: source language detection — classifies each document's original language
         var detectSourceJob = services.RegisterBackgroundJob<Services.BackgroundJobs.DetectSourceCultureJob>();
