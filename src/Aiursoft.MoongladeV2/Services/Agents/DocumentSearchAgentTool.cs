@@ -18,7 +18,7 @@ public sealed class DocumentSearchAgentTool(
     IHttpContextAccessor httpContextAccessor) : IAgentTool, IAgentToolExecutionObserver
 {
     public const string Name = "search_posts";
-    private const int ExcerptLength = 800;
+    public const int ExcerptLength = 1500;
     private readonly SemaphoreSlim gate = new(1, 1);
     private readonly List<DocumentCitation> citations = [];
     private int nextLabel;
@@ -57,8 +57,43 @@ public sealed class DocumentSearchAgentTool(
     }
 
     public int NextLabel => nextLabel;
+    public string EffectiveCulture => executionCulture ?? CultureInfo.CurrentCulture.Name;
     public DocumentSearchEvidence LastEvidence { get; private set; } = new(false, [], 0);
     public IReadOnlyList<DocumentCitation> Citations => citations.ToArray();
+
+    internal DocumentCitation RegisterOrReuseCitation(Guid documentId, string title, string excerpt, string url)
+    {
+        var path = documentId.ToString("D");
+        var existing = citations.FirstOrDefault(c => string.Equals(c.Path, path, StringComparison.OrdinalIgnoreCase));
+        if (existing != null)
+        {
+            return existing;
+        }
+
+        var created = new DocumentCitation($"[D{++nextLabel}]", title, path, excerpt, url);
+        citations.Add(created);
+        return created;
+    }
+
+    internal string BuildPostUrl(MarkdownDocument doc)
+    {
+        var relativeUrl = PostUrlService.BuildUrl(doc);
+        var pathBase = executionPathBase ?? httpContextAccessor.HttpContext?.Request.PathBase.Value ?? string.Empty;
+        if (string.IsNullOrWhiteSpace(pathBase))
+        {
+            return relativeUrl;
+        }
+
+        return pathBase.TrimEnd('/') + relativeUrl;
+    }
+
+    internal async ValueTask EmitProcessEventAsync(DocumentProcessEvent processEvent, CancellationToken cancellationToken)
+    {
+        if (processObserver != null)
+        {
+            await processObserver(processEvent, cancellationToken);
+        }
+    }
 
     public void ResetEvidence()
     {
@@ -114,17 +149,12 @@ public sealed class DocumentSearchAgentTool(
                 var start = FindBestExcerptStart(content, query);
                 var excerpt = ExtractExcerpt(content, start, ExcerptLength);
                 var url = BuildPostUrl(doc);
-                var citation = new DocumentCitation(
-                    $"[D{++nextLabel}]",
-                    title,
-                    doc.Id.ToString("D"),
-                    excerpt,
-                    url);
-                citations.Add(citation);
+                var citation = RegisterOrReuseCitation(doc.Id, title, excerpt, url);
                 found.Add(citation);
                 resultPayload.Add(new JObject
                 {
                     ["label"] = citation.Label,
+                    ["postId"] = doc.Id.ToString("D"),
                     ["title"] = citation.Title,
                     ["publishedDate"] = doc.CreationTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
                     ["tags"] = doc.Tags ?? string.Empty,
@@ -159,18 +189,6 @@ public sealed class DocumentSearchAgentTool(
         {
             gate.Release();
         }
-    }
-
-    private string BuildPostUrl(MarkdownDocument doc)
-    {
-        var relativeUrl = PostUrlService.BuildUrl(doc);
-        var pathBase = executionPathBase ?? httpContextAccessor.HttpContext?.Request.PathBase.Value ?? string.Empty;
-        if (string.IsNullOrWhiteSpace(pathBase))
-        {
-            return relativeUrl;
-        }
-
-        return pathBase.TrimEnd('/') + relativeUrl;
     }
 
     private static async Task<(List<MarkdownDocument> Items, int TotalCount)> SearchPublishedPostsByKeywordAsync(

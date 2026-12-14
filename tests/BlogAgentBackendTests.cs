@@ -145,6 +145,7 @@ public sealed class BlogAgentBackendTests
         var items = (JArray)result["results"]!;
         Assert.AreEqual(1, items.Count);
         Assert.AreEqual("[D1]", items[0]["label"]!.Value<string>());
+        Assert.AreEqual(published.Id.ToString("D"), items[0]["postId"]!.Value<string>());
         Assert.AreEqual(published.Title, items[0]["title"]!.Value<string>());
         Assert.AreEqual("/post/2026/12/10/building-reliable-linux-desktops", items[0]["url"]!.Value<string>());
 
@@ -185,13 +186,15 @@ public sealed class BlogAgentBackendTests
         await SeedPostsAsync(db);
 
         var searchTool = new DocumentSearchAgentTool(db, vectorSearch, new HttpContextAccessor());
-        var catalog = new DocumentAgentToolCatalog(searchTool);
+        var readPostTool = new ReadPostAgentTool(db, searchTool);
+        var catalog = new DocumentAgentToolCatalog(searchTool, readPostTool);
         var limiter = new AgentRequestLimiter();
 
         var client = new ScriptedModelClient(
             _ => new AgentModelResponse([new ToolCallBlock(new ToolCall("c1", DocumentSearchAgentTool.Name, new JObject { ["query"] = "Linux Desktops" }))], AgentFinishReason.ToolCalls),
             _ => new AgentModelResponse([new ToolCallBlock(new ToolCall("c2", DocumentSearchAgentTool.Name, new JObject { ["query"] = "immutable snapshots" }))], AgentFinishReason.ToolCalls),
             _ => new AgentModelResponse([new ToolCallBlock(new ToolCall("c3", DocumentSearchAgentTool.Name, new JObject { ["query"] = "security updates" }))], AgentFinishReason.ToolCalls),
+            _ => new AgentModelResponse([new ToolCallBlock(new ToolCall("c4", DocumentSearchAgentTool.Name, new JObject { ["query"] = "architecture" }))], AgentFinishReason.ToolCalls),
             req =>
             {
                 Assert.AreEqual(0, req.Tools.Count, "Final synthesis pass must omit tools.");
@@ -215,8 +218,81 @@ public sealed class BlogAgentBackendTests
         Assert.IsTrue(turn.Answer.SufficientEvidence);
         Assert.AreEqual(1, turn.Answer.Citations.Count);
         Assert.AreEqual("/post/2026/12/10/building-reliable-linux-desktops", turn.Answer.Citations[0].Url);
-        Assert.AreEqual(4, client.Requests.Count);
+        Assert.AreEqual(5, client.Requests.Count);
         Assert.IsFalse(turn.Transcript.Any(m => m.IsMeta && m.Content.OfType<TextBlock>().Any(t => t.Text.Contains("Do NOT call any tools", StringComparison.Ordinal))));
+    }
+
+    [TestMethod]
+    public async Task ReadPostTool_ReadsPublishedPostInChunks_ReusesCitationLabel_AndRejectsDrafts()
+    {
+        var (db, _, vectorSearch) = CreateContext(nameof(ReadPostTool_ReadsPublishedPostInChunks_ReusesCitationLabel_AndRejectsDrafts));
+        await using var _ = db;
+        var (published, draft) = await SeedPostsAsync(db);
+
+        published.Content = new string('A', ReadPostAgentTool.MaxChunkLength) + "SECOND_CHUNK_MARKER_XYZ";
+        await db.SaveChangesAsync();
+
+        var searchTool = new DocumentSearchAgentTool(db, vectorSearch, new HttpContextAccessor());
+        searchTool.ConfigureExecution(0, "en-US", string.Empty);
+        var readTool = new ReadPostAgentTool(db, searchTool);
+
+        var firstChunk = await readTool.ExecuteAsync(new JObject { ["postId"] = published.Id.ToString("D") }, CancellationToken.None);
+        Assert.IsTrue(firstChunk["found"]!.Value<bool>());
+        Assert.AreEqual("[D1]", firstChunk["label"]!.Value<string>());
+        Assert.AreEqual(ReadPostAgentTool.MaxChunkLength, firstChunk["returnedLength"]!.Value<int>());
+        Assert.IsTrue(firstChunk["hasMore"]!.Value<bool>());
+        Assert.AreEqual(ReadPostAgentTool.MaxChunkLength, firstChunk["nextOffset"]!.Value<int>());
+
+        var secondChunk = await readTool.ExecuteAsync(
+            new JObject { ["postId"] = published.Id.ToString("D"), ["offset"] = ReadPostAgentTool.MaxChunkLength },
+            CancellationToken.None);
+        Assert.IsTrue(secondChunk["found"]!.Value<bool>());
+        Assert.AreEqual("[D1]", secondChunk["label"]!.Value<string>());
+        Assert.IsFalse(secondChunk["hasMore"]!.Value<bool>());
+        Assert.Contains("SECOND_CHUNK_MARKER_XYZ", secondChunk["content"]!.Value<string>()!);
+        Assert.AreEqual(1, searchTool.Citations.Count);
+
+        var draftResult = await readTool.ExecuteAsync(new JObject { ["postId"] = draft.Id.ToString("D") }, CancellationToken.None);
+        Assert.IsFalse(draftResult["found"]!.Value<bool>());
+        Assert.AreEqual(1, searchTool.Citations.Count);
+    }
+
+    [TestMethod]
+    public async Task GroundedBlogAnswerService_CanAnswerDirectlyUsingReadPostOnCurrentPost()
+    {
+        var (db, settings, vectorSearch) = CreateContext(nameof(GroundedBlogAnswerService_CanAnswerDirectlyUsingReadPostOnCurrentPost));
+        await using var _ = db;
+        var (published, _) = await SeedPostsAsync(db);
+
+        var searchTool = new DocumentSearchAgentTool(db, vectorSearch, new HttpContextAccessor());
+        var readPostTool = new ReadPostAgentTool(db, searchTool);
+        var catalog = new DocumentAgentToolCatalog(searchTool, readPostTool);
+        var limiter = new AgentRequestLimiter();
+
+        var client = new ScriptedModelClient(
+            _ => new AgentModelResponse(
+                [new ToolCallBlock(new ToolCall("r1", ReadPostAgentTool.Name, new JObject { ["postId"] = published.Id.ToString("D") }))],
+                AgentFinishReason.ToolCalls),
+            _ => new AgentModelResponse([new TextBlock("The post explains immutable snapshots and automatic security updates [D1].")]));
+
+        var runner = AgentRunnerFactory.CreateBounded(client);
+        var service = new GroundedDocumentAnswerService(runner, catalog, searchTool, limiter, settings);
+
+        var turn = await service.ExecuteTurnAsync(
+            "Summarize this post.",
+            [],
+            0,
+            "en-US",
+            string.Empty,
+            null,
+            null,
+            CancellationToken.None);
+
+        Assert.AreEqual(DocumentAnswerStatus.Completed, turn.Answer.Status);
+        Assert.IsTrue(turn.Answer.SufficientEvidence);
+        Assert.AreEqual(1, turn.Answer.Citations.Count);
+        Assert.AreEqual("[D1]", turn.Answer.Citations[0].Label);
+        Assert.AreEqual("/post/2026/12/10/building-reliable-linux-desktops", turn.Answer.Citations[0].Url);
     }
 
     [TestMethod]
