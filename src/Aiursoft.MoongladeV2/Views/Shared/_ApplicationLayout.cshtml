@@ -1,0 +1,62 @@
+@using Aiursoft.MoongladeV2.Configuration
+@using Aiursoft.MoongladeV2.Controllers
+@using Aiursoft.MoongladeV2.Models.BlogViewModels
+@using Aiursoft.MoongladeV2.Services
+@inject GlobalSettingsService GlobalSettings
+@{
+    // ReSharper disable once Razor.LayoutNotResolved
+    Layout = "~/Layout/UiStackLayout.cshtml";
+
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var isStandaloneAgentPage = string.Equals(currentController, "Agent", StringComparison.OrdinalIgnoreCase);
+    var showFloatingAssistant = false;
+
+    if (!isStandaloneAgentPage)
+    {
+        var canUseAssistant = User.Identity?.IsAuthenticated == true ||
+            await GlobalSettings.GetBoolSettingAsync(SettingsMap.AllowAnonymousAgent);
+        if (canUseAssistant)
+        {
+            var agentEndpoint = await GlobalSettings.GetSettingValueAsync(SettingsMap.OpenAiAgentInstance);
+            var agentModel = await GlobalSettings.GetSettingValueAsync(SettingsMap.OpenAiAgentModel);
+            showFloatingAssistant = AgentController.IsAgentConfigured(agentEndpoint, agentModel);
+        }
+    }
+
+    string? currentPostId = null;
+    string? currentPostTitle = null;
+    if (showFloatingAssistant && ViewContext.ViewData.Model is PostViewModel postModel && postModel.DocumentId != Guid.Empty)
+    {
+        currentPostId = postModel.DocumentId.ToString("D");
+        currentPostTitle = postModel.Title;
+    }
+}
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section head {
+    @await RenderSectionAsync("head", required: false)
+}
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section styles {
+    @await RenderSectionAsync("styles", required: false)
+    @if (showFloatingAssistant)
+    {
+        <link rel="stylesheet" href="~/styles/agent-widget.css" asp-append-version="true" />
+    }
+}
+@RenderBody()
+@if (showFloatingAssistant)
+{
+    ViewData["AssistantCurrentDocPath"] = currentPostId;
+    ViewData["AssistantCurrentDocTitle"] = currentPostTitle;
+    <partial name="_DocumentAssistantWidget" />
+}
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section scripts {
+    @if (showFloatingAssistant)
+    {
+        @* Load before page scripts so Monaco's AMD loader never hijacks window.AiursoftMarkdownUi *@
+        <script src="~/node_modules/@@aiursoft/uistack-markdown-ui/dist/index.global.js" asp-append-version="true"></script>
+        <script src="~/scripts/agent-chat.js" asp-append-version="true" defer></script>
+    }
+    @await RenderSectionAsync("scripts", required: false)
+}

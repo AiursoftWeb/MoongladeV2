@@ -1,0 +1,250 @@
+using System.Net;
+using System.Text;
+using Aiursoft.AgentKit;
+using Aiursoft.AgentKit.AgentRunner;
+using Aiursoft.AgentKit.Messages;
+using Aiursoft.MoongladeV2.Configuration;
+using Aiursoft.MoongladeV2.Entities;
+using Aiursoft.MoongladeV2.InMemory;
+using Aiursoft.MoongladeV2.Services;
+using Aiursoft.MoongladeV2.Services.Agents;
+using Aiursoft.MoongladeV2.Services.FileStorage;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Logging.Abstractions;
+using Newtonsoft.Json.Linq;
+
+namespace Aiursoft.MoongladeV2.Tests;
+
+[TestClass]
+public sealed class BlogAgentBackendTests
+{
+    private sealed class StubHttpClientFactory(HttpMessageHandler handler) : IHttpClientFactory
+    {
+        public HttpClient CreateClient(string name) => new(handler, disposeHandler: false);
+    }
+
+    private sealed class CaptureHandler(Func<HttpRequestMessage, string, HttpResponseMessage> respond) : HttpMessageHandler
+    {
+        public List<string> Bodies { get; } = [];
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            var body = request.Content == null ? string.Empty : await request.Content.ReadAsStringAsync(cancellationToken);
+            Bodies.Add(body);
+            return respond(request, body);
+        }
+    }
+
+    private sealed class ScriptedModelClient(params Func<AgentModelRequest, AgentModelResponse>[] steps) : IAgentModelClient
+    {
+        private int index;
+        public List<AgentModelRequest> Requests { get; } = [];
+
+        public ValueTask<AgentModelResponse> CompleteAsync(AgentModelRequest request, CancellationToken cancellationToken)
+        {
+            Requests.Add(request);
+            if (index >= steps.Length)
+                throw new InvalidOperationException("Unexpected extra model call.");
+            return ValueTask.FromResult(steps[index++](request));
+        }
+    }
+
+    private static (TemplateDbContext Db, GlobalSettingsService Settings, DocumentVectorSearchService VectorSearch) CreateContext(string dbName)
+    {
+        var options = new DbContextOptionsBuilder<InMemoryContext>()
+            .UseInMemoryDatabase(dbName)
+            .Options;
+        var db = new InMemoryContext(options);
+        var config = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                [$"GlobalSettings:{SettingsMap.OpenAiAgentInstance}"] = "https://agent.example/v1/chat/completions",
+                [$"GlobalSettings:{SettingsMap.OpenAiAgentModel}"] = "test-model",
+                [$"GlobalSettings:{SettingsMap.EnableEmbeddingBasedSearch}"] = "False",
+                ["Storage:Path"] = Path.Combine(Path.GetTempPath(), "MoongladeV2-AgentUnit-" + Guid.NewGuid())
+            })
+            .Build();
+
+        var cache = new MemoryCache(new MemoryCacheOptions());
+        var dataProtection = DataProtectionProvider.Create("MoongladeV2Tests");
+        var rootProvider = new StorageRootPathProvider(config);
+        var foldersProvider = new FeatureFoldersProvider(rootProvider);
+        var storage = new StorageService(foldersProvider, new FileLockProvider(cache), dataProtection, config);
+        var settings = new GlobalSettingsService(
+            db,
+            config,
+            storage,
+            cache,
+            dataProtection,
+            NullLogger<GlobalSettingsService>.Instance);
+
+        var embeddingCache = new DocumentEmbeddingCache(NullLogger<DocumentEmbeddingCache>.Instance);
+        var vectorSearch = new DocumentVectorSearchService(
+            db,
+            embeddingCache,
+            settings,
+            new StubHttpClientFactory(new CaptureHandler((_, _) => new HttpResponseMessage(HttpStatusCode.OK))),
+            NullLogger<DocumentVectorSearchService>.Instance);
+
+        return (db, settings, vectorSearch);
+    }
+
+    private static async Task<(MarkdownDocument Published, MarkdownDocument Draft)> SeedPostsAsync(TemplateDbContext db)
+    {
+        var author = new User
+        {
+            Id = "author-1",
+            UserName = "anduin",
+            DisplayName = "Anduin"
+        };
+        db.Users.Add(author);
+
+        var published = new MarkdownDocument
+        {
+            Id = Guid.NewGuid(),
+            UserId = author.Id,
+            Title = "Building Reliable Linux Desktops",
+            Slug = "building-reliable-linux-desktops",
+            CreationTime = new DateTime(2026, 12, 10, 8, 0, 0, DateTimeKind.Utc),
+            SlugDate = new DateTime(2026, 12, 10, 0, 0, 0, DateTimeKind.Utc),
+            Tags = "linux,desktop,anduinos",
+            Content = "## Architecture\nWe use immutable snapshots and clean apt defaults.\n### Updates\nAutomatic security updates keep users safe.",
+            IsPublic = true
+        };
+
+        var draft = new MarkdownDocument
+        {
+            Id = Guid.NewGuid(),
+            UserId = author.Id,
+            Title = "Secret Unpublished Draft on Linux Desktops",
+            Slug = "secret-unpublished-draft",
+            CreationTime = new DateTime(2026, 12, 12, 8, 0, 0, DateTimeKind.Utc),
+            Tags = "linux,secret",
+            Content = "TOP_SECRET_DRAFT_TOKEN_99999 should never be exposed to visitors.",
+            IsPublic = false
+        };
+
+        db.MarkdownDocuments.AddRange(published, draft);
+        await db.SaveChangesAsync();
+        return (published, draft);
+    }
+
+    [TestMethod]
+    public async Task SearchTool_OnlyReturnsPublishedPostsAndNeverLeaksDrafts()
+    {
+        var (db, _, vectorSearch) = CreateContext(nameof(SearchTool_OnlyReturnsPublishedPostsAndNeverLeaksDrafts));
+        await using var _ = db;
+        var (published, draft) = await SeedPostsAsync(db);
+
+        var tool = new DocumentSearchAgentTool(db, vectorSearch, new HttpContextAccessor());
+        tool.ConfigureExecution(0, "en-US", string.Empty);
+
+        var result = await tool.ExecuteAsync(new JObject { ["query"] = "Linux Desktops" }, CancellationToken.None);
+        var items = (JArray)result["results"]!;
+        Assert.AreEqual(1, items.Count);
+        Assert.AreEqual("[D1]", items[0]["label"]!.Value<string>());
+        Assert.AreEqual(published.Title, items[0]["title"]!.Value<string>());
+        Assert.AreEqual("/post/2026/12/10/building-reliable-linux-desktops", items[0]["url"]!.Value<string>());
+
+        var secretSearch = await tool.ExecuteAsync(new JObject { ["query"] = "TOP_SECRET_DRAFT_TOKEN_99999" }, CancellationToken.None);
+        Assert.AreEqual(0, ((JArray)secretSearch["results"]!).Count);
+        Assert.IsFalse(tool.Citations.Any(c => c.Path == draft.Id.ToString("D")));
+    }
+
+    [TestMethod]
+    public async Task CurrentDocumentContextProvider_ResolvesPublishedPostAndRejectsDraft()
+    {
+        var (db, _, _) = CreateContext(nameof(CurrentDocumentContextProvider_ResolvesPublishedPostAndRejectsDraft));
+        await using var _ = db;
+        var (published, draft) = await SeedPostsAsync(db);
+
+        var provider = new CurrentDocumentContextProvider(db);
+
+        var resolved = await provider.ResolveAsync(published.Id.ToString("D"), "en-US");
+        Assert.IsNotNull(resolved);
+        Assert.AreEqual(published.Title, resolved.Title);
+        Assert.AreEqual("/post/2026/12/10/building-reliable-linux-desktops", resolved.Url);
+        Assert.AreEqual("2026-12-10", resolved.PublishedDate);
+        Assert.IsTrue(resolved.OutlineHeadings.Contains("## Architecture"));
+        Assert.IsTrue(resolved.OutlineHeadings.Contains("### Updates"));
+
+        var draftResolved = await provider.ResolveAsync(draft.Id.ToString("D"), "en-US");
+        Assert.IsNull(draftResolved);
+
+        var invalidResolved = await provider.ResolveAsync("not-a-guid", "en-US");
+        Assert.IsNull(invalidResolved);
+    }
+
+    [TestMethod]
+    public async Task GroundedBlogAnswerService_MaxIterationsSynthesizesAnswerWithoutTools()
+    {
+        var (db, settings, vectorSearch) = CreateContext(nameof(GroundedBlogAnswerService_MaxIterationsSynthesizesAnswerWithoutTools));
+        await using var _ = db;
+        await SeedPostsAsync(db);
+
+        var searchTool = new DocumentSearchAgentTool(db, vectorSearch, new HttpContextAccessor());
+        var catalog = new DocumentAgentToolCatalog(searchTool);
+        var limiter = new AgentRequestLimiter();
+
+        var client = new ScriptedModelClient(
+            _ => new AgentModelResponse([new ToolCallBlock(new ToolCall("c1", DocumentSearchAgentTool.Name, new JObject { ["query"] = "Linux Desktops" }))], AgentFinishReason.ToolCalls),
+            _ => new AgentModelResponse([new ToolCallBlock(new ToolCall("c2", DocumentSearchAgentTool.Name, new JObject { ["query"] = "immutable snapshots" }))], AgentFinishReason.ToolCalls),
+            _ => new AgentModelResponse([new ToolCallBlock(new ToolCall("c3", DocumentSearchAgentTool.Name, new JObject { ["query"] = "security updates" }))], AgentFinishReason.ToolCalls),
+            req =>
+            {
+                Assert.AreEqual(0, req.Tools.Count, "Final synthesis pass must omit tools.");
+                return new AgentModelResponse([new TextBlock("The author uses immutable snapshots and automatic security updates [D1].")]);
+            });
+
+        var runner = AgentRunnerFactory.CreateBounded(client);
+        var service = new GroundedDocumentAnswerService(runner, catalog, searchTool, limiter, settings);
+
+        var turn = await service.ExecuteTurnAsync(
+            "How does the author build reliable Linux desktops?",
+            [],
+            0,
+            "en-US",
+            string.Empty,
+            null,
+            null,
+            CancellationToken.None);
+
+        Assert.AreEqual(DocumentAnswerStatus.Completed, turn.Answer.Status);
+        Assert.IsTrue(turn.Answer.SufficientEvidence);
+        Assert.AreEqual(1, turn.Answer.Citations.Count);
+        Assert.AreEqual("/post/2026/12/10/building-reliable-linux-desktops", turn.Answer.Citations[0].Url);
+        Assert.AreEqual(4, client.Requests.Count);
+        Assert.IsFalse(turn.Transcript.Any(m => m.IsMeta && m.Content.OfType<TextBlock>().Any(t => t.Text.Contains("Do NOT call any tools", StringComparison.Ordinal))));
+    }
+
+    [TestMethod]
+    public async Task OpenAiCompatibleAgentModelClient_OmitsToolsPropertyWhenToolsEmpty()
+    {
+        var (db, settings, _) = CreateContext(nameof(OpenAiCompatibleAgentModelClient_OmitsToolsPropertyWhenToolsEmpty));
+        await using var _ = db;
+
+        var handler = new CaptureHandler((_, _) => new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent(
+                """{"choices":[{"message":{"content":"Done"},"finish_reason":"stop"}]}""",
+                Encoding.UTF8,
+                "application/json")
+        });
+
+        var modelClient = new OpenAiCompatibleAgentModelClient(
+            new StubHttpClientFactory(handler),
+            settings,
+            NullLogger<OpenAiCompatibleAgentModelClient>.Instance);
+
+        var response = await modelClient.CompleteAsync(
+            new AgentModelRequest([new TranscriptMessage(TranscriptRole.User, [new TextBlock("Hi")])], []),
+            CancellationToken.None);
+
+        Assert.AreEqual(AgentFinishReason.Stop, response.FinishReason);
+        Assert.AreEqual(1, handler.Bodies.Count);
+        var wireJson = JObject.Parse(handler.Bodies[0]);
+        Assert.IsNull(wireJson["tools"], "Empty tools list must be omitted from OpenAI-compatible wire JSON.");
+    }
+}

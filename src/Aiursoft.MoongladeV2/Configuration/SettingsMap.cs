@@ -29,6 +29,13 @@ public class SettingsMap
     public const string OpenAiModel = "OpenAiModel";
     public const string OpenAiApiToken = "OpenAiApiToken";
 
+    // ── AI: Blog Assistant (5 settings) ────────────────────────────────────────
+    public const string OpenAiAgentInstance = "OpenAiAgentInstance";
+    public const string OpenAiAgentModel = "OpenAiAgentModel";
+    public const string OpenAiAgentApiToken = "OpenAiAgentApiToken";
+    public const string OpenAiAgentCustomInstruction = "OpenAiAgentCustomInstruction";
+    public const string AllowAnonymousAgent = "AllowAnonymousAgent";
+
     // ── AI: Embedding / Vector Search (3 settings) ─────────────────────────────
     public const string EmbeddingOllamaInstance = "EmbeddingOllamaInstance";
     public const string EmbeddingModel = "EmbeddingModel";
@@ -206,6 +213,48 @@ public class SettingsMap
             Description = Localizer["Bearer token for the OpenAI Chat Endpoint, e.g. sk-abc123. Leave empty if the endpoint does not require authentication."],
             Type = SettingType.Text,
             DefaultValue = ""
+        },
+
+        // ── AI: Blog Assistant (5 settings) ─────────────────────────────────────
+        new GlobalSettingDefinition
+        {
+            Key = OpenAiAgentInstance,
+            Name = Localizer["Agent Endpoint"],
+            Description = Localizer["The OpenAI-compatible chat completions endpoint used only by the Blog Assistant. Must be the full URL including /v1/chat/completions."],
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = OpenAiAgentModel,
+            Name = Localizer["Agent Model"],
+            Description = Localizer["The model name used for grounded blog answers. It must be available at the Agent Endpoint."],
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = OpenAiAgentApiToken,
+            Name = Localizer["Agent API Token"],
+            Description = Localizer["The bearer token sent only to the Agent Endpoint. Leave empty if that endpoint does not require authentication."],
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = OpenAiAgentCustomInstruction,
+            Name = Localizer["Agent Custom Instructions"],
+            Description = Localizer["Optional administrator guidance for the Blog Assistant. It can refine style or scope, but cannot override grounded-answer, citation, or safety rules."],
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = AllowAnonymousAgent,
+            Name = Localizer["Allow Anonymous Agent"],
+            Description = Localizer["Allow visitors who are not signed in to use the Blog Assistant with stricter rate limits (up to 4 questions per 15 minutes per IP and a site-wide anonymous budget)."],
+            Type = SettingType.Bool,
+            DefaultValue = "True"
         },
 
         // ── AI: Embedding / Vector Search ───────────────────────────────────────
