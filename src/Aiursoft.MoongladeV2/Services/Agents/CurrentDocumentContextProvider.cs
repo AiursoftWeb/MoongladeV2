@@ -10,6 +10,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Aiursoft.MoongladeV2.Services.Agents;
 
 public sealed record CurrentDocumentContext(
+    string PostId,
     string Title,
     string Url,
     string PublishedDate,
@@ -82,6 +83,7 @@ public sealed class CurrentDocumentContextProvider(TemplateDbContext db) : IScop
         var excerpt = SanitizeMultiline(content, MaxExcerptLength);
 
         return new CurrentDocumentContext(
+            PostId: normalized,
             Title: string.IsNullOrWhiteSpace(title) ? "Untitled" : title,
             Url: PostUrlService.BuildUrl(document),
             PublishedDate: document.CreationTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
@@ -100,6 +102,7 @@ public sealed class CurrentDocumentContextProvider(TemplateDbContext db) : IScop
             builder.AppendLine("Note: The visitor navigated to a different blog post since the previous turn. Resolve references like 'this post' or 'this article' to the post below and call search_posts before citing it.");
         }
 
+        builder.Append("PostId: ").AppendLine(context.PostId);
         builder.Append("Title: ").AppendLine(context.Title);
         builder.Append("URL: ").AppendLine(context.Url);
         builder.Append("Published: ").AppendLine(context.PublishedDate);
