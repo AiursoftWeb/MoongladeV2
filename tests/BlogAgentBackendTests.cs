@@ -187,7 +187,8 @@ public sealed class BlogAgentBackendTests
 
         var searchTool = new DocumentSearchAgentTool(db, vectorSearch, new HttpContextAccessor());
         var readPostTool = new ReadPostAgentTool(db, searchTool);
-        var catalog = new DocumentAgentToolCatalog(searchTool, readPostTool);
+        var listRecentTool = new ListRecentPostsAgentTool(db, searchTool);
+        var catalog = new DocumentAgentToolCatalog(searchTool, readPostTool, listRecentTool);
         var limiter = new AgentRequestLimiter();
 
         var client = new ScriptedModelClient(
@@ -266,7 +267,8 @@ public sealed class BlogAgentBackendTests
 
         var searchTool = new DocumentSearchAgentTool(db, vectorSearch, new HttpContextAccessor());
         var readPostTool = new ReadPostAgentTool(db, searchTool);
-        var catalog = new DocumentAgentToolCatalog(searchTool, readPostTool);
+        var listRecentTool = new ListRecentPostsAgentTool(db, searchTool);
+        var catalog = new DocumentAgentToolCatalog(searchTool, readPostTool, listRecentTool);
         var limiter = new AgentRequestLimiter();
 
         var client = new ScriptedModelClient(
@@ -293,6 +295,85 @@ public sealed class BlogAgentBackendTests
         Assert.AreEqual(1, turn.Answer.Citations.Count);
         Assert.AreEqual("[D1]", turn.Answer.Citations[0].Label);
         Assert.AreEqual("/post/2026/12/10/building-reliable-linux-desktops", turn.Answer.Citations[0].Url);
+    }
+
+    [TestMethod]
+    public async Task ListRecentPostsTool_ReturnsPublishedPostsNewestFirst_FiltersByTag_AndExcludesDrafts()
+    {
+        var (db, _, vectorSearch) = CreateContext(nameof(ListRecentPostsTool_ReturnsPublishedPostsNewestFirst_FiltersByTag_AndExcludesDrafts));
+        await using var _ = db;
+        var (published, draft) = await SeedPostsAsync(db);
+
+        var newer = new MarkdownDocument
+        {
+            Id = Guid.NewGuid(),
+            UserId = published.UserId,
+            Title = "Newer AI Engineering Notes",
+            Slug = "newer-ai-engineering-notes",
+            CreationTime = new DateTime(2026, 12, 13, 8, 0, 0, DateTimeKind.Utc),
+            SlugDate = new DateTime(2026, 12, 13, 0, 0, 0, DateTimeKind.Utc),
+            Tags = "ai,engineering",
+            Content = "Practical notes on AI engineering.",
+            IsPublic = true
+        };
+        db.MarkdownDocuments.Add(newer);
+        await db.SaveChangesAsync();
+
+        var searchTool = new DocumentSearchAgentTool(db, vectorSearch, new HttpContextAccessor());
+        searchTool.ConfigureExecution(0, "en-US", string.Empty);
+        var listTool = new ListRecentPostsAgentTool(db, searchTool);
+
+        var allResult = await listTool.ExecuteAsync(new JObject { ["limit"] = 5 }, CancellationToken.None);
+        Assert.AreEqual(2, allResult["totalPublishedPosts"]!.Value<int>());
+        var posts = (JArray)allResult["posts"]!;
+        Assert.AreEqual(2, posts.Count);
+        Assert.AreEqual(newer.Title, posts[0]["title"]!.Value<string>());
+        Assert.AreEqual("2026-12-13", posts[0]["publishedDate"]!.Value<string>());
+        Assert.AreEqual(published.Title, posts[1]["title"]!.Value<string>());
+        Assert.IsFalse(searchTool.Citations.Any(c => c.Path == draft.Id.ToString("D")));
+
+        var taggedResult = await listTool.ExecuteAsync(new JObject { ["tag"] = "anduinos" }, CancellationToken.None);
+        var taggedPosts = (JArray)taggedResult["posts"]!;
+        Assert.AreEqual(1, taggedPosts.Count);
+        Assert.AreEqual(published.Title, taggedPosts[0]["title"]!.Value<string>());
+    }
+
+    [TestMethod]
+    public async Task GroundedBlogAnswerService_PreservesConciseHonestNotFoundReplyAfterRetrieval()
+    {
+        var (db, settings, vectorSearch) = CreateContext(nameof(GroundedBlogAnswerService_PreservesConciseHonestNotFoundReplyAfterRetrieval));
+        await using var _ = db;
+        await SeedPostsAsync(db);
+
+        var searchTool = new DocumentSearchAgentTool(db, vectorSearch, new HttpContextAccessor());
+        var readPostTool = new ReadPostAgentTool(db, searchTool);
+        var listRecentTool = new ListRecentPostsAgentTool(db, searchTool);
+        var catalog = new DocumentAgentToolCatalog(searchTool, readPostTool, listRecentTool);
+        var limiter = new AgentRequestLimiter();
+
+        const string honestReply = "已发布的博客文章中并没有提及更新频率变低的原因，因此无法从现有博客内容中回答这个问题。";
+        var client = new ScriptedModelClient(
+            _ => new AgentModelResponse(
+                [new ToolCallBlock(new ToolCall("l1", ListRecentPostsAgentTool.Name, new JObject { ["limit"] = 5 }))],
+                AgentFinishReason.ToolCalls),
+            _ => new AgentModelResponse([new TextBlock(honestReply)]));
+
+        var runner = AgentRunnerFactory.CreateBounded(client);
+        var service = new GroundedDocumentAnswerService(runner, catalog, searchTool, limiter, settings);
+
+        var turn = await service.ExecuteTurnAsync(
+            "吉姆怎么这么大半年就写了两篇博客",
+            [],
+            0,
+            "zh-CN",
+            string.Empty,
+            null,
+            null,
+            CancellationToken.None);
+
+        Assert.AreEqual(DocumentAnswerStatus.InsufficientEvidence, turn.Answer.Status);
+        Assert.IsFalse(turn.Answer.SufficientEvidence);
+        Assert.AreEqual(honestReply, turn.Answer.Answer);
     }
 
     [TestMethod]

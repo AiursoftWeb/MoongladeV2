@@ -30,7 +30,8 @@ public interface IDocumentAgentToolCatalog
 
 public sealed class DocumentAgentToolCatalog(
     DocumentSearchAgentTool searchTool,
-    ReadPostAgentTool readPostTool) : IDocumentAgentToolCatalog
+    ReadPostAgentTool readPostTool,
+    ListRecentPostsAgentTool listRecentPostsTool) : IDocumentAgentToolCatalog
 {
     private static readonly IReadOnlyDictionary<string, DocumentAgentToolPolicy> Policies =
         new Dictionary<string, DocumentAgentToolPolicy>(StringComparer.Ordinal)
@@ -44,12 +45,17 @@ public sealed class DocumentAgentToolCatalog(
                 ReadPostAgentTool.Name,
                 DocumentAgentToolRisk.ReadOnly,
                 RequiresApproval: false,
+                ExposeToModel: true),
+            [ListRecentPostsAgentTool.Name] = new(
+                ListRecentPostsAgentTool.Name,
+                DocumentAgentToolRisk.ReadOnly,
+                RequiresApproval: false,
                 ExposeToModel: true)
         };
 
     public IReadOnlyList<IAgentTool> GetTools()
     {
-        var tools = new IAgentTool[] { searchTool, readPostTool };
+        var tools = new IAgentTool[] { searchTool, readPostTool, listRecentPostsTool };
         foreach (var tool in tools)
         {
             if (!Policies.TryGetValue(tool.Definition.Name, out var policy) ||
