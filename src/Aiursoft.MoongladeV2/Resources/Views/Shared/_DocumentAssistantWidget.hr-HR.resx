@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Analyzing your question…" xml:space="preserve">
+    <value>Analiziram vaše pitanje…</value>
+  </data>
+  <data name="Ask Blog Assistant" xml:space="preserve">
+    <value>Pitaj blog asistenta</value>
+  </data>
+  <data name="Ask a question about the blog posts" xml:space="preserve">
+    <value>Postavite pitanje o blog postovima</value>
+  </data>
+  <data name="Ask a question about the blog posts…" xml:space="preserve">
+    <value>Postavite pitanje o blog postovima…</value>
+  </data>
+  <data name="Ask about this post or any article…" xml:space="preserve">
+    <value>Pitajte o ovom članku ili bilo kojem drugom…</value>
+  </data>
+  <data name="Blog Assistant" xml:space="preserve">
+    <value>Blog pomoćnik</value>
+  </data>
+  <data name="Broadening search across blog posts…" xml:space="preserve">
+    <value>Širenje pretrage kroz blog objave…</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>Povezivanje prekinuto. Ponovno povezivanje…</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Trenutno</value>
+  </data>
+  <data name="Explain the main concepts or steps in this post" xml:space="preserve">
+    <value>Objasnite glavne koncepte ili korake u ovom članku</value>
+  </data>
+  <data name="Find related blog posts on this topic" xml:space="preserve">
+    <value>Pronađite povezane blog postove na ovu temu</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>Generiranje…</value>
+  </data>
+  <data name="Guest mode: up to 4 questions every 15 minutes." xml:space="preserve">
+    <value>Gostov način: najviše 4 pitanja svakih 15 minuta.</value>
+  </data>
+  <data name="Hi! Ask me anything while you read." xml:space="preserve">
+    <value>Bok! Pitaj me bilo što dok čitaš.</value>
+  </data>
+  <data name="I know which post you are reading and can search across all published blog posts with verified citations." xml:space="preserve">
+    <value>Znam koji ste članak u pitanju i mogu pretraživati sve objavljene blog članke s verificiranim citatima.</value>
+  </data>
+  <data name="I search across all published blog posts and attach clickable source references to every answer." xml:space="preserve">
+    <value>Pretražujem sve objavljene blog objave i uz svaki odgovor prilažem klikabilne reference na izvore.</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>Minimiziraj asistenta</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Nova razgovor</value>
+  </data>
+  <data name="No direct match for this query" xml:space="preserve">
+    <value>Nema izravnog odgovora na ovaj upit</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>Još nema nedavnih razgovora.</value>
+  </data>
+  <data name="Published blog posts companion" xml:space="preserve">
+    <value>Pomoćnik za objavljene blog postove</value>
+  </data>
+  <data name="Reading matched posts and drafting answer…" xml:space="preserve">
+    <value>Čitam pronađene objave i sastavljam odgovor…</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>Nedavne razgovore</value>
+  </data>
+  <data name="Recommend some posts to read first" xml:space="preserve">
+    <value>Preporučite neke članke za početno čitanje</value>
+  </data>
+  <data name="Remove conversation" xml:space="preserve">
+    <value>Ukloni razgovor</value>
+  </data>
+  <data name="Reviewed posts" xml:space="preserve">
+    <value>Pregledani članci</value>
+  </data>
+  <data name="Search query" xml:space="preserve">
+    <value>Upit za pretragu</value>
+  </data>
+  <data name="Searched blog posts" xml:space="preserve">
+    <value>Pretraženi blogovi</value>
+  </data>
+  <data name="Searching published posts…" xml:space="preserve">
+    <value>Pretraživanje objavljenih objava…</value>
+  </data>
+  <data name="Send question" xml:space="preserve">
+    <value>Pošalji pitanje</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Prijavite se</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Izvori</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>Zaustavi generiranje</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>Generiranje je zaustavljeno.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Zaustavljanje trenutnog okretaja…</value>
+  </data>
+  <data name="Summarize the key takeaways of this post" xml:space="preserve">
+    <value>Sažeti ključne zaključke ovog članka</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>Zahtjev nije mogao biti dovršen. Pokušajte ponovno.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>Ovaj razgovor je istekao. Pokrenite novi razgovor za nastavak.</value>
+  </data>
+  <data name="Understanding your question with this post…" xml:space="preserve">
+    <value>Razumijem vaše pitanje s ovim člankom…</value>
+  </data>
+  <data name="Up to 2 recent chats" xml:space="preserve">
+    <value>Do 2 nedavna razgovora</value>
+  </data>
+  <data name="Up to 5 recent chats" xml:space="preserve">
+    <value>Do 5 nedavnih razgovora</value>
+  </data>
+  <data name="What topics does this blog cover?" xml:space="preserve">
+    <value>Koje teme pokriva ovaj blog?</value>
+  </data>
+  <data name="turns" xml:space="preserve">
+    <value>potezi</value>
+  </data>
+
+</root>

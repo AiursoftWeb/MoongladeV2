@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Agent" xml:space="preserve">
+    <value>Agent</value>
+  </data>
+  <data name="Agent activity" xml:space="preserve">
+    <value>Aktywność agenta</value>
+  </data>
+  <data name="Answer" xml:space="preserve">
+    <value>Odpowiedź</value>
+  </data>
+  <data name="Ask a question about the published blog posts. Answers include post references; verify important details in the sources." xml:space="preserve">
+    <value>Zadaj pytanie dotyczące opublikowanych wpisów na blogu. Odpowiedzi zawierają odniesienia do wpisów; zweryfikuj ważne szczegóły w źródłach.</value>
+  </data>
+  <data name="Ask the blog" xml:space="preserve">
+    <value>Zapytaj bloga</value>
+  </data>
+  <data name="Blog Assistant" xml:space="preserve">
+    <value>Asystent bloga</value>
+  </data>
+  <data name="Blog post search completed" xml:space="preserve">
+    <value>Wyszukiwanie wpisów na blogu zakończone</value>
+  </data>
+  <data name="Blog post search could not be completed" xml:space="preserve">
+    <value>Wyszukiwanie wpisów blogowych nie mogło zostać zakończone</value>
+  </data>
+  <data name="Blog post search is waiting for approval" xml:space="preserve">
+    <value>Wyszukiwanie wpisów blogowych oczekuje na zatwierdzenie</value>
+  </data>
+  <data name="Connection interrupted. Retrying…" xml:space="preserve">
+    <value>Połączenie przerwane. Ponawianie…</value>
+  </data>
+  <data name="Guest mode: up to 4 questions every 15 minutes." xml:space="preserve">
+    <value>Tryb gościa: do 4 pytań co 15 minut.</value>
+  </data>
+  <data name="Matching posts" xml:space="preserve">
+    <value>Dopasowane wpisy</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Nowa rozmowa</value>
+  </data>
+  <data name="Press Enter to send and Shift+Enter for a new line." xml:space="preserve">
+    <value>Naciśnij Enter, aby wysłać, i Shift+Enter, aby dodać nową linię.</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Zapytanie</value>
+  </data>
+  <data name="Question" xml:space="preserve">
+    <value>Pytanie</value>
+  </data>
+  <data name="Ready for a follow-up question." xml:space="preserve">
+    <value>Gotowe na kolejne pytanie.</value>
+  </data>
+  <data name="Searching published blog posts" xml:space="preserve">
+    <value>Szukanie opublikowanych wpisów blogowych</value>
+  </data>
+  <data name="Searching published posts and preparing an answer…" xml:space="preserve">
+    <value>Wyszukiwanie opublikowanych wpisów i przygotowywanie odpowiedzi…</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Zaloguj się</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Źródła</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Zatrzymywanie bieżącej kolejki…</value>
+  </data>
+  <data name="The assistant is not configured. An administrator must configure the Agent Endpoint and Agent Model." xml:space="preserve">
+    <value>Asystent nie jest skonfigurowany. Administrator musi skonfigurować Agent Endpoint i Agent Model.</value>
+  </data>
+  <data name="The conversation expired or is no longer accessible. Start a new conversation." xml:space="preserve">
+    <value>Rozmowa wygasła lub nie jest już dostępna. Rozpocznij nową rozmowę.</value>
+  </data>
+  <data name="The request failed. Please try again." xml:space="preserve">
+    <value>Żądanie nie powiodło się. Spróbuj ponownie.</value>
+  </data>
+  <data name="The turn was cancelled." xml:space="preserve">
+    <value>Runda została anulowana.</value>
+  </data>
+  <data name="Tool call" xml:space="preserve">
+    <value>Wywołanie narzędzia</value>
+  </data>
+  <data name="View agent activity" xml:space="preserve">
+    <value>Wyświetl aktywność agenta</value>
+  </data>
+
+</root>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Analyzing your question…" xml:space="preserve">
+    <value>Sorusunuz analiz ediliyor…</value>
+  </data>
+  <data name="Ask Blog Assistant" xml:space="preserve">
+    <value>Blog Asistanına Sor</value>
+  </data>
+  <data name="Ask a question about the blog posts" xml:space="preserve">
+    <value>Blog gönderileri hakkında bir soru sorun</value>
+  </data>
+  <data name="Ask a question about the blog posts…" xml:space="preserve">
+    <value>Blog gönderileri hakkında bir soru sorun…</value>
+  </data>
+  <data name="Ask about this post or any article…" xml:space="preserve">
+    <value>Bu gönderi veya herhangi bir makale hakkında sorun…</value>
+  </data>
+  <data name="Blog Assistant" xml:space="preserve">
+    <value>Blog Asistanı</value>
+  </data>
+  <data name="Broadening search across blog posts…" xml:space="preserve">
+    <value>Blog gönderileri arasında arama genişletiliyor…</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>Bağlantı kesildi. Yeniden bağlanılıyor…</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Güncel</value>
+  </data>
+  <data name="Explain the main concepts or steps in this post" xml:space="preserve">
+    <value>Bu gönderideki temel kavramları veya adımları açıkla</value>
+  </data>
+  <data name="Find related blog posts on this topic" xml:space="preserve">
+    <value>Bu konu ile ilgili blog yazılarını bul</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>Oluşturuluyor…</value>
+  </data>
+  <data name="Guest mode: up to 4 questions every 15 minutes." xml:space="preserve">
+    <value>Misafir modu: 15 dakikada en fazla 4 soru.</value>
+  </data>
+  <data name="Hi! Ask me anything while you read." xml:space="preserve">
+    <value>Merhaba! Okurken bana istediğinizi sorun.</value>
+  </data>
+  <data name="I know which post you are reading and can search across all published blog posts with verified citations." xml:space="preserve">
+    <value>Hangi gönderiyi okuduğunuzu biliyorum ve doğrulanmış alıntılarla tüm yayınlanmış blog gönderileri arasında arama yapabilirim.</value>
+  </data>
+  <data name="I search across all published blog posts and attach clickable source references to every answer." xml:space="preserve">
+    <value>Tüm yayımlanmış blog gönderilerinde arama yapar ve her yanıtın yanına tıklanabilir kaynak referansları eklerim.</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>Yardımcıyı küçült</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Yeni sohbet</value>
+  </data>
+  <data name="No direct match for this query" xml:space="preserve">
+    <value>Bu sorgu için doğrudan eşleşme yok</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>Henüz son konuşma yok.</value>
+  </data>
+  <data name="Published blog posts companion" xml:space="preserve">
+    <value>Yayınlanmış blog gönderileri asistanı</value>
+  </data>
+  <data name="Reading matched posts and drafting answer…" xml:space="preserve">
+    <value>Eşleşen gönderiler okunuyor ve yanıt hazırlanıyor…</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>Son konuşmalar</value>
+  </data>
+  <data name="Recommend some posts to read first" xml:space="preserve">
+    <value>Önce okunacak bazı gönderiler önerin</value>
+  </data>
+  <data name="Remove conversation" xml:space="preserve">
+    <value>Sohbeti kaldır</value>
+  </data>
+  <data name="Reviewed posts" xml:space="preserve">
+    <value>İncelenen gönderiler</value>
+  </data>
+  <data name="Search query" xml:space="preserve">
+    <value>Arama sorgusu</value>
+  </data>
+  <data name="Searched blog posts" xml:space="preserve">
+    <value>Blog gönderileri arandı</value>
+  </data>
+  <data name="Searching published posts…" xml:space="preserve">
+    <value>Yayınlanmış gönderiler aranıyor…</value>
+  </data>
+  <data name="Send question" xml:space="preserve">
+    <value>Soruyu gönder</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Giriş yap</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Kaynaklar</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>Oluşturmayı Durdur</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>Üretime son verildi.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Mevcut tur durduruluyor…</value>
+  </data>
+  <data name="Summarize the key takeaways of this post" xml:space="preserve">
+    <value>Bu gönderinin ana noktalarını özetle</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>İstek tamamlanamadı. Lütfen tekrar deneyin.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>Bu sohbetin süresi doldu. Devam etmek için yeni bir sohbet başlatın.</value>
+  </data>
+  <data name="Understanding your question with this post…" xml:space="preserve">
+    <value>Soruğunuzu bu gönderiyle anlıyorum…</value>
+  </data>
+  <data name="Up to 2 recent chats" xml:space="preserve">
+    <value>En fazla 2 son sohbet</value>
+  </data>
+  <data name="Up to 5 recent chats" xml:space="preserve">
+    <value>En fazla 5 son sohbet</value>
+  </data>
+  <data name="What topics does this blog cover?" xml:space="preserve">
+    <value>Bu blog hangi konuları kapsıyor?</value>
+  </data>
+  <data name="turns" xml:space="preserve">
+    <value>tur</value>
+  </data>
+
+</root>
