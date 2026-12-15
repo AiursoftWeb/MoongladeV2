@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Analyzing your question…" xml:space="preserve">
+    <value>Menganalisis pertanyaan Anda…</value>
+  </data>
+  <data name="Ask Blog Assistant" xml:space="preserve">
+    <value>Tanya Asisten Blog</value>
+  </data>
+  <data name="Ask a question about the blog posts" xml:space="preserve">
+    <value>Ajukan pertanyaan tentang artikel blog</value>
+  </data>
+  <data name="Ask a question about the blog posts…" xml:space="preserve">
+    <value>Ajukan pertanyaan tentang artikel blog…</value>
+  </data>
+  <data name="Ask about this post or any article…" xml:space="preserve">
+    <value>Tanyakan tentang postingan ini atau artikel mana pun…</value>
+  </data>
+  <data name="Blog Assistant" xml:space="preserve">
+    <value>Asisten Blog</value>
+  </data>
+  <data name="Broadening search across blog posts…" xml:space="preserve">
+    <value>Memperluas pencarian di seluruh artikel blog…</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>Koneksi terputus. Menghubungkan kembali…</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Saat Ini</value>
+  </data>
+  <data name="Explain the main concepts or steps in this post" xml:space="preserve">
+    <value>Jelaskan konsep atau langkah utama dalam artikel ini</value>
+  </data>
+  <data name="Find related blog posts on this topic" xml:space="preserve">
+    <value>Cari artikel blog terkait tentang topik ini</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>Membuat…</value>
+  </data>
+  <data name="Guest mode: up to 4 questions every 15 minutes." xml:space="preserve">
+    <value>Mode tamu: maksimal 4 pertanyaan setiap 15 menit.</value>
+  </data>
+  <data name="Hi! Ask me anything while you read." xml:space="preserve">
+    <value>Halo! Tanyakan apa saja selama Anda membaca.</value>
+  </data>
+  <data name="I know which post you are reading and can search across all published blog posts with verified citations." xml:space="preserve">
+    <value>Saya tahu postingan mana yang sedang Anda baca dan dapat mencari di semua postingan blog yang dipublikasikan dengan sitasi yang terverifikasi.</value>
+  </data>
+  <data name="I search across all published blog posts and attach clickable source references to every answer." xml:space="preserve">
+    <value>Saya mencari di semua artikel blog yang diterbitkan dan menyertakan referensi sumber yang dapat diklik untuk setiap jawaban.</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>Minimalkan asisten</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Percakapan baru</value>
+  </data>
+  <data name="No direct match for this query" xml:space="preserve">
+    <value>Tidak ada kecocokan langsung untuk kueri ini</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>Belum ada percakapan terbaru.</value>
+  </data>
+  <data name="Published blog posts companion" xml:space="preserve">
+    <value>Pendamping pos blog yang diterbitkan</value>
+  </data>
+  <data name="Reading matched posts and drafting answer…" xml:space="preserve">
+    <value>Membaca pos yang cocok dan menyusun jawaban…</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>Percakapan terbaru</value>
+  </data>
+  <data name="Recommend some posts to read first" xml:space="preserve">
+    <value>Rekomendasikan beberapa artikel untuk dibaca terlebih dahulu</value>
+  </data>
+  <data name="Remove conversation" xml:space="preserve">
+    <value>Hapus percakapan</value>
+  </data>
+  <data name="Reviewed posts" xml:space="preserve">
+    <value>Pos yang ditinjau</value>
+  </data>
+  <data name="Search query" xml:space="preserve">
+    <value>Kueri pencarian</value>
+  </data>
+  <data name="Searched blog posts" xml:space="preserve">
+    <value>Telah mencari artikel blog</value>
+  </data>
+  <data name="Searching published posts…" xml:space="preserve">
+    <value>Mencari postingan yang dipublikasikan…</value>
+  </data>
+  <data name="Send question" xml:space="preserve">
+    <value>Kirim pertanyaan</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Masuk</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Sumber</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>Hentikan pembuatan</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>Berhenti menghasilkan.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Menghentikan giliran saat ini…</value>
+  </data>
+  <data name="Summarize the key takeaways of this post" xml:space="preserve">
+    <value>Ringkas poin-poin utama dari postingan ini</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>Permintaan tidak dapat diselesaikan. Silakan coba lagi.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>Percakapan ini kedaluwarsa. Mulai percakapan baru untuk melanjutkan.</value>
+  </data>
+  <data name="Understanding your question with this post…" xml:space="preserve">
+    <value>Memahami pertanyaan Anda dengan postingan ini…</value>
+  </data>
+  <data name="Up to 2 recent chats" xml:space="preserve">
+    <value>Maks. 2 chat terakhir</value>
+  </data>
+  <data name="Up to 5 recent chats" xml:space="preserve">
+    <value>Hingga 5 obrolan terbaru</value>
+  </data>
+  <data name="What topics does this blog cover?" xml:space="preserve">
+    <value>Topik apa yang dibahas oleh blog ini?</value>
+  </data>
+  <data name="turns" xml:space="preserve">
+    <value>giliran</value>
+  </data>
+
+</root>

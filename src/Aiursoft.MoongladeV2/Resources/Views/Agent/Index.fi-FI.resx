@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Agent" xml:space="preserve">
+    <value>Agentti</value>
+  </data>
+  <data name="Agent activity" xml:space="preserve">
+    <value>Agentin toiminta</value>
+  </data>
+  <data name="Answer" xml:space="preserve">
+    <value>Vastaus</value>
+  </data>
+  <data name="Ask a question about the published blog posts. Answers include post references; verify important details in the sources." xml:space="preserve">
+    <value>Kysy kysymys julkaisemista blogikirjoituksista. Vastaukset sisältävät viittaukset kirjoituksiin; tarkista tärkeät tiedot lähteistä.</value>
+  </data>
+  <data name="Ask the blog" xml:space="preserve">
+    <value>Kysy blogista</value>
+  </data>
+  <data name="Blog Assistant" xml:space="preserve">
+    <value>Blogiavustaja</value>
+  </data>
+  <data name="Blog post search completed" xml:space="preserve">
+    <value>Bloggausten haku suoritettu</value>
+  </data>
+  <data name="Blog post search could not be completed" xml:space="preserve">
+    <value>Bloggausten haku ei voitu suorittaa</value>
+  </data>
+  <data name="Blog post search is waiting for approval" xml:space="preserve">
+    <value>Bloggausten haku odottaa hyväksyntää</value>
+  </data>
+  <data name="Connection interrupted. Retrying…" xml:space="preserve">
+    <value>Yhteys katkaistiin. Yritetään uudelleen…</value>
+  </data>
+  <data name="Guest mode: up to 4 questions every 15 minutes." xml:space="preserve">
+    <value>Vierailija-tila: enintään 4 kysymystä 15 minuutin välein.</value>
+  </data>
+  <data name="Matching posts" xml:space="preserve">
+    <value>Osumat</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Uusi keskustelu</value>
+  </data>
+  <data name="Press Enter to send and Shift+Enter for a new line." xml:space="preserve">
+    <value>Paina Enter -näppäintä lähettääksesi ja Shift+Enter -yhdistelmää uuden rivin luomiseksi.</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Kysely</value>
+  </data>
+  <data name="Question" xml:space="preserve">
+    <value>Kysymys</value>
+  </data>
+  <data name="Ready for a follow-up question." xml:space="preserve">
+    <value>Valmis seuraavaan kysymykseen.</value>
+  </data>
+  <data name="Searching published blog posts" xml:space="preserve">
+    <value>Haetaan julkaistuja blogijulkaisuja</value>
+  </data>
+  <data name="Searching published posts and preparing an answer…" xml:space="preserve">
+    <value>Haetaan julkaisemattomia julkaisuja ja valmistellaan vastausta…</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Kirjaudu</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Lähteet</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Pysäytä</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Käytössä olevan vuoron pysäytetään…</value>
+  </data>
+  <data name="The assistant is not configured. An administrator must configure the Agent Endpoint and Agent Model." xml:space="preserve">
+    <value>Avustaja ei ole määritetty. Ylläpitäjän on määritettävä Agent Endpoint ja Agent Model.</value>
+  </data>
+  <data name="The conversation expired or is no longer accessible. Start a new conversation." xml:space="preserve">
+    <value>Keskustelu on vanhentunut tai sitä ei enää voi käyttää. Aloita uusi keskustelu.</value>
+  </data>
+  <data name="The request failed. Please try again." xml:space="preserve">
+    <value>Pyyntö epäonnistui. Yritä uudelleen.</value>
+  </data>
+  <data name="The turn was cancelled." xml:space="preserve">
+    <value>Vaihe peruutettiin.</value>
+  </data>
+  <data name="Tool call" xml:space="preserve">
+    <value>Työkalukutsu</value>
+  </data>
+  <data name="View agent activity" xml:space="preserve">
+    <value>Näytä agentin toiminta</value>
+  </data>
+
+</root>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Analyzing your question…" xml:space="preserve">
+    <value>Se analizează întrebarea dvs.…</value>
+  </data>
+  <data name="Ask Blog Assistant" xml:space="preserve">
+    <value>Întreabă Asistentul Blog</value>
+  </data>
+  <data name="Ask a question about the blog posts" xml:space="preserve">
+    <value>Pune o întrebare despre articolele de pe blog</value>
+  </data>
+  <data name="Ask a question about the blog posts…" xml:space="preserve">
+    <value>Puneți o întrebare despre articolele din blog…</value>
+  </data>
+  <data name="Ask about this post or any article…" xml:space="preserve">
+    <value>Întreabă despre acest post sau orice articol…</value>
+  </data>
+  <data name="Blog Assistant" xml:space="preserve">
+    <value>Asistent de blog</value>
+  </data>
+  <data name="Broadening search across blog posts…" xml:space="preserve">
+    <value>Extinderea căutării în toate articolele blogului…</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>Conexiune întreruptă. Reconectare…</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Curent</value>
+  </data>
+  <data name="Explain the main concepts or steps in this post" xml:space="preserve">
+    <value>Explică conceptele sau pașii principali din acest articol</value>
+  </data>
+  <data name="Find related blog posts on this topic" xml:space="preserve">
+    <value>Găsește articole de blog conexe pe această temă</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>Se generează…</value>
+  </data>
+  <data name="Guest mode: up to 4 questions every 15 minutes." xml:space="preserve">
+    <value>Modus invitat: până la 4 întrebări la fiecare 15 de minute.</value>
+  </data>
+  <data name="Hi! Ask me anything while you read." xml:space="preserve">
+    <value>Salut! Întreabă-mă orice în timp ce citești.</value>
+  </data>
+  <data name="I know which post you are reading and can search across all published blog posts with verified citations." xml:space="preserve">
+    <value>Știu care este articolul pe care îl citiți și pot căuta prin toate articolele de blog publicate, cu citări verificate.</value>
+  </data>
+  <data name="I search across all published blog posts and attach clickable source references to every answer." xml:space="preserve">
+    <value>Caut prin toate articolele publicate pe blog și atașez referințe sursă clipabile la fiecare răspuns.</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>Minimizează asistentul</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Conversație nouă</value>
+  </data>
+  <data name="No direct match for this query" xml:space="preserve">
+    <value>Nicio potrivire directă pentru această interogare</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>Nicio conversație recentă încă.</value>
+  </data>
+  <data name="Published blog posts companion" xml:space="preserve">
+    <value>Asistent pentru articole publicate</value>
+  </data>
+  <data name="Reading matched posts and drafting answer…" xml:space="preserve">
+    <value>Se citesc articolele potrivite și se redactează răspunsul…</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>Conversații recente</value>
+  </data>
+  <data name="Recommend some posts to read first" xml:space="preserve">
+    <value>Recomandă câteva articole de citit în primul rând</value>
+  </data>
+  <data name="Remove conversation" xml:space="preserve">
+    <value>Șterge conversația</value>
+  </data>
+  <data name="Reviewed posts" xml:space="preserve">
+    <value>Articole revizuite</value>
+  </data>
+  <data name="Search query" xml:space="preserve">
+    <value>Interogare de căutare</value>
+  </data>
+  <data name="Searched blog posts" xml:space="preserve">
+    <value>Articole de blog căutate</value>
+  </data>
+  <data name="Searching published posts…" xml:space="preserve">
+    <value>Se caută articole publicate…</value>
+  </data>
+  <data name="Send question" xml:space="preserve">
+    <value>Trimite întrebarea</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Autentificare</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Surse</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>Oprește generarea</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>Generare oprită.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Se oprește runda curentă…</value>
+  </data>
+  <data name="Summarize the key takeaways of this post" xml:space="preserve">
+    <value>Rezumați ideile principale din acest articol</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>Cererea nu a putut fi finalizată. Vă rugăm să încercați din nou.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>Această conversație a expirat. Începeți o conversație nouă pentru a continua.</value>
+  </data>
+  <data name="Understanding your question with this post…" xml:space="preserve">
+    <value>Înțelegerea întrebării dvs. cu acest articol…</value>
+  </data>
+  <data name="Up to 2 recent chats" xml:space="preserve">
+    <value>Până la 2 conversații recente</value>
+  </data>
+  <data name="Up to 5 recent chats" xml:space="preserve">
+    <value>Până la 5 conversații recente</value>
+  </data>
+  <data name="What topics does this blog cover?" xml:space="preserve">
+    <value>Ce subiecte acoperă acest blog?</value>
+  </data>
+  <data name="turns" xml:space="preserve">
+    <value>turi</value>
+  </data>
+
+</root>

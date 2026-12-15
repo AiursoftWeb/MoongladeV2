@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Agent" xml:space="preserve">
+    <value>Agent</value>
+  </data>
+  <data name="Agent activity" xml:space="preserve">
+    <value>Agentaktivitet</value>
+  </data>
+  <data name="Answer" xml:space="preserve">
+    <value>Svar</value>
+  </data>
+  <data name="Ask a question about the published blog posts. Answers include post references; verify important details in the sources." xml:space="preserve">
+    <value>Stil et spørgsmål om de publicerede blogindlæg. Svarene indeholder referencer til indlæg; verificer vigtige detaljer i kilderne.</value>
+  </data>
+  <data name="Ask the blog" xml:space="preserve">
+    <value>Spørg bloggen</value>
+  </data>
+  <data name="Blog Assistant" xml:space="preserve">
+    <value>Blogassistent</value>
+  </data>
+  <data name="Blog post search completed" xml:space="preserve">
+    <value>Søgning i blogindlæg færdig</value>
+  </data>
+  <data name="Blog post search could not be completed" xml:space="preserve">
+    <value>Søgning af blogindlæg kunne ikke gennemføres</value>
+  </data>
+  <data name="Blog post search is waiting for approval" xml:space="preserve">
+    <value>Søgning af blogindlæg venter på godkendelse</value>
+  </data>
+  <data name="Connection interrupted. Retrying…" xml:space="preserve">
+    <value>Forbindelse afbrudt. Prøver igen…</value>
+  </data>
+  <data name="Guest mode: up to 4 questions every 15 minutes." xml:space="preserve">
+    <value>Gæstetilstand: op til 4 spørgsmål hver 15. minut.</value>
+  </data>
+  <data name="Matching posts" xml:space="preserve">
+    <value>Matchende indlæg</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Ny samtale</value>
+  </data>
+  <data name="Press Enter to send and Shift+Enter for a new line." xml:space="preserve">
+    <value>Tryk Enter for at sende og Shift+Enter for en ny linje.</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Query</value>
+  </data>
+  <data name="Question" xml:space="preserve">
+    <value>Spørgsmål</value>
+  </data>
+  <data name="Ready for a follow-up question." xml:space="preserve">
+    <value>Klar til et opfølgende spørgsmål.</value>
+  </data>
+  <data name="Searching published blog posts" xml:space="preserve">
+    <value>Søger i publicerede blogindlæg</value>
+  </data>
+  <data name="Searching published posts and preparing an answer…" xml:space="preserve">
+    <value>Søger i publicerede indlæg og forbereder et svar…</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Log ind</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Kilder</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Stopper den aktuelle runde…</value>
+  </data>
+  <data name="The assistant is not configured. An administrator must configure the Agent Endpoint and Agent Model." xml:space="preserve">
+    <value>Assistenten er ikke konfigureret. En administrator skal konfigurere Agent Endpoint og Agent Model.</value>
+  </data>
+  <data name="The conversation expired or is no longer accessible. Start a new conversation." xml:space="preserve">
+    <value>Samtalen er udløbet eller kan ikke længere tilgås. Start en ny samtale.</value>
+  </data>
+  <data name="The request failed. Please try again." xml:space="preserve">
+    <value>Anmodningen mislykkedes. Prøv venligst igen.</value>
+  </data>
+  <data name="The turn was cancelled." xml:space="preserve">
+    <value>Omgangen blev afbrudt.</value>
+  </data>
+  <data name="Tool call" xml:space="preserve">
+    <value>Værktøjsopkald</value>
+  </data>
+  <data name="View agent activity" xml:space="preserve">
+    <value>Vis agentaktivitet</value>
+  </data>
+
+</root>
