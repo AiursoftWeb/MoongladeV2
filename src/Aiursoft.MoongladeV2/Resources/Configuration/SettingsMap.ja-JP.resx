@@ -18,7 +18,22 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Allow Anonymous Comments" xml:space="preserve">
+      <data name="Agent API Token" xml:space="preserve">
+    <value>エージェント API トークン</value>
+  </data>
+  <data name="Agent Custom Instructions" xml:space="preserve">
+    <value>エージェントのカスタム指示</value>
+  </data>
+  <data name="Agent Endpoint" xml:space="preserve">
+    <value>エージェント エンドポイント</value>
+  </data>
+  <data name="Agent Model" xml:space="preserve">
+    <value>エージェントモデル</value>
+  </data>
+  <data name="Allow Anonymous Agent" xml:space="preserve">
+    <value>匿名エージェントの許可</value>
+  </data>
+  <data name="Allow Anonymous Comments" xml:space="preserve">
     <value>匿名コメントを許可する</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
@@ -29,6 +44,9 @@
   </data>
   <data name="Allow visitors to comment without signing in. Visitors must provide a name and pass the verification challenge." xml:space="preserve">
     <value>ログインせずに訪問者がコメントできるようにします。訪問者は名前を記入し、認証チャレンジに合格する必要があります。</value>
+  </data>
+  <data name="Allow visitors who are not signed in to use the Blog Assistant with stricter rate limits (up to 4 questions per 15 minutes per IP and a site-wide anonymous budget)." xml:space="preserve">
+    <value>サインインしていない訪問者が、より厳格なレート制限（IPアドレスごとに15分間で最大4問、サイト全体の匿名利用枠）付きでブログアシスタントを使用できるようにします。</value>
   </data>
   <data name="Bearer token for the Embedding Endpoint. Falls back to OpenAI API Token when empty." xml:space="preserve">
     <value>Embedding エンドポイント用の Bearer トークン。空の場合は OpenAI API トークンにフォールバックします。</value>
@@ -114,6 +132,9 @@
   <data name="OpenAI-compatible chat completions endpoint used for post translation. E.g. https://ollama.example.com/v1/chat/completions. Leave empty to disable AI translation." xml:space="preserve">
     <value>投稿後の翻訳に使用されるOpenAI互換のチャット完了エンドポイント。例: https://ollama.example.com/v1/chat/completions。AI翻訳を無効にするには空のままにしてください。</value>
   </data>
+  <data name="Optional administrator guidance for the Blog Assistant. It can refine style or scope, but cannot override grounded-answer, citation, or safety rules." xml:space="preserve">
+    <value>ブログアシスタント向けの任意の管理者ガイドラインです。スタイルや範囲の調整は可能ですが、根拠に基づく回答、引用、安全性に関するルールを上書きすることはできません。</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>プロジェクトロゴ</value>
   </data>
@@ -132,11 +153,17 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>中国本土ユーザー向けのICPライセンス番号。空欄のままにすると非表示になります。</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used only by the Blog Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>ブログアシスタントのみで使用されるOpenAI互換のチャット補完エンドポイント。/v1/chat/completionsを含む完全なURLである必要があります。</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>会社またはプロジェクトのURL。例: https://www.aiursoft.com</value>
   </data>
   <data name="The address of the company or project." xml:space="preserve">
     <value>会社またはプロジェクトの住所</value>
+  </data>
+  <data name="The bearer token sent only to the Agent Endpoint. Leave empty if that endpoint does not require authentication." xml:space="preserve">
+    <value>Agent Endpoint にのみ送信されるベアラートークン。そのエンドポイントが認証を必要としない場合は空欄にしてください。</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>会社またはプロジェクトのブランド名。例：Aiursoft。</value>
@@ -149,6 +176,9 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>ナビゲーションバーとフッターに表示されるプロジェクトのロゴ。jpg、png、svg形式をサポートしています。</value>
+  </data>
+  <data name="The model name used for grounded blog answers. It must be available at the Agent Endpoint." xml:space="preserve">
+    <value>グラウンデッドなブログ回答に使用するモデル名です。Agent Endpointで利用可能である必要があります。</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>フロントエンドに表示されるプロジェクト名です。</value>
