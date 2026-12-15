@@ -377,6 +377,51 @@ public sealed class BlogAgentBackendTests
     }
 
     [TestMethod]
+    public async Task GroundedBlogAnswerService_IncludesBlogIdentityInSystemPrompt()
+    {
+        var (db, settings, vectorSearch) = CreateContext(nameof(GroundedBlogAnswerService_IncludesBlogIdentityInSystemPrompt));
+        await using var _ = db;
+        await SeedPostsAsync(db);
+        await settings.UpdateSettingAsync(SettingsMap.ProjectName, "Anduin Xue");
+        await settings.UpdateSettingAsync(SettingsMap.BrandName, "Aiursoft");
+
+        var searchTool = new DocumentSearchAgentTool(db, vectorSearch, new HttpContextAccessor());
+        var readPostTool = new ReadPostAgentTool(db, searchTool);
+        var listRecentTool = new ListRecentPostsAgentTool(db, searchTool);
+        var catalog = new DocumentAgentToolCatalog(searchTool, readPostTool, listRecentTool);
+        var limiter = new AgentRequestLimiter();
+
+        var client = new ScriptedModelClient(
+            _ => new AgentModelResponse(
+                [new ToolCallBlock(new ToolCall("l1", ListRecentPostsAgentTool.Name, new JObject { ["limit"] = 5 }))],
+                AgentFinishReason.ToolCalls),
+            _ => new AgentModelResponse([new TextBlock("This is Anduin Xue's blog [D1].")]));
+
+        var runner = AgentRunnerFactory.CreateBounded(client);
+        var service = new GroundedDocumentAnswerService(runner, catalog, searchTool, limiter, settings);
+
+        var turn = await service.ExecuteTurnAsync(
+            "Who writes this blog?",
+            [],
+            0,
+            "en-US",
+            string.Empty,
+            null,
+            null,
+            CancellationToken.None);
+
+        Assert.AreEqual(DocumentAnswerStatus.Completed, turn.Answer.Status);
+        Assert.IsTrue(client.Requests.Count >= 1);
+        var systemText = client.Requests[0].Transcript
+            .First(m => m.Role == TranscriptRole.System)
+            .Content.OfType<TextBlock>()
+            .First().Text;
+        Assert.Contains("Blog / Site Name: Anduin Xue", systemText);
+        Assert.Contains("Brand: Aiursoft", systemText);
+        Assert.Contains("Do NOT assume a different person's name", systemText);
+    }
+
+    [TestMethod]
     public async Task OpenAiCompatibleAgentModelClient_OmitsToolsPropertyWhenToolsEmpty()
     {
         var (db, settings, _) = CreateContext(nameof(OpenAiCompatibleAgentModelClient_OmitsToolsPropertyWhenToolsEmpty));

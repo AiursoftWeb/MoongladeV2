@@ -147,8 +147,10 @@ public sealed class GroundedDocumentAnswerService : IDocumentTurnExecutor
     {
         searchTool.ConfigureExecution(nextLabel, culture, pathBase ?? string.Empty, onProcess);
         var customInstruction = await settings.GetSettingValueAsync(SettingsMap.OpenAiAgentCustomInstruction);
+        var siteName = await settings.GetSettingValueAsync(SettingsMap.ProjectName);
+        var brandName = await settings.GetSettingValueAsync(SettingsMap.BrandName);
         var hasPriorHistory = history.Any(message => message.Role != TranscriptRole.System);
-        var prompt = BuildPrompt(customInstruction, turnContext, hasPriorHistory);
+        var prompt = BuildPrompt(customInstruction, turnContext, hasPriorHistory, siteName, brandName);
         var messages = history
             .Where(message => message.Role != TranscriptRole.System)
             .Select(message => message.DeepCopy())
@@ -291,10 +293,33 @@ public sealed class GroundedDocumentAnswerService : IDocumentTurnExecutor
             committedTurnCitations);
     }
 
-    private static string BuildPrompt(string customInstruction, DocumentTurnContext? turnContext, bool hasPriorHistory = false)
+    private static string BuildPrompt(
+        string customInstruction,
+        DocumentTurnContext? turnContext,
+        bool hasPriorHistory = false,
+        string? siteName = null,
+        string? brandName = null)
     {
         var sb = new StringBuilder();
         sb.Append(PolicyPrefix);
+
+        var trimmedSiteName = siteName?.Trim();
+        var trimmedBrandName = brandName?.Trim();
+        if (!string.IsNullOrWhiteSpace(trimmedSiteName) || !string.IsNullOrWhiteSpace(trimmedBrandName))
+        {
+            sb.Append("\n\n--- Blog identity (reference metadata) ---\n");
+            if (!string.IsNullOrWhiteSpace(trimmedSiteName))
+            {
+                sb.Append("Blog / Site Name: ").Append(trimmedSiteName).Append('\n');
+            }
+            if (!string.IsNullOrWhiteSpace(trimmedBrandName) &&
+                !string.Equals(trimmedBrandName, trimmedSiteName, StringComparison.OrdinalIgnoreCase))
+            {
+                sb.Append("Brand: ").Append(trimmedBrandName).Append('\n');
+            }
+            sb.Append("All published posts retrieved by your tools belong to this blog. Do NOT assume a different person's name mentioned by the user refers to this blog's author unless the published posts explicitly confirm it.\n");
+            sb.Append("--- End blog identity ---");
+        }
 
         var currentDocument = turnContext?.CurrentDocument;
         var switchedPage = turnContext?.SwitchedDocumentPage == true ||
