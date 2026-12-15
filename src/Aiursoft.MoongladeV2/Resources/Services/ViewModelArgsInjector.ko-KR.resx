@@ -105,6 +105,9 @@
   <data name="Directory" xml:space="preserve">
     <value>디렉터리</value>
   </data>
+  <data name="Document Assistant" xml:space="preserve">
+    <value>문서 어시스턴트</value>
+  </data>
   <data name="Documents" xml:space="preserve">
     <value>문서</value>
   </data>

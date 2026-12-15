@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Analyzing your question…" xml:space="preserve">
+    <value>A analisar a sua pergunta…</value>
+  </data>
+  <data name="Ask Blog Assistant" xml:space="preserve">
+    <value>Pedir ao Assistente do Blog</value>
+  </data>
+  <data name="Ask a question about the blog posts" xml:space="preserve">
+    <value>Faça uma pergunta sobre as publicações do blogue</value>
+  </data>
+  <data name="Ask a question about the blog posts…" xml:space="preserve">
+    <value>Faça uma pergunta sobre os artigos do blogue…</value>
+  </data>
+  <data name="Ask about this post or any article…" xml:space="preserve">
+    <value>Faça perguntas sobre esta publicação ou qualquer artigo…</value>
+  </data>
+  <data name="Blog Assistant" xml:space="preserve">
+    <value>Assistente de Blog</value>
+  </data>
+  <data name="Broadening search across blog posts…" xml:space="preserve">
+    <value>A ampliar a pesquisa por artigos do blogue…</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>Ligação interrompida. A reconectar…</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Atual</value>
+  </data>
+  <data name="Explain the main concepts or steps in this post" xml:space="preserve">
+    <value>Explicar os conceitos ou passos principais deste artigo</value>
+  </data>
+  <data name="Find related blog posts on this topic" xml:space="preserve">
+    <value>Encontrar publicações de blog relacionadas com este tema</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>A gerar…</value>
+  </data>
+  <data name="Guest mode: up to 4 questions every 15 minutes." xml:space="preserve">
+    <value>Modo de convidado: até 4 perguntas a cada 15 minutos.</value>
+  </data>
+  <data name="Hi! Ask me anything while you read." xml:space="preserve">
+    <value>Olá! Pergunte-me o que quiser enquanto lê.</value>
+  </data>
+  <data name="I know which post you are reading and can search across all published blog posts with verified citations." xml:space="preserve">
+    <value>Sei qual publicação está a ler e posso procurar em todas as publicações de blog publicadas com citações verificadas.</value>
+  </data>
+  <data name="I search across all published blog posts and attach clickable source references to every answer." xml:space="preserve">
+    <value>Procuro em todos os artigos de blogue publicados e anexo referências de fonte clicáveis a cada resposta.</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>Minimizar assistente</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Nova conversa</value>
+  </data>
+  <data name="No direct match for this query" xml:space="preserve">
+    <value>Sem correspondência direta para esta consulta</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>Ainda não há conversas recentes.</value>
+  </data>
+  <data name="Published blog posts companion" xml:space="preserve">
+    <value>Companheiro de publicações de blog</value>
+  </data>
+  <data name="Reading matched posts and drafting answer…" xml:space="preserve">
+    <value>A ler publicações correspondentes e a redigir a resposta…</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>Conversas recentes</value>
+  </data>
+  <data name="Recommend some posts to read first" xml:space="preserve">
+    <value>Recomendar alguns artigos para ler primeiro</value>
+  </data>
+  <data name="Remove conversation" xml:space="preserve">
+    <value>Remover conversa</value>
+  </data>
+  <data name="Reviewed posts" xml:space="preserve">
+    <value>Publicações analisadas</value>
+  </data>
+  <data name="Search query" xml:space="preserve">
+    <value>Consulta de pesquisa</value>
+  </data>
+  <data name="Searched blog posts" xml:space="preserve">
+    <value>Artigos de blog pesquisados</value>
+  </data>
+  <data name="Searching published posts…" xml:space="preserve">
+    <value>A pesquisar publicações publicadas…</value>
+  </data>
+  <data name="Send question" xml:space="preserve">
+    <value>Enviar pergunta</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Iniciar sessão</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Fontes</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>Parar de gerar</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>Geração interrompida.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>A parar a vira atual…</value>
+  </data>
+  <data name="Summarize the key takeaways of this post" xml:space="preserve">
+    <value>Resuma os principais pontos deste artigo</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>O pedido não pôde ser concluído. Por favor, tente novamente.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>Esta conversa expirou. Inicie uma nova conversa para continuar.</value>
+  </data>
+  <data name="Understanding your question with this post…" xml:space="preserve">
+    <value>A compreender a sua pergunta com esta publicação…</value>
+  </data>
+  <data name="Up to 2 recent chats" xml:space="preserve">
+    <value>Até 2 conversas recentes</value>
+  </data>
+  <data name="Up to 5 recent chats" xml:space="preserve">
+    <value>Até 5 conversas recentes</value>
+  </data>
+  <data name="What topics does this blog cover?" xml:space="preserve">
+    <value>Que tópicos este blogue aborda?</value>
+  </data>
+  <data name="turns" xml:space="preserve">
+    <value>turnos</value>
+  </data>
+
+</root>

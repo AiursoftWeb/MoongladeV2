@@ -18,7 +18,22 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Allow Anonymous Comments" xml:space="preserve">
+      <data name="Agent API Token" xml:space="preserve">
+    <value>โทเคน API ของ Agent</value>
+  </data>
+  <data name="Agent Custom Instructions" xml:space="preserve">
+    <value>คำแนะนำเฉพาะของเอเจนต์</value>
+  </data>
+  <data name="Agent Endpoint" xml:space="preserve">
+    <value>ปลายทางเอเจนต์</value>
+  </data>
+  <data name="Agent Model" xml:space="preserve">
+    <value>โมเดลเอเจนต์</value>
+  </data>
+  <data name="Allow Anonymous Agent" xml:space="preserve">
+    <value>อนุญาตให้ใช้ Agent แบบไม่ระบุตัวตน</value>
+  </data>
+  <data name="Allow Anonymous Comments" xml:space="preserve">
     <value>อนุญาตให้แสดงความคิดเห็นแบบไม่ระบุตัวตน</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
@@ -29,6 +44,9 @@
   </data>
   <data name="Allow visitors to comment without signing in. Visitors must provide a name and pass the verification challenge." xml:space="preserve">
     <value>อนุญาตให้ผู้เยี่ยมชมแสดงความคิดเห็นได้โดยไม่ต้องเข้าสู่ระบบ ผู้เยี่ยมชมจะต้องระบุชื่อและผ่านกระบวนการยืนยันตัวตน</value>
+  </data>
+  <data name="Allow visitors who are not signed in to use the Blog Assistant with stricter rate limits (up to 4 questions per 15 minutes per IP and a site-wide anonymous budget)." xml:space="preserve">
+    <value>อนุญาตให้ผู้เยี่ยมชมที่ไม่ได้เข้าสู่ระบบใช้ Blog Assistant ได้ด้วยข้อจำกัดอัตราการเข้าถึงที่เข้มงวดขึ้น (สูงสุด 4 คำถามต่อ 15 นาทีต่อ IP และงบประมาณสำหรับผู้ไม่ระบุตัวตนทั้งไซต์)</value>
   </data>
   <data name="Bearer token for the Embedding Endpoint. Falls back to OpenAI API Token when empty." xml:space="preserve">
     <value>โทเค็น Bearer สำหรับ Endpoint การสร้าง Embedding จะใช้โทเค็น API ของ OpenAI แทนเมื่อค่าว่าง</value>
@@ -114,6 +132,9 @@
   <data name="OpenAI-compatible chat completions endpoint used for post translation. E.g. https://ollama.example.com/v1/chat/completions. Leave empty to disable AI translation." xml:space="preserve">
     <value>จุดจบของการส่งข้อความแชทที่เข้ากันได้กับ OpenAI ใช้สำหรับการแปลหลังการโพสต์ ตัวอย่างเช่น https://ollama.example.com/v1/chat/completions ปล่อยว่างไว้เพื่อปิดใช้งานการแปลด้วย AI</value>
   </data>
+  <data name="Optional administrator guidance for the Blog Assistant. It can refine style or scope, but cannot override grounded-answer, citation, or safety rules." xml:space="preserve">
+    <value>คำแนะนำสำหรับผู้ดูแลระบบของ Blog Assistant (ไม่บังคับ) สามารถปรับแต่งรูปแบบหรือขอบเขตได้ แต่ไม่สามารถยกเลิกกฎการตอบแบบมีหลักฐาน การอ้างอิง หรือความปลอดภัยได้</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>โลโก้โครงการ</value>
   </data>
@@ -132,11 +153,17 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>หมายเลขใบอนุญาต ICP สำหรับผู้ใช้ในแผ่นดินใหญ่จีน ปล่อยว่างเปล่าเพื่อซ่อน</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used only by the Blog Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>จุดเชื่อมต่อ (endpoint) สำหรับ chat completions ที่เข้ากันได้กับ OpenAI ซึ่งใช้เฉพาะกับ Blog Assistant เท่านั้น ต้องเป็น URL เต็มที่รวม /v1/chat/completions</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>URL ของบริษัทหรือโครงการ เช่น https://www.aiursoft.com</value>
   </data>
   <data name="The address of the company or project." xml:space="preserve">
     <value>ที่อยู่ของบริษัทหรือโครงการ</value>
+  </data>
+  <data name="The bearer token sent only to the Agent Endpoint. Leave empty if that endpoint does not require authentication." xml:space="preserve">
+    <value>โทเคนแบบ Bearer ที่ส่งไปยัง Agent Endpoint เท่านั้น ทิ้งว่างไว้หาก Endpoint นั้นไม่ต้องการการยืนยันตัวตน</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>ชื่อแบรนด์ของบริษัทหรือโครงการ ตัวอย่างเช่น Aiursoft</value>
@@ -149,6 +176,9 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>โลโก้ของโครงการที่แสดงไว้ในแถบเมนูและฟุตเตอร์ รองรับไฟล์ jpg, png, svg</value>
+  </data>
+  <data name="The model name used for grounded blog answers. It must be available at the Agent Endpoint." xml:space="preserve">
+    <value>ชื่อโมเดลที่ใช้สำหรับคำตอบบล็อกที่มีหลักฐานรองรับ ต้องมีให้ใช้งานที่ Agent Endpoint</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>ชื่อโปรเจกต์ที่แสดงในหน้าเว็บด้านหน้า</value>

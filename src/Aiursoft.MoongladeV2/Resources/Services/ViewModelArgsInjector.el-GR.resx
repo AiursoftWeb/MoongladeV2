@@ -102,6 +102,9 @@
   <data name="Directory" xml:space="preserve">
     <value>Κατάλογος</value>
   </data>
+  <data name="Document Assistant" xml:space="preserve">
+    <value>Βοηθός Εγγράφων</value>
+  </data>
   <data name="Documents" xml:space="preserve">
     <value>Έγγραφα</value>
   </data>

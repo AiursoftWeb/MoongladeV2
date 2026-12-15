@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Analyzing your question…" xml:space="preserve">
+    <value>ご質問を解析中…</value>
+  </data>
+  <data name="Ask Blog Assistant" xml:space="preserve">
+    <value>ブログアシスタントに質問する</value>
+  </data>
+  <data name="Ask a question about the blog posts" xml:space="preserve">
+    <value>ブログ記事に関する質問を入力してください</value>
+  </data>
+  <data name="Ask a question about the blog posts…" xml:space="preserve">
+    <value>ブログ記事に関する質問を入力してください…</value>
+  </data>
+  <data name="Ask about this post or any article…" xml:space="preserve">
+    <value>この投稿や他の記事について質問…</value>
+  </data>
+  <data name="Blog Assistant" xml:space="preserve">
+    <value>ブログアシスタント</value>
+  </data>
+  <data name="Broadening search across blog posts…" xml:space="preserve">
+    <value>ブログ記事の検索範囲を広げている…</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>接続が中断されました。再接続中…</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>現在</value>
+  </data>
+  <data name="Explain the main concepts or steps in this post" xml:space="preserve">
+    <value>この記事の主要なコンセプトや手順を説明してください</value>
+  </data>
+  <data name="Find related blog posts on this topic" xml:space="preserve">
+    <value>このトピックに関連するブログ記事を探す</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>生成中…</value>
+  </data>
+  <data name="Guest mode: up to 4 questions every 15 minutes." xml:space="preserve">
+    <value>ゲストモード：15分ごとに最大4問まで。</value>
+  </data>
+  <data name="Hi! Ask me anything while you read." xml:space="preserve">
+    <value>こんにちは！お読みいただきながら、何でも聞いてください。</value>
+  </data>
+  <data name="I know which post you are reading and can search across all published blog posts with verified citations." xml:space="preserve">
+    <value>現在お読みいただいている記事が把握でき、公開されているすべてのブログ記事を検索し、信頼できる出典付きで回答できます。</value>
+  </data>
+  <data name="I search across all published blog posts and attach clickable source references to every answer." xml:space="preserve">
+    <value>公開されているすべてのブログ記事を検索し、すべての回答にクリック可能な出典リンクを付与します。</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>アシスタントを最小化</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>新しい会話</value>
+  </data>
+  <data name="No direct match for this query" xml:space="preserve">
+    <value>このクエリに直接一致する項目はありません</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>最近の会話はまだありません。</value>
+  </data>
+  <data name="Published blog posts companion" xml:space="preserve">
+    <value>公開済みブログ記事のコンパニオン</value>
+  </data>
+  <data name="Reading matched posts and drafting answer…" xml:space="preserve">
+    <value>該当する投稿を読み込み、回答を作成中…</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>最近の会話</value>
+  </data>
+  <data name="Recommend some posts to read first" xml:space="preserve">
+    <value>最初に読むべき記事をいくつかおすすめします</value>
+  </data>
+  <data name="Remove conversation" xml:space="preserve">
+    <value>会話を削除</value>
+  </data>
+  <data name="Reviewed posts" xml:space="preserve">
+    <value>確認済み投稿</value>
+  </data>
+  <data name="Search query" xml:space="preserve">
+    <value>検索クエリ</value>
+  </data>
+  <data name="Searched blog posts" xml:space="preserve">
+    <value>ブログ記事を検索しました</value>
+  </data>
+  <data name="Searching published posts…" xml:space="preserve">
+    <value>公開された投稿を検索中…</value>
+  </data>
+  <data name="Send question" xml:space="preserve">
+    <value>質問を送信</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>サインイン</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>情報源</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>生成を停止</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>生成を停止しました。</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>現在の処理を停止中…</value>
+  </data>
+  <data name="Summarize the key takeaways of this post" xml:space="preserve">
+    <value>この記事の重要なポイントを要約してください</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>リクエストを完了できませんでした。もう一度お試しください。</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>この会話の有効期限が切れました。続行するには新しい会話を開始してください。</value>
+  </data>
+  <data name="Understanding your question with this post…" xml:space="preserve">
+    <value>この投稿に基づいて質問を理解しています…</value>
+  </data>
+  <data name="Up to 2 recent chats" xml:space="preserve">
+    <value>最近のチャットは最大2件まで</value>
+  </data>
+  <data name="Up to 5 recent chats" xml:space="preserve">
+    <value>最大5件の最近のチャット</value>
+  </data>
+  <data name="What topics does this blog cover?" xml:space="preserve">
+    <value>このブログではどのようなトピックを扱っていますか？</value>
+  </data>
+  <data name="turns" xml:space="preserve">
+    <value>ターン</value>
+  </data>
+
+</root>

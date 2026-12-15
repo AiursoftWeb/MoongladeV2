@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Agent" xml:space="preserve">
+    <value>에이전트</value>
+  </data>
+  <data name="Agent activity" xml:space="preserve">
+    <value>에이전트 활동</value>
+  </data>
+  <data name="Answer" xml:space="preserve">
+    <value>답변</value>
+  </data>
+  <data name="Ask a question about the published blog posts. Answers include post references; verify important details in the sources." xml:space="preserve">
+    <value>게시된 블로그 게시물에 대해 질문하세요. 답변에는 게시물 참조가 포함되며, 중요한 세부 사항은 원본에서 확인하세요.</value>
+  </data>
+  <data name="Ask the blog" xml:space="preserve">
+    <value>블로그에 질문하기</value>
+  </data>
+  <data name="Blog Assistant" xml:space="preserve">
+    <value>블로그 어시스턴트</value>
+  </data>
+  <data name="Blog post search completed" xml:space="preserve">
+    <value>블로그 게시글 검색 완료</value>
+  </data>
+  <data name="Blog post search could not be completed" xml:space="preserve">
+    <value>블로그 게시물 검색을 완료할 수 없습니다</value>
+  </data>
+  <data name="Blog post search is waiting for approval" xml:space="preserve">
+    <value>블로그 게시물 검색 승인 대기 중</value>
+  </data>
+  <data name="Connection interrupted. Retrying…" xml:space="preserve">
+    <value>연결이 끊어졌습니다. 다시 시도 중…</value>
+  </data>
+  <data name="Guest mode: up to 4 questions every 15 minutes." xml:space="preserve">
+    <value>게스트 모드: 15분마다 최대 4개의 질문 가능.</value>
+  </data>
+  <data name="Matching posts" xml:space="preserve">
+    <value>일치하는 게시글</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>새 대화</value>
+  </data>
+  <data name="Press Enter to send and Shift+Enter for a new line." xml:space="preserve">
+    <value>Enter를 눌러 보내고 Shift+Enter를 눌러 줄바꿈합니다.</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>쿼리</value>
+  </data>
+  <data name="Question" xml:space="preserve">
+    <value>질문</value>
+  </data>
+  <data name="Ready for a follow-up question." xml:space="preserve">
+    <value>추가 질문을 준비했습니다.</value>
+  </data>
+  <data name="Searching published blog posts" xml:space="preserve">
+    <value>게시된 블로그 게시물 검색 중</value>
+  </data>
+  <data name="Searching published posts and preparing an answer…" xml:space="preserve">
+    <value>게시된 게시물을 검색하고 답변을 준비하는 중…</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>로그인</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>출처</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>중지</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>현재 턴을 중지하는 중…</value>
+  </data>
+  <data name="The assistant is not configured. An administrator must configure the Agent Endpoint and Agent Model." xml:space="preserve">
+    <value>어시스턴트가 구성되지 않았습니다. 관리자가 Agent Endpoint와 Agent Model을 구성해야 합니다.</value>
+  </data>
+  <data name="The conversation expired or is no longer accessible. Start a new conversation." xml:space="preserve">
+    <value>대화 시간이 만료되었거나 더 이상 액세스할 수 없습니다. 새 대화를 시작하세요.</value>
+  </data>
+  <data name="The request failed. Please try again." xml:space="preserve">
+    <value>요청에 실패했습니다. 다시 시도해 주세요.</value>
+  </data>
+  <data name="The turn was cancelled." xml:space="preserve">
+    <value>턴이 취소되었습니다.</value>
+  </data>
+  <data name="Tool call" xml:space="preserve">
+    <value>도구 호출</value>
+  </data>
+  <data name="View agent activity" xml:space="preserve">
+    <value>에이전트 활동 보기</value>
+  </data>
+
+</root>

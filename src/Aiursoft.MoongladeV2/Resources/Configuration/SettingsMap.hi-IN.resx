@@ -18,7 +18,22 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Allow Anonymous Comments" xml:space="preserve">
+      <data name="Agent API Token" xml:space="preserve">
+    <value>एजेंट API टोकन</value>
+  </data>
+  <data name="Agent Custom Instructions" xml:space="preserve">
+    <value>एजेंट कस्टम निर्देश</value>
+  </data>
+  <data name="Agent Endpoint" xml:space="preserve">
+    <value>एजेंट एंडपॉइंट</value>
+  </data>
+  <data name="Agent Model" xml:space="preserve">
+    <value>एजेंट मॉडल</value>
+  </data>
+  <data name="Allow Anonymous Agent" xml:space="preserve">
+    <value>अनोनमास एजेंट की अनुमति दें</value>
+  </data>
+  <data name="Allow Anonymous Comments" xml:space="preserve">
     <value>गोपनीय टिप्पणियाँ स्वीकारें</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
@@ -29,6 +44,9 @@
   </data>
   <data name="Allow visitors to comment without signing in. Visitors must provide a name and pass the verification challenge." xml:space="preserve">
     <value>आगंतुकों को साइन इन किए बिना टिप्पणी करने की अनुमति दें। आगंतुकों को अपना नाम प्रदान करना होगा और सत्यापन चुनौती उत्तीर्ण करनी होगी।</value>
+  </data>
+  <data name="Allow visitors who are not signed in to use the Blog Assistant with stricter rate limits (up to 4 questions per 15 minutes per IP and a site-wide anonymous budget)." xml:space="preserve">
+    <value>उन विज़िटर्स को ब्लॉग असिस्टेंट का उपयोग करने की अनुमति दें जो साइन इन नहीं किए हैं, अधिक कठोर रेट लिमिट्स के साथ (प्रति IP 15 मिनट में अधिकतम 4 प्रश्न और साइट-व्यापक अनाम बजट)।</value>
   </data>
   <data name="Bearer token for the Embedding Endpoint. Falls back to OpenAI API Token when empty." xml:space="preserve">
     <value>एम्बेडिंग एंडपॉइंट के लिए बेयरर टोकन। खाली होने पर OpenAI API टोकन पर वापस आ जाता है।</value>
@@ -114,6 +132,9 @@
   <data name="OpenAI-compatible chat completions endpoint used for post translation. E.g. https://ollama.example.com/v1/chat/completions. Leave empty to disable AI translation." xml:space="preserve">
     <value>पोस्ट अनुवाद के लिए प्रयुक्त OpenAI-संगत चैट कंप्लीशन एंडपॉइंट। उदा. https://ollama.example.com/v1/chat/completions. AI अनुवाद अक्षम करने के लिए खाली छोड़ें।</value>
   </data>
+  <data name="Optional administrator guidance for the Blog Assistant. It can refine style or scope, but cannot override grounded-answer, citation, or safety rules." xml:space="preserve">
+    <value>ब्लॉग सहायक के लिए वैकल्पिक प्रशासक मार्गदर्शन। यह शैली या दायरा को परिष्कृत कर सकता है, लेकिन आधारित-उत्तर, उद्धरण, या सुरक्षा नियमों को अधिरोधित नहीं कर सकता।</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>प्रोजेक्ट लोगो</value>
   </data>
@@ -132,11 +153,17 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>चीन मुख्यभूमि के उपयोगकर्ताओं के लिए ICP लाइसेंस संख्या। छिपाने के लिए खाली छोड़ दें।</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used only by the Blog Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>ब्लॉग असिस्टेंट द्वारा केवल उपयोग किया जाने वाला OpenAI-संगत चैट पूर्ति एंडपॉइंट। /v1/chat/completions सहित पूर्ण URL होना चाहिए।</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>कंपनी या प्रोजेक्ट का URL। उदाहरण के लिए https://www.aiursoft.com</value>
   </data>
   <data name="The address of the company or project." xml:space="preserve">
     <value>कंपनी या प्रोजेक्ट का पता</value>
+  </data>
+  <data name="The bearer token sent only to the Agent Endpoint. Leave empty if that endpoint does not require authentication." xml:space="preserve">
+    <value>एजेंट एंडपॉइंट के लिए भेजा जाने वाला बेयरर टोकन। यदि उस एंडपॉइंट को प्रमाणीकरण की आवश्यकता नहीं है, तो इसे खाली छोड़ दें।</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>कंपनी या प्रोजेक्ट का ब्रांड नाम। उदाहरण: Aiursoft।</value>
@@ -149,6 +176,9 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>प्रोजेक्ट का लोगो नेवबार और फुटर में प्रदर्शित किया जाता है। jpg, png, svg समर्थित हैं।</value>
+  </data>
+  <data name="The model name used for grounded blog answers. It must be available at the Agent Endpoint." xml:space="preserve">
+    <value>भूमिगत ब्लॉग उत्तरों के लिए उपयोग किया जाने वाला मॉडल नाम। इसे एजेंट एंडपॉइंट पर उपलब्ध होना चाहिए।</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>फ्रंटएंड में प्रदर्शित प्रोजेक्ट का नाम</value>

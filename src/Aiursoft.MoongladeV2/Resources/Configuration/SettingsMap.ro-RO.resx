@@ -18,7 +18,22 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Allow Anonymous Comments" xml:space="preserve">
+      <data name="Agent API Token" xml:space="preserve">
+    <value>Token API Agent</value>
+  </data>
+  <data name="Agent Custom Instructions" xml:space="preserve">
+    <value>Instrucțiuni personalizate pentru agent</value>
+  </data>
+  <data name="Agent Endpoint" xml:space="preserve">
+    <value>Punct de acces al agentului</value>
+  </data>
+  <data name="Agent Model" xml:space="preserve">
+    <value>Modelul agentului</value>
+  </data>
+  <data name="Allow Anonymous Agent" xml:space="preserve">
+    <value>Permite agent anonim</value>
+  </data>
+  <data name="Allow Anonymous Comments" xml:space="preserve">
     <value>Permite comentarii anonime</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
@@ -29,6 +44,9 @@
   </data>
   <data name="Allow visitors to comment without signing in. Visitors must provide a name and pass the verification challenge." xml:space="preserve">
     <value>Permite vizitatorilor să comenteze fără a se autentifica. Vizitatorii trebuie să furnizeze un nume și să treacă provocarea de verificare.</value>
+  </data>
+  <data name="Allow visitors who are not signed in to use the Blog Assistant with stricter rate limits (up to 4 questions per 15 minutes per IP and a site-wide anonymous budget)." xml:space="preserve">
+    <value>Permite vizitatorilor care nu sunt autentificați să utilizeze asistentul de blog cu limite de rată mai stricte (maximum 4 întrebări la 15 minute per IP și un buget anonim la nivel de site).</value>
   </data>
   <data name="Bearer token for the Embedding Endpoint. Falls back to OpenAI API Token when empty." xml:space="preserve">
     <value>Tokenul Bearer pentru Endpoint-ul de Embedding. Folosește tokenul API OpenAI ca rezervă dacă este gol.</value>
@@ -114,6 +132,9 @@
   <data name="OpenAI-compatible chat completions endpoint used for post translation. E.g. https://ollama.example.com/v1/chat/completions. Leave empty to disable AI translation." xml:space="preserve">
     <value>Endpoint compatibil cu OpenAI pentru completări de chat, utilizat pentru traducerea articolelor. Ex.: https://ollama.example.com/v1/chat/completions. Lăsați gol pentru a dezactiva traducerea cu IA.</value>
   </data>
+  <data name="Optional administrator guidance for the Blog Assistant. It can refine style or scope, but cannot override grounded-answer, citation, or safety rules." xml:space="preserve">
+    <value>Orientări opționale pentru administratori destinate Asistentului de blog. Pot rafina stilul sau domeniul de aplicare, dar nu pot anula regulile pentru răspunsuri fundamentate, citări sau siguranță.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logo Proiect</value>
   </data>
@@ -132,11 +153,17 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Numărul de înregistrare ICP pentru utilizatorii din China continentală. Lăsați gol pentru a ascunde.</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used only by the Blog Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>Punctul de intrare pentru completări de chat compatibil cu OpenAI, utilizat exclusiv de Asistentul de blog. Trebuie să fie URL-ul complet, inclusiv /v1/chat/completions.</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>Adresa URL a companiei sau a proiectului. De exemplu: https://www.aiursoft.com</value>
   </data>
   <data name="The address of the company or project." xml:space="preserve">
     <value>Adresa companiei sau a proiectului.</value>
+  </data>
+  <data name="The bearer token sent only to the Agent Endpoint. Leave empty if that endpoint does not require authentication." xml:space="preserve">
+    <value>Tokenul bearer trimis exclusiv către Agent Endpoint. Lăsați gol dacă acel endpoint nu necesită autentificare.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>Numele de brand al companiei sau proiectului. De exemplu: Aiursoft.</value>
@@ -149,6 +176,9 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>Logo-ul proiectului afișat în bara de navigare și în subsol. Suportă jpg, png, svg.</value>
+  </data>
+  <data name="The model name used for grounded blog answers. It must be available at the Agent Endpoint." xml:space="preserve">
+    <value>Numele modelului utilizat pentru răspunsurile blogului bazate pe conținut. Trebuie să fie disponibil la Punctul final al agentului.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Numele proiectului afișat în interfața utilizatorului</value>
