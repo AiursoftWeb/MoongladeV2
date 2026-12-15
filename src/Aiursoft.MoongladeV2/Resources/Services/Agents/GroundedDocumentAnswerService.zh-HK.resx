@@ -18,7 +18,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Hi, I am a blog assistant. Please try asking about the published blog posts or use more specific keywords to make it easier for me to find the answer." xml:space="preserve">
+      <data name="Hi, I am a blog assistant. Please try asking about the published blog posts or use more specific keywords to make it easier for me to find the answer." xml:space="preserve">
     <value>你好，我是部落格助手。請嘗試詢問與已發表文章相關的問題，或換用更具體的關鍵字，方便我為你尋找答案。</value>
   </data>
+
 </root>

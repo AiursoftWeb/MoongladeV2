@@ -18,7 +18,22 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Allow Anonymous Comments" xml:space="preserve">
+      <data name="Agent API Token" xml:space="preserve">
+    <value>Токен API агента</value>
+  </data>
+  <data name="Agent Custom Instructions" xml:space="preserve">
+    <value>Користувацькі інструкції агента</value>
+  </data>
+  <data name="Agent Endpoint" xml:space="preserve">
+    <value>Кінцева точка агента</value>
+  </data>
+  <data name="Agent Model" xml:space="preserve">
+    <value>Модель агента</value>
+  </data>
+  <data name="Allow Anonymous Agent" xml:space="preserve">
+    <value>Дозволити анонімного агента</value>
+  </data>
+  <data name="Allow Anonymous Comments" xml:space="preserve">
     <value>Дозволити анонімні коментарі</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
@@ -29,6 +44,9 @@
   </data>
   <data name="Allow visitors to comment without signing in. Visitors must provide a name and pass the verification challenge." xml:space="preserve">
     <value>Дозволити відвідувачам коментувати без входу в систему. Відвідувачі повинні вказати ім&apos;я та пройти перевірку.</value>
+  </data>
+  <data name="Allow visitors who are not signed in to use the Blog Assistant with stricter rate limits (up to 4 questions per 15 minutes per IP and a site-wide anonymous budget)." xml:space="preserve">
+    <value>Дозволити відвідувачам, які не увійшли в систему, використовувати асистента блогу з більш суворими обмеженнями частоти (до 4 запитів на 15 хвилин на IP-адресу та загальний анонімний бюджет сайту).</value>
   </data>
   <data name="Bearer token for the Embedding Endpoint. Falls back to OpenAI API Token when empty." xml:space="preserve">
     <value>Токен Bearer для кінцевої точки вбудовування. Якщо порожній, використовується токен API OpenAI.</value>
@@ -114,6 +132,9 @@
   <data name="OpenAI-compatible chat completions endpoint used for post translation. E.g. https://ollama.example.com/v1/chat/completions. Leave empty to disable AI translation." xml:space="preserve">
     <value>Ендпоінт для чат-завершень, сумісний з OpenAI, який використовується для перекладу дописів. Наприклад, https://ollama.example.com/v1/chat/completions. Залиште порожнім, щоб вимкнути переклад за допомогою ШІ.</value>
   </data>
+  <data name="Optional administrator guidance for the Blog Assistant. It can refine style or scope, but cannot override grounded-answer, citation, or safety rules." xml:space="preserve">
+    <value>Необов&apos;язкові керівні вказівки адміністратора для Blog Assistant. Вони можуть уточнювати стиль або сферу застосування, але не можуть переопреділяти правила ґрунтованих відповідей, цитувань або безпеки.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Логотип проекту</value>
   </data>
@@ -132,11 +153,17 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Номер ліцензії ICP для користувачів Китайської Народної Республіки. Залиште порожнім, щоб приховати.</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used only by the Blog Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>Кінцева точка для завершення чату, сумісна з OpenAI, яка використовується лише асистентом блогу. Має бути повною URL-адресою, що містить /v1/chat/completions.</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>URL компанії або проекту. Наприклад: https://www.aiursoft.com</value>
   </data>
   <data name="The address of the company or project." xml:space="preserve">
     <value>Адреса компанії або проекту.</value>
+  </data>
+  <data name="The bearer token sent only to the Agent Endpoint. Leave empty if that endpoint does not require authentication." xml:space="preserve">
+    <value>Токен доступу (Bearer), що надсилається лише до кінцевої точки Agent. Залиште порожнім, якщо для цієї кінцевої точки не потрібна автентифікація.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>Назва бренду компанії або проекту. Наприклад: Aiursoft.</value>
@@ -149,6 +176,9 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>Логотип проекту, який відображається в навбарі та футері. Підтримка jpg, png, svg.</value>
+  </data>
+  <data name="The model name used for grounded blog answers. It must be available at the Agent Endpoint." xml:space="preserve">
+    <value>Назва моделі, що використовується для обґрунтованих відповідей блогу. Вона має бути доступна на кінцевій точці агента.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Назва проекту, яка відображається у фронтенді.</value>

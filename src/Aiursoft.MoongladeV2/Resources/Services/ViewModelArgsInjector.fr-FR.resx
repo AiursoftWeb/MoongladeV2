@@ -105,6 +105,9 @@
   <data name="Directory" xml:space="preserve">
     <value>Répertoire</value>
   </data>
+  <data name="Document Assistant" xml:space="preserve">
+    <value>Assistant de documents</value>
+  </data>
   <data name="Documents" xml:space="preserve">
     <value>Documents</value>
   </data>

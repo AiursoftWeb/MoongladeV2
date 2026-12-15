@@ -18,7 +18,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Agent" xml:space="preserve">
+      <data name="Agent" xml:space="preserve">
     <value>助手</value>
   </data>
   <data name="Agent activity" xml:space="preserve">
@@ -105,4 +105,5 @@
   <data name="View agent activity" xml:space="preserve">
     <value>檢視助手活動</value>
   </data>
+
 </root>

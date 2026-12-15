@@ -18,7 +18,22 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Allow Anonymous Comments" xml:space="preserve">
+      <data name="Agent API Token" xml:space="preserve">
+    <value>Token API του Agent</value>
+  </data>
+  <data name="Agent Custom Instructions" xml:space="preserve">
+    <value>Προσαρμοσμένες Εντολές Πράκτορα</value>
+  </data>
+  <data name="Agent Endpoint" xml:space="preserve">
+    <value>Τελικό σημείο Agent</value>
+  </data>
+  <data name="Agent Model" xml:space="preserve">
+    <value>Μοντέλο Πράκτορα</value>
+  </data>
+  <data name="Allow Anonymous Agent" xml:space="preserve">
+    <value>Επιτρεπόμενη Αноνύμη Πράξη Πράκτορα</value>
+  </data>
+  <data name="Allow Anonymous Comments" xml:space="preserve">
     <value>Επιτρέπει Αnonymous Σχόλια</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
@@ -29,6 +44,9 @@
   </data>
   <data name="Allow visitors to comment without signing in. Visitors must provide a name and pass the verification challenge." xml:space="preserve">
     <value>Επιτρέψτε στους επισκέπτες να σχολιάζουν χωρίς να συνδεθούν. Οι επισκέπτες πρέπει να παρέχουν ένα όνομα και να περνούν τον έλεγχο επαλήθευσης.</value>
+  </data>
+  <data name="Allow visitors who are not signed in to use the Blog Assistant with stricter rate limits (up to 4 questions per 15 minutes per IP and a site-wide anonymous budget)." xml:space="preserve">
+    <value>Επιτρέπεται σε επισκέπτες που δεν έχουν συνδεθεί να χρησιμοποιούν τον Βοηθό Blog με αυστηρότερα όρια ρυθμού (έως 4 ερωτήσεις ανά 15 λεπτά ανά IP και ένα συνολικό ανώνυμο όριο για τον ιστότοπο).</value>
   </data>
   <data name="Bearer token for the Embedding Endpoint. Falls back to OpenAI API Token when empty." xml:space="preserve">
     <value>Διανυσματικό token για το Endpoint Ενσωμάτωσης. Όταν είναι κενό, γίνεται αναφορά στο Token API του OpenAI.</value>
@@ -114,6 +132,9 @@
   <data name="OpenAI-compatible chat completions endpoint used for post translation. E.g. https://ollama.example.com/v1/chat/completions. Leave empty to disable AI translation." xml:space="preserve">
     <value>Τερματικό σημείο συνομιλίας συμβατό με OpenAI για συμπληρώματα, που χρησιμοποιείται για τη μετάφραση μετά την ανάρτηση. Π.χ. https://ollama.example.com/v1/chat/completions. Αφήστε το κενό για να απενεργοποιήσετε τη μετάφραση με AI.</value>
   </data>
+  <data name="Optional administrator guidance for the Blog Assistant. It can refine style or scope, but cannot override grounded-answer, citation, or safety rules." xml:space="preserve">
+    <value>Προαιρετικές οδηγίες διαχείρισης για τον Βοηθό Blog. Μπορεί να βελτιώσει το στυλ ή το πεδίο εφαρμογής, αλλά δεν μπορεί να επεκτάσει τους κανόνες για απαντήσεις με βάση τα δεδομένα, παραπομπές ή ασφάλεια.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Λογότυπο Έργου</value>
   </data>
@@ -132,11 +153,17 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Ο αριθμός άδειας ICP για χρήστες της Κίνας. Αφήστε κενό για να κρυφτεί.</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used only by the Blog Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>Το σημείο κατάληξης chat completions συμβατό με OpenAI που χρησιμοποιείται μόνο από τον Βοηθό Blog. Πρέπει να είναι το πλήρες URL, συμπεριλαμβανομένου του /v1/chat/completions.</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>Η διεύθυνση URL της εταιρείας ή του έργου. Π.χ. https://www.aiursoft.com</value>
   </data>
   <data name="The address of the company or project." xml:space="preserve">
     <value>Η διεύθυνση της εταιρείας ή του έργου.</value>
+  </data>
+  <data name="The bearer token sent only to the Agent Endpoint. Leave empty if that endpoint does not require authentication." xml:space="preserve">
+    <value>Το bearer token αποστέλλεται μόνο στο Agent Endpoint. Αφήστε το κενό αν αυτό το endpoint δεν απαιτεί ελέγχους ταυτότητας.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>Το όνομα της εταιρείας ή του έργου. Π.χ. Aiursoft.</value>
@@ -149,6 +176,9 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>Το λογότυπο του έργου που εμφανίζεται στην ναβιγέτορ και τον πόδα. Υποστήριξη jpg, png, svg.</value>
+  </data>
+  <data name="The model name used for grounded blog answers. It must be available at the Agent Endpoint." xml:space="preserve">
+    <value>Το όνομα του μοντέλου που χρησιμοποιείται για τις τεκμηριωμένες απαντήσεις του blog. Πρέπει να είναι διαθέσιμο στο Agent Endpoint.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Το όνομα του έργου που εμφανίζεται στο frontend.</value>

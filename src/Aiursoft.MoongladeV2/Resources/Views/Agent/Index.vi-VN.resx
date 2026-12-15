@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Agent" xml:space="preserve">
+    <value>Agent</value>
+  </data>
+  <data name="Agent activity" xml:space="preserve">
+    <value>Hoạt động của tác tử</value>
+  </data>
+  <data name="Answer" xml:space="preserve">
+    <value>Câu trả lời</value>
+  </data>
+  <data name="Ask a question about the published blog posts. Answers include post references; verify important details in the sources." xml:space="preserve">
+    <value>Đặt câu hỏi về các bài đăng trên blog đã được xuất bản. Câu trả lời bao gồm các tham chiếu đến bài đăng; hãy xác minh các chi tiết quan trọng trong nguồn gốc.</value>
+  </data>
+  <data name="Ask the blog" xml:space="preserve">
+    <value>Hỏi blog</value>
+  </data>
+  <data name="Blog Assistant" xml:space="preserve">
+    <value>Trợ lý Blog</value>
+  </data>
+  <data name="Blog post search completed" xml:space="preserve">
+    <value>Tìm kiếm bài đăng trên blog đã hoàn tất</value>
+  </data>
+  <data name="Blog post search could not be completed" xml:space="preserve">
+    <value>Không thể hoàn tất tìm kiếm bài viết blog</value>
+  </data>
+  <data name="Blog post search is waiting for approval" xml:space="preserve">
+    <value>Tìm kiếm bài đăng blog đang chờ phê duyệt</value>
+  </data>
+  <data name="Connection interrupted. Retrying…" xml:space="preserve">
+    <value>Kết nối bị gián đoạn. Đang thử lại…</value>
+  </data>
+  <data name="Guest mode: up to 4 questions every 15 minutes." xml:space="preserve">
+    <value>Chế độ khách: tối đa 4 câu hỏi mỗi 15 phút.</value>
+  </data>
+  <data name="Matching posts" xml:space="preserve">
+    <value>Bài đăng phù hợp</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Cuộc trò chuyện mới</value>
+  </data>
+  <data name="Press Enter to send and Shift+Enter for a new line." xml:space="preserve">
+    <value>Nhấn Enter để gửi và Shift+Enter để xuống dòng mới.</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Truy vấn</value>
+  </data>
+  <data name="Question" xml:space="preserve">
+    <value>Câu hỏi</value>
+  </data>
+  <data name="Ready for a follow-up question." xml:space="preserve">
+    <value>Sẵn sàng cho câu hỏi tiếp theo.</value>
+  </data>
+  <data name="Searching published blog posts" xml:space="preserve">
+    <value>Đang tìm kiếm các bài đăng blog đã xuất bản</value>
+  </data>
+  <data name="Searching published posts and preparing an answer…" xml:space="preserve">
+    <value>Đang tìm kiếm các bài viết đã đăng và chuẩn bị câu trả lời…</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Nguồn</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Dừng</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Đang dừng lượt hiện tại…</value>
+  </data>
+  <data name="The assistant is not configured. An administrator must configure the Agent Endpoint and Agent Model." xml:space="preserve">
+    <value>Trợ lý chưa được cấu hình. Quản trị viên phải cấu hình Agent Endpoint và Agent Model.</value>
+  </data>
+  <data name="The conversation expired or is no longer accessible. Start a new conversation." xml:space="preserve">
+    <value>Cuộc trò chuyện đã hết hạn hoặc không còn có thể truy cập được. Hãy bắt đầu một cuộc trò chuyện mới.</value>
+  </data>
+  <data name="The request failed. Please try again." xml:space="preserve">
+    <value>Yêu cầu đã thất bại. Vui lòng thử lại.</value>
+  </data>
+  <data name="The turn was cancelled." xml:space="preserve">
+    <value>Lượt đã bị hủy.</value>
+  </data>
+  <data name="Tool call" xml:space="preserve">
+    <value>Gọi công cụ</value>
+  </data>
+  <data name="View agent activity" xml:space="preserve">
+    <value>Xem hoạt động của tác tử</value>
+  </data>
+
+</root>

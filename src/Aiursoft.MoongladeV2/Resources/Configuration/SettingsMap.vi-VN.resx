@@ -18,7 +18,22 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Allow Anonymous Comments" xml:space="preserve">
+      <data name="Agent API Token" xml:space="preserve">
+    <value>Token API của Agent</value>
+  </data>
+  <data name="Agent Custom Instructions" xml:space="preserve">
+    <value>Chỉ thị tùy chỉnh cho Agent</value>
+  </data>
+  <data name="Agent Endpoint" xml:space="preserve">
+    <value>Điểm cuối của tác nhân</value>
+  </data>
+  <data name="Agent Model" xml:space="preserve">
+    <value>Mô hình Agent</value>
+  </data>
+  <data name="Allow Anonymous Agent" xml:space="preserve">
+    <value>Cho phép tác tử ẩn danh</value>
+  </data>
+  <data name="Allow Anonymous Comments" xml:space="preserve">
     <value>Cho phép bình luận ẩn danh</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
@@ -29,6 +44,9 @@
   </data>
   <data name="Allow visitors to comment without signing in. Visitors must provide a name and pass the verification challenge." xml:space="preserve">
     <value>Cho phép khách truy cập bình luận mà không cần đăng nhập. Khách truy cập phải cung cấp tên và vượt qua thử thách xác minh.</value>
+  </data>
+  <data name="Allow visitors who are not signed in to use the Blog Assistant with stricter rate limits (up to 4 questions per 15 minutes per IP and a site-wide anonymous budget)." xml:space="preserve">
+    <value>Cho phép khách truy cập chưa đăng nhập sử dụng Blog Assistant với giới hạn tần suất nghiêm ngặt hơn (tối đa 4 câu hỏi mỗi 15 phút cho mỗi IP và ngân sách ẩn danh trên toàn bộ trang web).</value>
   </data>
   <data name="Bearer token for the Embedding Endpoint. Falls back to OpenAI API Token when empty." xml:space="preserve">
     <value>Mã thông báo Bearer cho Điểm cuối Embedding. Sẽ quay lại Mã thông báo API OpenAI khi để trống.</value>
@@ -114,6 +132,9 @@
   <data name="OpenAI-compatible chat completions endpoint used for post translation. E.g. https://ollama.example.com/v1/chat/completions. Leave empty to disable AI translation." xml:space="preserve">
     <value>Điểm cuối hoàn thành trò chuyện tương thích với OpenAI được sử dụng cho bản dịch sau. Ví dụ: https://ollama.example.com/v1/chat/completions. Để trống để tắt bản dịch AI.</value>
   </data>
+  <data name="Optional administrator guidance for the Blog Assistant. It can refine style or scope, but cannot override grounded-answer, citation, or safety rules." xml:space="preserve">
+    <value>Hướng dẫn tùy chọn dành cho quản trị viên của Blog Assistant. Có thể tinh chỉnh phong cách hoặc phạm vi, nhưng không thể ghi đè các quy tắc về câu trả lời dựa trên ngữ cảnh, trích dẫn hoặc an toàn.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logo dự án</value>
   </data>
@@ -132,11 +153,17 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Số giấy phép ICP cho người dùng Trung Quốc đại lục. Để trống để ẩn.</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used only by the Blog Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>Điểm cuối hoàn thành chat tương thích với OpenAI chỉ được sử dụng bởi Trợ lý Blog. Phải là URL đầy đủ bao gồm /v1/chat/completions.</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>Địa chỉ URL của công ty hoặc dự án. Ví dụ: https://www.aiursoft.com</value>
   </data>
   <data name="The address of the company or project." xml:space="preserve">
     <value>Địa chỉ của công ty hoặc dự án.</value>
+  </data>
+  <data name="The bearer token sent only to the Agent Endpoint. Leave empty if that endpoint does not require authentication." xml:space="preserve">
+    <value>Token bearer chỉ được gửi đến Agent Endpoint. Để trống nếu endpoint đó không yêu cầu xác thực.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>Tên thương hiệu của công ty hoặc dự án. Ví dụ: Aiursoft.</value>
@@ -149,6 +176,9 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>Logo của dự án được hiển thị trong thanh điều hướng và chân trang. Hỗ trợ định dạng jpg, png, svg.</value>
+  </data>
+  <data name="The model name used for grounded blog answers. It must be available at the Agent Endpoint." xml:space="preserve">
+    <value>Tên mô hình được sử dụng cho các câu trả lời blog dựa trên thực tế. Mô hình này phải khả dụng tại Agent Endpoint.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Tên dự án được hiển thị trên giao diện người dùng</value>

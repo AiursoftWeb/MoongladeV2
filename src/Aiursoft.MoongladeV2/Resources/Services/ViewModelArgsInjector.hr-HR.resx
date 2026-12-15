@@ -93,6 +93,9 @@
   <data name="Directory" xml:space="preserve">
     <value>Direktorij</value>
   </data>
+  <data name="Document Assistant" xml:space="preserve">
+    <value>Pomoćnik za dokumente</value>
+  </data>
   <data name="Documents" xml:space="preserve">
     <value>Dokumenti</value>
   </data>

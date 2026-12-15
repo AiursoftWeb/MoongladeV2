@@ -102,6 +102,9 @@
   <data name="Directory" xml:space="preserve">
     <value>Каталог</value>
   </data>
+  <data name="Document Assistant" xml:space="preserve">
+    <value>Помощник по документам</value>
+  </data>
   <data name="Documents" xml:space="preserve">
     <value>Документы</value>
   </data>

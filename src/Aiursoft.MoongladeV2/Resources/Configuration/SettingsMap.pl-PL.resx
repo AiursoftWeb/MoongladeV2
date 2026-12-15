@@ -18,7 +18,22 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Allow Anonymous Comments" xml:space="preserve">
+      <data name="Agent API Token" xml:space="preserve">
+    <value>Token API agenta</value>
+  </data>
+  <data name="Agent Custom Instructions" xml:space="preserve">
+    <value>Własne instrukcje agenta</value>
+  </data>
+  <data name="Agent Endpoint" xml:space="preserve">
+    <value>Punkt końcowy agenta</value>
+  </data>
+  <data name="Agent Model" xml:space="preserve">
+    <value>Model agenta</value>
+  </data>
+  <data name="Allow Anonymous Agent" xml:space="preserve">
+    <value>Zezwól na anonimowego agenta</value>
+  </data>
+  <data name="Allow Anonymous Comments" xml:space="preserve">
     <value>Zezwalaj na anonimowe komentarze</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
@@ -29,6 +44,9 @@
   </data>
   <data name="Allow visitors to comment without signing in. Visitors must provide a name and pass the verification challenge." xml:space="preserve">
     <value>Pozwól odwiedzającym komentować bez logowania. Odwiedzający muszą podać imię i nazwisko oraz przejść weryfikację.</value>
+  </data>
+  <data name="Allow visitors who are not signed in to use the Blog Assistant with stricter rate limits (up to 4 questions per 15 minutes per IP and a site-wide anonymous budget)." xml:space="preserve">
+    <value>Pozwól odwiedzającym, którzy nie są zalogowani, na korzystanie z Asystenta Bloga z bardziej rygorystycznymi limitami częstotliwości (do 4 pytań na 15 minut na adres IP oraz ogólnosieciowy budżet anonimowy).</value>
   </data>
   <data name="Bearer token for the Embedding Endpoint. Falls back to OpenAI API Token when empty." xml:space="preserve">
     <value>Token Bearer dla punktu końcowego Embedding. W przypadku pustego pola używany jest token API OpenAI.</value>
@@ -114,6 +132,9 @@
   <data name="OpenAI-compatible chat completions endpoint used for post translation. E.g. https://ollama.example.com/v1/chat/completions. Leave empty to disable AI translation." xml:space="preserve">
     <value>Interfejs API uzupełnień czatu zgodny z OpenAI używany do tłumaczenia postów. Np. https://ollama.example.com/v1/chat/completions. Pozostaw puste, aby wyłączyć tłumaczenie AI.</value>
   </data>
+  <data name="Optional administrator guidance for the Blog Assistant. It can refine style or scope, but cannot override grounded-answer, citation, or safety rules." xml:space="preserve">
+    <value>Opcjonalne wytyczne administratora dla Asystenta Bloga. Mogą one doprecyzować styl lub zakres, ale nie mogą nadpisywać zasad dotyczących odpowiedzi opartych na źródłach, cytowań ani bezpieczeństwa.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logo projektu</value>
   </data>
@@ -132,11 +153,17 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Numer licencji ICP dla użytkowników z Chin. Pozostaw puste, aby ukryć.</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used only by the Blog Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>Punkt końcowy (endpoint) uzupełnień czatu zgodny z OpenAI, używany wyłącznie przez Asystenta Bloga. Musi to być pełny adres URL zawierający /v1/chat/completions.</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>Adres URL firmy lub projektu. Przykładowo: https://www.aiursoft.com</value>
   </data>
   <data name="The address of the company or project." xml:space="preserve">
     <value>Adres firmy lub projektu.</value>
+  </data>
+  <data name="The bearer token sent only to the Agent Endpoint. Leave empty if that endpoint does not require authentication." xml:space="preserve">
+    <value>Token bearer wysyłany wyłącznie do Agent Endpoint. Pozostaw puste, jeśli ten punkt końcowy nie wymaga uwierzytelniania.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>Nazwa marki firmy lub projektu. Na przykład: Aiursoft.</value>
@@ -149,6 +176,9 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>Logo projektu wyświetlany w pasku nawigacyjnym i stopce. Obsługiwane formaty: jpg, png, svg.</value>
+  </data>
+  <data name="The model name used for grounded blog answers. It must be available at the Agent Endpoint." xml:space="preserve">
+    <value>Nazwa modelu używana do odpowiedzi na pytania dotyczące bloga. Musi być dostępna w punkcie końcowym Agent Endpoint.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Nazwa projektu wyświetlana w interfejsie użytkownika.</value>

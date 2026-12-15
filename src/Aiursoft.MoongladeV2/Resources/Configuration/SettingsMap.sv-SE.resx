@@ -18,7 +18,22 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Allow Anonymous Comments" xml:space="preserve">
+      <data name="Agent API Token" xml:space="preserve">
+    <value>Agent-API-token</value>
+  </data>
+  <data name="Agent Custom Instructions" xml:space="preserve">
+    <value>Agentens anpassade instruktioner</value>
+  </data>
+  <data name="Agent Endpoint" xml:space="preserve">
+    <value>Agent-endpunkt</value>
+  </data>
+  <data name="Agent Model" xml:space="preserve">
+    <value>Agentmodell</value>
+  </data>
+  <data name="Allow Anonymous Agent" xml:space="preserve">
+    <value>Tillåt anonym agent</value>
+  </data>
+  <data name="Allow Anonymous Comments" xml:space="preserve">
     <value>Tillåt anonyma kommentarer</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
@@ -29,6 +44,9 @@
   </data>
   <data name="Allow visitors to comment without signing in. Visitors must provide a name and pass the verification challenge." xml:space="preserve">
     <value>Tillåt besökare att kommentera utan att logga in. Besökare måste ange ett namn och klara verifieringsutmaningen.</value>
+  </data>
+  <data name="Allow visitors who are not signed in to use the Blog Assistant with stricter rate limits (up to 4 questions per 15 minutes per IP and a site-wide anonymous budget)." xml:space="preserve">
+    <value>Tillåt besökare som inte är inloggade att använda Blog Assistant med strängare hastighetsbegränsningar (upp till 4 frågor per 15 minuter per IP och ett webbplatsbrett anonymt budgettäckning).</value>
   </data>
   <data name="Bearer token for the Embedding Endpoint. Falls back to OpenAI API Token when empty." xml:space="preserve">
     <value>Bearer-token för Embedding-endpunkten. Faller tillbaka på OpenAI API Token om tomt.</value>
@@ -114,6 +132,9 @@
   <data name="OpenAI-compatible chat completions endpoint used for post translation. E.g. https://ollama.example.com/v1/chat/completions. Leave empty to disable AI translation." xml:space="preserve">
     <value>OpenAI-kompativ slutpunkt för chattkompletteringar som används för efteröversättning. T.ex. https://ollama.example.com/v1/chat/completions. Lämna tomt för att inaktivera AI-översättning.</value>
   </data>
+  <data name="Optional administrator guidance for the Blog Assistant. It can refine style or scope, but cannot override grounded-answer, citation, or safety rules." xml:space="preserve">
+    <value>Valfri administrativ riktlinje för Blog Assistant. Den kan förfina stil eller omfattning, men kan inte åsidosätta reglerna för grundade svar, citat eller säkerhet.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Projektlogotyp</value>
   </data>
@@ -132,11 +153,17 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>ICP-licensnummer för användare i Kina. Lämna tomt för att dölja.</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used only by the Blog Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>Den OpenAI-kompatibla chat completions-endpunkt som endast används av Bloggassistenten. Måste vara den fullständiga URL:en inklusive /v1/chat/completions.</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>URL:en för företaget eller projektet. Till exempel https://www.aiursoft.com</value>
   </data>
   <data name="The address of the company or project." xml:space="preserve">
     <value>Adressen för företaget eller projektet.</value>
+  </data>
+  <data name="The bearer token sent only to the Agent Endpoint. Leave empty if that endpoint does not require authentication." xml:space="preserve">
+    <value>Bärartoken som endast skickas till agentens slutpunkt. Lämna tomt om den slutpunkten inte kräver autentisering.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>Det är varumärket för företaget eller projektet. Till exempel Aiursoft.</value>
@@ -149,6 +176,9 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>Logotypen för projektet som visas i navigeringsfältet och sidfoten. Stöd för jpg, png, svg.</value>
+  </data>
+  <data name="The model name used for grounded blog answers. It must be available at the Agent Endpoint." xml:space="preserve">
+    <value>Modellnamnet som används för grundade bloggsvar. Det måste vara tillgängligt på Agent Endpoint.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Namnet på projektet som visas i användargränssnittet.</value>
