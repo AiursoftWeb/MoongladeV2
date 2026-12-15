@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+  <data name="Agent" xml:space="preserve">
+    <value>助手</value>
+  </data>
+  <data name="Agent activity" xml:space="preserve">
+    <value>助手活动</value>
+  </data>
+  <data name="Answer" xml:space="preserve">
+    <value>回答</value>
+  </data>
+  <data name="Ask a question about the published blog posts. Answers include post references; verify important details in the sources." xml:space="preserve">
+    <value>就已发表的博客文章提问。回答将附带原文引用，重要细节请以原文为准。</value>
+  </data>
+  <data name="Ask the blog" xml:space="preserve">
+    <value>向博客提问</value>
+  </data>
+  <data name="Blog Assistant" xml:space="preserve">
+    <value>博客助手</value>
+  </data>
+  <data name="Blog post search completed" xml:space="preserve">
+    <value>博文检索完成</value>
+  </data>
+  <data name="Blog post search could not be completed" xml:space="preserve">
+    <value>博文检索未能完成</value>
+  </data>
+  <data name="Blog post search is waiting for approval" xml:space="preserve">
+    <value>博文检索正在等待批准</value>
+  </data>
+  <data name="Connection interrupted. Retrying…" xml:space="preserve">
+    <value>连接中断，正在重试…</value>
+  </data>
+  <data name="Guest mode: up to 4 questions every 15 minutes." xml:space="preserve">
+    <value>访客模式：每 15 分钟最多可提问 4 次。</value>
+  </data>
+  <data name="Matching posts" xml:space="preserve">
+    <value>匹配博文</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>新建对话</value>
+  </data>
+  <data name="Press Enter to send and Shift+Enter for a new line." xml:space="preserve">
+    <value>按 Enter 发送，按 Shift+Enter 换行。</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>检索词</value>
+  </data>
+  <data name="Question" xml:space="preserve">
+    <value>问题</value>
+  </data>
+  <data name="Ready for a follow-up question." xml:space="preserve">
+    <value>可以继续追问。</value>
+  </data>
+  <data name="Searching published blog posts" xml:space="preserve">
+    <value>正在检索已发表的博客文章</value>
+  </data>
+  <data name="Searching published posts and preparing an answer…" xml:space="preserve">
+    <value>正在检索已发表博文并整理回答…</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>参考来源</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>正在停止当前回复…</value>
+  </data>
+  <data name="The assistant is not configured. An administrator must configure the Agent Endpoint and Agent Model." xml:space="preserve">
+    <value>博客助手尚未配置。管理员需要配置 Agent Endpoint 与 Agent Model。</value>
+  </data>
+  <data name="The conversation expired or is no longer accessible. Start a new conversation." xml:space="preserve">
+    <value>该对话已过期或无法访问，请新建对话。</value>
+  </data>
+  <data name="The request failed. Please try again." xml:space="preserve">
+    <value>请求失败，请重试。</value>
+  </data>
+  <data name="The turn was cancelled." xml:space="preserve">
+    <value>已取消本轮生成。</value>
+  </data>
+  <data name="Tool call" xml:space="preserve">
+    <value>工具调用</value>
+  </data>
+  <data name="View agent activity" xml:space="preserve">
+    <value>查看助手活动</value>
+  </data>
+</root>
