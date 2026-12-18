@@ -449,4 +449,177 @@ public sealed class BlogAgentBackendTests
         var wireJson = JObject.Parse(handler.Bodies[0]);
         Assert.IsNull(wireJson["tools"], "Empty tools list must be omitted from OpenAI-compatible wire JSON.");
     }
+
+    [TestMethod]
+    public async Task GroundedBlogAnswerService_ModelExceptionCallbackLogsStructuredFailure()
+    {
+        var (db, settings, vectorSearch) = CreateContext(nameof(GroundedBlogAnswerService_ModelExceptionCallbackLogsStructuredFailure));
+        await using var _ = db;
+
+        var searchTool = new DocumentSearchAgentTool(db, vectorSearch, new HttpContextAccessor());
+        var readPostTool = new ReadPostAgentTool(db, searchTool);
+        var listRecentTool = new ListRecentPostsAgentTool(db, searchTool);
+        var catalog = new DocumentAgentToolCatalog(searchTool, readPostTool, listRecentTool);
+        var limiter = new AgentRequestLimiter();
+        var logger = new CapturingLogger<GroundedDocumentAnswerService>();
+        var service = new GroundedDocumentAnswerService(
+            AgentRunnerFactory.CreateBounded(new ThrowingModelClient(new InvalidOperationException("internal-provider-detail"))),
+            catalog,
+            searchTool,
+            limiter,
+            settings,
+            null,
+            logger);
+
+        var turn = await service.ExecuteTurnAsync(
+            "Summarize this post.",
+            [],
+            0,
+            "en-US",
+            string.Empty,
+            null,
+            null,
+            CancellationToken.None);
+
+        Assert.AreEqual(DocumentAnswerStatus.ModelFailure, turn.Answer.Status);
+        Assert.AreEqual(ModelFailureKind.ClientException, turn.Run?.Failure?.ModelFailureKind);
+        Assert.AreEqual(nameof(InvalidOperationException), turn.Run?.Failure?.ExceptionType);
+        Assert.IsTrue(logger.Messages.Any(message =>
+            message.Contains(nameof(InvalidOperationException), StringComparison.Ordinal) &&
+            message.Contains("iteration 1", StringComparison.Ordinal)));
+    }
+
+    [TestMethod]
+    public async Task DocumentConversationService_StructuredFailureMetadataPreservesSafeBoundaryAndLogsDetailedFailure()
+    {
+        var modelException = new HttpRequestException("sensitive-provider-secret");
+        var toolException = new InvalidOperationException("sensitive-tool-secret");
+        var executor = new StructuredFailureTurnExecutor(
+            [
+                new(1, 1, AgentRunEventKind.ToolExecutionCompleted,
+                    ToolCallId: "call-1",
+                    ToolName: DocumentSearchAgentTool.Name,
+                    ToolOutcome: ToolOutcome.Failed,
+                    Error: "sensitive-tool-secret",
+                    FailureExceptionType: nameof(InvalidOperationException)),
+                new(2, 1, AgentRunEventKind.RunCompleted,
+                    RunOutcome: AgentRunOutcome.ModelFailure,
+                    Error: "sensitive-provider-secret",
+                    FailureKind: ModelFailureKind.ClientException,
+                    FailureExceptionType: nameof(HttpRequestException))
+            ],
+            new DocumentTurnResult(
+                new GroundedDocumentAnswer(string.Empty, [], false, DocumentAnswerStatus.ModelFailure),
+                [TranscriptMessage.System("rules"), TranscriptMessage.User("question")],
+                0,
+                Run: new AgentRunResult(
+                    AgentRunOutcome.ModelFailure,
+                    string.Empty,
+                    [],
+                    [new ToolResult("call-1", DocumentSearchAgentTool.Name, ToolOutcome.Failed, Error: "sensitive-tool-secret")],
+                    [new ToolTrace("call-1", DocumentSearchAgentTool.Name, ToolOutcome.Failed, TimeSpan.FromMilliseconds(12), "sensitive-tool-secret", toolException)],
+                    [TranscriptMessage.System("rules"), TranscriptMessage.User("question")],
+                    1,
+                    Failure: new AgentRunFailure("sensitive-provider-secret", nameof(HttpRequestException), modelException, ModelFailureKind.ClientException))));
+
+        var services = new ServiceCollection();
+        services.AddScoped<IDocumentTurnExecutor>(_ => executor);
+        await using var provider = services.BuildServiceProvider();
+
+        var queue = new ImmediateQueue();
+        var limiter = new AgentRequestLimiter();
+        var logger = new CapturingLogger<DocumentConversationService>();
+        using var conversationService = new DocumentConversationService(
+            queue,
+            provider.GetRequiredService<IServiceScopeFactory>(),
+            limiter,
+            new FakeHostApplicationLifetime(),
+            TimeProvider.System,
+            logger);
+
+        var admission = await conversationService.SendAsync("user-a", "Summarize this post.", null, "en-US", string.Empty, CancellationToken.None);
+        Assert.IsNull(admission.Error);
+        await Task.WhenAll(queue.Pending);
+
+        var snapshot = conversationService.Status("user-a", admission.ConversationId!.Value)!;
+        Assert.AreEqual("Error", snapshot.State);
+        Assert.AreEqual("ModelFailure", snapshot.ErrorMessage);
+        var serializedMeta = Newtonsoft.Json.JsonConvert.SerializeObject(snapshot.MetaEvents);
+        Assert.IsFalse(serializedMeta.Contains("sensitive-provider-secret", StringComparison.Ordinal));
+        Assert.IsFalse(serializedMeta.Contains("sensitive-tool-secret", StringComparison.Ordinal));
+
+        var runCompleted = snapshot.MetaEvents!.Single(item => item.Kind == AgentRunEventKind.RunCompleted.ToString());
+        Assert.AreEqual("ModelFailure", runCompleted.FailureCategory);
+        Assert.AreEqual(ModelFailureKind.ClientException, runCompleted.FailureKind);
+        Assert.AreEqual(nameof(HttpRequestException), runCompleted.FailureExceptionType);
+
+        var runResult = snapshot.MetaEvents!.Single(item => item.Kind == "RunResult");
+        Assert.AreEqual("ModelFailure", runResult.FailureCategory);
+        Assert.AreEqual(ModelFailureKind.ClientException, runResult.FailureKind);
+        Assert.AreEqual(nameof(HttpRequestException), runResult.FailureExceptionType);
+
+        var toolCompleted = snapshot.MetaEvents!.Single(item => item.Kind == AgentRunEventKind.ToolExecutionCompleted.ToString());
+        Assert.AreEqual(nameof(InvalidOperationException), toolCompleted.FailureExceptionType);
+
+        var logs = string.Join("\n", logger.Messages);
+        Assert.IsTrue(logs.Contains("sensitive-provider-secret", StringComparison.Ordinal));
+        Assert.IsTrue(logs.Contains(nameof(HttpRequestException), StringComparison.Ordinal));
+        Assert.IsTrue(logs.Contains("ClientException", StringComparison.Ordinal));
+        Assert.IsTrue(logs.Contains("sensitive-tool-secret", StringComparison.Ordinal));
+    }
+
+    private sealed class CapturingLogger<T> : ILogger<T>
+    {
+        public List<string> Messages { get; } = [];
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+        public bool IsEnabled(LogLevel logLevel) => true;
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
+            Func<TState, Exception?, string> formatter) => Messages.Add($"{logLevel}: {formatter(state, exception)}");
+    }
+
+    private sealed class ThrowingModelClient(Exception exception) : IAgentModelClient
+    {
+        public ValueTask<AgentModelResponse> CompleteAsync(AgentModelRequest request, CancellationToken cancellationToken) =>
+            throw exception;
+    }
+
+    private sealed class ImmediateQueue : IDocumentConversationQueue
+    {
+        public List<Task> Pending { get; } = [];
+        public void Enqueue(int lane, string name, Func<Task> work) => Pending.Add(Task.Run(work));
+    }
+
+    private sealed class FakeHostApplicationLifetime : IHostApplicationLifetime
+    {
+        public CancellationToken ApplicationStarted => CancellationToken.None;
+        public CancellationToken ApplicationStopping => CancellationToken.None;
+        public CancellationToken ApplicationStopped => CancellationToken.None;
+        public void StopApplication() { }
+    }
+
+    private sealed class StructuredFailureTurnExecutor(
+        IReadOnlyList<AgentRunEvent> agentEvents,
+        DocumentTurnResult result) : IDocumentTurnExecutor
+    {
+        public async Task<DocumentTurnResult> ExecuteTurnAsync(
+            string question,
+            IReadOnlyList<TranscriptMessage> history,
+            int nextLabel,
+            string culture,
+            string? pathBase,
+            Func<AgentRunEvent, CancellationToken, ValueTask>? onProgress,
+            Func<DocumentProcessEvent, CancellationToken, ValueTask>? onProcess,
+            CancellationToken cancellationToken,
+            DocumentTurnContext? turnContext = null)
+        {
+            if (onProgress is not null)
+            {
+                foreach (var agentEvent in agentEvents)
+                {
+                    await onProgress(agentEvent, cancellationToken);
+                }
+            }
+            return result;
+        }
+    }
 }
