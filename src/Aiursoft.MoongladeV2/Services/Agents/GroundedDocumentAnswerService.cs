@@ -65,6 +65,7 @@ public sealed class GroundedDocumentAnswerService : IDocumentTurnExecutor
     private readonly AgentRequestLimiter limiter;
     private readonly GlobalSettingsService settings;
     private readonly IStringLocalizer<GroundedDocumentAnswerService>? localizer;
+    private readonly ILogger<GroundedDocumentAnswerService>? logger;
 
     public GroundedDocumentAnswerService(
         IAgentRunner runner,
@@ -83,7 +84,8 @@ public sealed class GroundedDocumentAnswerService : IDocumentTurnExecutor
         DocumentSearchAgentTool searchTool,
         AgentRequestLimiter limiter,
         GlobalSettingsService settings,
-        IStringLocalizer<GroundedDocumentAnswerService>? localizer)
+        IStringLocalizer<GroundedDocumentAnswerService>? localizer,
+        ILogger<GroundedDocumentAnswerService>? logger = null)
     {
         this.runner = runner;
         this.toolCatalog = toolCatalog;
@@ -91,6 +93,7 @@ public sealed class GroundedDocumentAnswerService : IDocumentTurnExecutor
         this.limiter = limiter;
         this.settings = settings;
         this.localizer = localizer;
+        this.logger = logger;
     }
 
     private string InsufficientMessage => localizer?[Insufficient].Value ?? Insufficient;
@@ -163,7 +166,10 @@ public sealed class GroundedDocumentAnswerService : IDocumentTurnExecutor
         messages.Add(TranscriptMessage.User(question));
 
         var searchResult = await runner.RunAsync(
-            new AgentRunRequest(messages, toolCatalog.GetTools(), new AgentRunOptions(1, MaxSearchIterations, Observer: onProgress)),
+            new AgentRunRequest(
+                messages,
+                toolCatalog.GetTools(),
+                new AgentRunOptions(1, MaxSearchIterations, Observer: onProgress, OnModelException: LogModelException)),
             cancellationToken);
         var result = searchResult;
 
@@ -230,7 +236,10 @@ public sealed class GroundedDocumentAnswerService : IDocumentTurnExecutor
                 [new TextBlock(FinalSynthesisReminder)],
                 IsMeta: true));
             var synthesisResult = await runner.RunAsync(
-                new AgentRunRequest(synthesisMessages, [], new AgentRunOptions(1, 1, Observer: onProgress)),
+                new AgentRunRequest(
+                    synthesisMessages,
+                    [],
+                    new AgentRunOptions(1, 1, Observer: onProgress, OnModelException: LogModelException)),
                 cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
             if (synthesisResult.Outcome == AgentRunOutcome.Cancelled)
@@ -291,6 +300,15 @@ public sealed class GroundedDocumentAnswerService : IDocumentTurnExecutor
             new GroundedDocumentAnswer(result.FinalText, resolvedCitations, true),
             committedTranscript ?? result.Transcript,
             committedTurnCitations);
+    }
+
+    private void LogModelException(Exception exception, int iteration)
+    {
+        logger?.LogWarning(
+            exception,
+            "Document agent model call failed with {ExceptionType} at iteration {Iteration}.",
+            exception.GetType().Name,
+            iteration);
     }
 
     private static string BuildPrompt(
