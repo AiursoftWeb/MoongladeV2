@@ -79,7 +79,7 @@ public class AbstractGenerationService(
             return answer;
         }, attempts: 3);
 
-        return TrimToSafetyLimit(abstractText, MaxAbstractLength);
+        return TrimToSafetyLimit(abstractText);
     }
 
     public static string TrimToSafetyLimit(string text, int maxLength = MaxAbstractLength)
