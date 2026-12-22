@@ -94,8 +94,8 @@ public class DocumentLocalizationService(
     /// Loads AI-generated localized abstracts for <paramref name="documents"/>
     /// matching the current request culture. Falls back to en-US when the
     /// current culture's abstract is not available.
-    /// Documents whose SourceCulture matches the current culture are skipped —
-    /// the original excerpt is built from the source content directly.
+    /// Includes documents whose SourceCulture matches the current culture,
+    /// because source-language AI abstracts are also stored in LocalizedAbstracts.
     /// </summary>
     public async Task<Dictionary<Guid, string>> LoadLocalizedAbstractsAsync(
         IEnumerable<MarkdownDocument> documents)
@@ -106,28 +106,24 @@ public class DocumentLocalizationService(
         var culture = CurrentCulture();
         if (string.IsNullOrEmpty(culture)) return [];
 
-        // Exclude documents whose SourceCulture matches the current culture —
-        // they don't need a localized abstract; caller falls back to BuildExcerpt.
-        var idsNeedingTranslation = list
-            .Where(d => !string.Equals(d.SourceCulture, culture, StringComparison.OrdinalIgnoreCase))
-            .Select(d => d.Id)
-            .ToList();
-
-        if (idsNeedingTranslation.Count == 0) return [];
+        var ids = list.Select(d => d.Id).ToList();
 
         var rows = await db.LocalizedAbstracts
-            .Where(la => idsNeedingTranslation.Contains(la.DocumentId) &&
+            .AsNoTracking()
+            .Where(la => ids.Contains(la.DocumentId) &&
                          (la.Culture == culture || la.Culture == "en-US"))
             .ToListAsync();
 
         // Prefer current culture, fall back to en-US.
-        return idsNeedingTranslation.ToDictionary(
-            id => id,
-            id => rows
-                .Where(r => r.DocumentId == id)
-                .OrderBy(r => r.Culture == culture ? 0 : 1)
-                .Select(r => r.Abstract)
-                .FirstOrDefault() ?? string.Empty);
+        return rows
+            .Where(r => !string.IsNullOrWhiteSpace(r.Abstract))
+            .GroupBy(r => r.DocumentId)
+            .ToDictionary(
+                g => g.Key,
+                g => g
+                    .OrderBy(r => string.Equals(r.Culture, culture, StringComparison.OrdinalIgnoreCase) ? 0 : 1)
+                    .First()
+                    .Abstract);
     }
 
     public string GetCurrentCulture() => CurrentCulture();

@@ -298,11 +298,11 @@ public class DocumentLocalizationServiceTests
     // ═════════════════════════════════════════════════════════════════════
 
     /// <summary>
-    /// When request culture matches SourceCulture, the document is
-    /// excluded — caller falls back to BuildExcerpt from original content.
+    /// When request culture matches SourceCulture, the source-language AI abstract
+    /// stored in LocalizedAbstracts is returned instead of falling back to BuildExcerpt.
     /// </summary>
     [TestMethod]
-    public async Task LoadLocalizedAbstracts_SameCulture_SkipsQueryAndReturnsEmpty()
+    public async Task LoadLocalizedAbstracts_SameCulture_ReturnsSourceLanguageAbstract()
     {
         var docId = Guid.NewGuid();
         await using (var seedDb = NewDb())
@@ -327,9 +327,10 @@ public class DocumentLocalizationServiceTests
         // Act
         var abstracts = await service.LoadLocalizedAbstractsAsync([docInMemory]);
 
-        // Assert: excluded → also excluded from dictionary keys entirely
-        Assert.IsFalse(abstracts.ContainsKey(docId),
-            "Abstract for same-culture document should be excluded; caller builds excerpt from original.");
+        // Assert: source-language AI abstract is returned
+        Assert.IsTrue(abstracts.ContainsKey(docId),
+            "Source-language AI abstract should be returned when present in LocalizedAbstracts.");
+        Assert.AreEqual("这是一段中文摘要。", abstracts[docId]);
     }
 
     /// <summary>
@@ -368,42 +369,47 @@ public class DocumentLocalizationServiceTests
     }
 
     /// <summary>
-    /// Mixed batch of abstracts: same-culture docs excluded, different-culture docs included.
+    /// Mixed batch of abstracts: both same-culture and different-culture docs
+    /// return their AI abstracts when available; docs without any abstract are omitted.
     /// </summary>
     [TestMethod]
-    public async Task LoadLocalizedAbstracts_MixedBatch_SkipsOnlyMatching()
+    public async Task LoadLocalizedAbstracts_MixedBatch_ReturnsAllAvailable()
     {
         var zhDocId = Guid.NewGuid();
         var enDocId = Guid.NewGuid();
+        var missingDocId = Guid.NewGuid();
         await using (var seedDb = NewDb())
         {
             var zhDoc = CreateDoc(zhDocId, "你好", "中文", sourceCulture: "zh-CN");
             var enDoc = CreateDoc(enDocId, "Hello", "English", sourceCulture: "en-US");
-            // Seed zh-CN abstract for enDoc (en-US document needs zh-CN abstract)
+            var missingDoc = CreateDoc(missingDocId, "无摘要", "暂无摘要", sourceCulture: "zh-CN");
+            var zhAbstract = new LocalizedAbstract
+            {
+                DocumentId = zhDocId, Culture = "zh-CN",
+                Abstract = "中文文章自己的 AI 摘要", LastGeneratedAt = DateTime.UtcNow
+            };
             var enAbstract = new LocalizedAbstract
             {
                 DocumentId = enDocId, Culture = "zh-CN",
                 Abstract = "英文文章的摘要", LastGeneratedAt = DateTime.UtcNow
             };
-            await SeedAsync(seedDb, zhDoc, enDoc, enAbstract);
+            await SeedAsync(seedDb, zhDoc, enDoc, missingDoc, zhAbstract, enAbstract);
         }
 
-        // Request culture = zh-CN
-        // → zhDoc excluded (SourceCulture matches), enDoc gets zh-CN abstract
         var accessor = new FakeHttpContextAccessor("zh-CN");
         var db = NewDb();
         var service = new DocumentLocalizationService(db, accessor);
 
         var docs = await db.MarkdownDocuments
-            .Where(d => d.Id == zhDocId || d.Id == enDocId)
+            .Where(d => d.Id == zhDocId || d.Id == enDocId || d.Id == missingDocId)
             .ToListAsync();
 
         var abstracts = await service.LoadLocalizedAbstractsAsync(docs);
 
-        Assert.IsFalse(abstracts.ContainsKey(zhDocId),
-            "zh-CN doc abstract should be excluded (same culture).");
-        Assert.IsTrue(abstracts.ContainsKey(enDocId),
-            "en-US doc should get localized abstract (zh-CN).");
+        Assert.AreEqual("中文文章自己的 AI 摘要", abstracts[zhDocId]);
+        Assert.AreEqual("英文文章的摘要", abstracts[enDocId]);
+        Assert.IsFalse(abstracts.ContainsKey(missingDocId),
+            "Document without any abstract row should be omitted so caller falls back to BuildExcerpt.");
     }
 
     // ═════════════════════════════════════════════════════════════════════

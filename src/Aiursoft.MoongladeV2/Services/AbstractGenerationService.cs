@@ -16,7 +16,7 @@ public class AbstractGenerationService(
     ChatClient chatClient,
     ILogger<AbstractGenerationService> logger) : IScopedDependency
 {
-    private const int MaxAbstractLength = 500;
+    public const int MaxAbstractLength = 2000;
 
     private static string BuildPrompt(string content, string language) =>
         $"""
@@ -24,7 +24,7 @@ public class AbstractGenerationService(
 
          The summary must:
          - Be written in {language}
-         - Be concise, around 300-500 characters
+         - Be concise (2-4 complete sentences, roughly 200-400 characters)
          - Capture the main points and key takeaways
          - NOT use Markdown — output plain text only
          - NOT break into multiple paragraphs — keep it as ONE paragraph
@@ -52,8 +52,8 @@ public class AbstractGenerationService(
             return string.Empty;
         }
 
-        // Truncate content to stay within token limits
-        var truncatedContent = content.Length > 8000 ? content[^8000..] : content;
+        // Truncate content to stay within token limits (keep the beginning of the article)
+        var truncatedContent = content.Length > 8000 ? content[..8000] : content;
 
         var message = BuildPrompt(truncatedContent, language);
         var request = new OpenAiRequestModel
@@ -79,10 +79,32 @@ public class AbstractGenerationService(
             return answer;
         }, attempts: 3);
 
-        // Trim to max length
-        if (abstractText.Length > MaxAbstractLength)
-            abstractText = abstractText[..MaxAbstractLength] + "...";
+        return TrimToSafetyLimit(abstractText);
+    }
 
-        return abstractText;
+    public static string TrimToSafetyLimit(string text, int maxLength = MaxAbstractLength)
+    {
+        if (string.IsNullOrEmpty(text) || text.Length <= maxLength)
+        {
+            return text;
+        }
+
+        var window = text[..maxLength];
+
+        // Prefer ending on a complete sentence boundary in the latter half of the window.
+        var sentenceEnd = window.LastIndexOfAny(['.', '!', '?', '。', '！', '？']);
+        if (sentenceEnd >= maxLength / 2)
+        {
+            return window[..(sentenceEnd + 1)].TrimEnd();
+        }
+
+        // Otherwise, avoid slicing mid-word by backing up to the last whitespace.
+        var lastSpace = window.LastIndexOf(' ');
+        if (lastSpace >= maxLength / 2)
+        {
+            return window[..lastSpace].TrimEnd() + "...";
+        }
+
+        return window.TrimEnd() + "...";
     }
 }
