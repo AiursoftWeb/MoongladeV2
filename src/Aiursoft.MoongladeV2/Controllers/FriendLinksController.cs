@@ -3,7 +3,6 @@ using Aiursoft.MoongladeV2.Authorization;
 using Aiursoft.MoongladeV2.Entities;
 using Aiursoft.MoongladeV2.Models;
 using Aiursoft.MoongladeV2.Services;
-using Aiursoft.UiStack.Layout;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
@@ -61,7 +60,7 @@ public class FriendLinksController(TemplateDbContext context, GlobalSettingsServ
     public async Task<IActionResult> Save([FromForm(Name = "Input")] FriendLink input)
     {
         if (!ModelState.IsValid ||
-            !Uri.TryCreate(input.LinkUrl?.Trim(), UriKind.Absolute, out var url) ||
+            !Uri.TryCreate(input.LinkUrl.Trim(), UriKind.Absolute, out var url) ||
             !url.IsWellFormedOriginalString() || url.Scheme is not ("http" or "https") ||
             url.Host.Length == 0 || url.UserInfo.Length != 0)
         {

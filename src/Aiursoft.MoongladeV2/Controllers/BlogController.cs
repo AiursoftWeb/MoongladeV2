@@ -455,7 +455,7 @@ public class BlogController(
         return this.SimpleView(model, viewName: nameof(Post));
     }
 
-    private async Task<IActionResult> RenderIndexPageAsync(int page, string sort, string? query, string? tag,
+    private async Task<IActionResult> RenderIndexPageAsync(int page, string? sort, string? query, string? tag,
         Guid? category = null, bool? featured = null, int? year = null, int? month = null)
     {
         var pageSize = Math.Clamp(await globalSettingsService.GetIntSettingAsync(SettingsMap.BlogPageSize), 1, 100);
