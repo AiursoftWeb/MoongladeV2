@@ -255,7 +255,7 @@ body, .wrapper .main {
 #share-dialog::backdrop { background: #04132899; }
 #share-dialog form { position: absolute; right: 18px; top: 20px; }
 #share-dialog h2 { font-size: 1.3rem; }
-#share-dialog img { max-width: 100%; border-radius: 8px; }
+#share-dialog img { max-width: 100%; height: auto; background: white; padding: 24px; border-radius: 8px; }
 #share-dialog input { margin: 15px 0; }
 
 @media (min-width: 1280px) {

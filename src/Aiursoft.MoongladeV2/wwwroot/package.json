@@ -8,14 +8,12 @@
     "@aiursoft/uistack": "^2.0.47",
     "@aiursoft/uistack-markdown-ui": "1.2.39",
     "@fontsource/cascadia-code": "5.3.1",
-    "@fontsource/saira-semi-condensed": "^5.3.1",
     "@highlightjs/cdn-assets": "^11.13.0",
     "codemirror": "^5.65.21",
     "dropify": "^0.2.2",
     "mathjax": "^3.2.2",
     "mermaid": "^12.4.1",
-    "monaco-editor": "0.58.0-dev-20261103",
-    "qrcode-generator": "^2.0.4"
+    "monaco-editor": "0.58.0-dev-20261103"
   },
   "overrides": {
     "monaco-editor": {
@@ -31,9 +29,7 @@
     "codemirror": ".",
     "mathjax": "es5",
     "mermaid": "dist",
-    "monaco-editor": "min",
-    "qrcode-generator": "dist",
-    "@fontsource/saira-semi-condensed": "."
+    "monaco-editor": "min"
   },
   "scripts": {
     "build": "node build.mjs"
