@@ -361,6 +361,6 @@
     <link rel="stylesheet" href="~/node_modules/@@fontsource/cascadia-code/index.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/styles/markdown-reader.css" asp-append-version="true" />
     <partial name="_BlogStyles" />
-    <link rel="stylesheet" data-code-theme="dark" disabled="@(!isDarkMode)" href="~/node_modules/@@highlightjs/cdn-assets/styles/github-dark.min.css" asp-append-version="true" />
-    <link rel="stylesheet" data-code-theme="light" disabled="@isDarkMode" href="~/node_modules/@@highlightjs/cdn-assets/styles/github.min.css" asp-append-version="true" />
+    <link rel="stylesheet" data-code-theme="dark" media="@(isDarkMode ? "all" : "not all")" href="~/node_modules/@@highlightjs/cdn-assets/styles/github-dark.min.css" asp-append-version="true" />
+    <link rel="stylesheet" data-code-theme="light" media="@(isDarkMode ? "not all" : "all")" href="~/node_modules/@@highlightjs/cdn-assets/styles/github.min.css" asp-append-version="true" />
 }

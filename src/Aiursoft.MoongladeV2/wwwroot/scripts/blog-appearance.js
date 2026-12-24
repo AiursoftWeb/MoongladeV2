@@ -19,7 +19,7 @@
         document.querySelector('.blog-theme')?.setAttribute('aria-pressed', String(mode === 'dark'));
         document.getElementById('blog-system-theme')?.setAttribute('aria-pressed', String(followSystem));
         document.querySelectorAll('[data-code-theme]').forEach(style => {
-            style.disabled = style.dataset.codeTheme !== mode;
+            style.media = style.dataset.codeTheme === mode ? 'all' : 'not all';
         });
     }
     function setSystem(enabled) {

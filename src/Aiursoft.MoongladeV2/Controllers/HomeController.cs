@@ -95,7 +95,7 @@ public class HomeController(
             doc.SourceCultureManual = model.OriginalLanguage != null;
         }
         // A datetime-local field displays minutes. Keep the exact timestamp on an unrelated edit.
-        var previousDate = doc.PublishedAt ?? (doc.IsPublic ? doc.CreationTime : (DateTime?)null);
+        var previousDate = doc.PublishedAt ?? (doc.IsPublic ? doc.CreationTime : null);
         if (previousDate?.Ticks / TimeSpan.TicksPerMinute != model.PublishedAt?.Ticks / TimeSpan.TicksPerMinute)
             doc.PublishedAt = model.PublishedAt ?? (doc.IsPublic ? previousDate : null);
         else

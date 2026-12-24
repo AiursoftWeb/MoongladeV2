@@ -57,7 +57,7 @@ public class PublishingTests : TestBase
         db.ChangeTracker.Clear();
         var saved = await db.MarkdownDocuments.Include(d => d.Categories).SingleAsync(d => d.Id == post.Id);
         Assert.IsTrue(saved.IsPublic && saved.PublishedAt >= before);
-        Assert.AreEqual(saved.PublishedAt.Value.Date, saved.SlugDate);
+        Assert.AreEqual(saved.PublishedAt?.Date, saved.SlugDate);
         Assert.AreEqual("Development", saved.Categories.Single().Name);
         Assert.AreEqual("dotnet,Azure", saved.Tags);
         Assert.AreEqual(form["InputMarkdown"], saved.Content);
