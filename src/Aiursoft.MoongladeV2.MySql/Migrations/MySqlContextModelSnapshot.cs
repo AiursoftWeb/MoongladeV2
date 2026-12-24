@@ -147,6 +147,27 @@ namespace Aiursoft.MoongladeV2.MySql.Migrations
                     b.ToTable("CustomPages");
                 });
 
+            modelBuilder.Entity("Aiursoft.MoongladeV2.Entities.FriendLink", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("LinkUrl")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("FriendLinks");
+                });
+
             modelBuilder.Entity("Aiursoft.MoongladeV2.Entities.GlobalSetting", b =>
                 {
                     b.Property<string>("Key")

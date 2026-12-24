@@ -188,6 +188,8 @@ body, .wrapper .main {
 .feed-links .btn-rss svg { color: #ed7e22; }
 .feed-links a:hover { background: var(--wash); text-decoration: none; }
 .blog-sidebar > section + section { margin-top: 24px; padding: 22px; }
+.friend-links a { overflow-wrap: anywhere; gap: 8px; }
+.friend-links a svg { flex-shrink: 0; }
 .sidebar-links a { display: flex; align-items: center; justify-content: space-between; font-size: .92rem; padding: 9px 0; color: var(--copy); border-bottom: 1px solid var(--line); }
 .sidebar-links a:last-child { padding-bottom: 0; border: 0; }
 .sidebar-links a:hover { color: var(--blue); }

@@ -142,6 +142,27 @@ namespace Aiursoft.MoongladeV2.Sqlite.Migrations
                     b.ToTable("CustomPages");
                 });
 
+            modelBuilder.Entity("Aiursoft.MoongladeV2.Entities.FriendLink", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("LinkUrl")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("FriendLinks");
+                });
+
             modelBuilder.Entity("Aiursoft.MoongladeV2.Entities.GlobalSetting", b =>
                 {
                     b.Property<string>("Key")

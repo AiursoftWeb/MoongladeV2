@@ -61,6 +61,9 @@ public class GlobalSettingsService(
         return result;
     }
 
+    public Task<List<FriendLink>> GetFriendLinksAsync() =>
+        dbContext.FriendLinks.AsNoTracking().OrderBy(link => link.Title).ToListAsync();
+
     public async Task<IReadOnlyList<(string Label, string Url)>> GetBlogLinksAsync()
     {
         var links = new List<(string, string)>();
