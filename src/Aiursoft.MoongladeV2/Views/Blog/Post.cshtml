@@ -8,6 +8,16 @@
 @inject Aiursoft.MoongladeV2.Services.MoongladeV2Service CommentMarkdown
 
 @{
+    string permalink = ViewBag.CanonicalUrl;
+    string? qrImage = null;
+    try
+    {
+        qrImage = new Aiursoft.WebTools.Services.QRCodeService().ToQRCodeImgSrc(permalink);
+    }
+    catch (Net.Codecrete.QrCodeGenerator.DataTooLongException)
+    {
+        // Long permalinks can still be copied even when they exceed QR capacity.
+    }
     var isDarkMode = Context.Request.Cookies[ThemeController.ThemeCookieKey] == true.ToString();
     var showAuthorInfo = ViewBag.ShowAuthorInfo as bool? ?? true;
 }
@@ -32,8 +42,11 @@
                     <dialog id="share-dialog" aria-labelledby="share-title">
                         <form method="dialog" asp-antiforgery="false"><button class="btn-close" aria-label="@Localizer["Close"]"></button></form>
                         <h2 id="share-title">@Localizer["Share"]</h2>
-                        <img alt="QR" hidden />
-                        <input readonly class="form-control" aria-label="URL" />
+                        @if (qrImage != null)
+                        {
+                            <img alt="QR" src="@qrImage" width="220" height="220" />
+                        }
+                        <input readonly value="@permalink" class="form-control" aria-label="URL" />
                         <button class="btn btn-accent" type="button" data-copied="@Localizer["Copied"]">@Localizer["Copy link"]</button>
                     </dialog>
                     <h1 class="post-title">@Model.Title</h1>

@@ -1,13 +1,6 @@
 /* Classic shares the public views and the light/dark palette with Modern. */
-@font-face {
-    font-family: "Saira Semi Condensed";
-    font-weight: 700;
-    font-display: swap;
-    src: url("../node_modules/@fontsource/saira-semi-condensed/files/saira-semi-condensed-latin-700-normal.woff2") format("woff2");
-}
-
 :root[data-blog-theme="classic"] {
-    --display-font: "Saira Semi Condensed", "Segoe UI", sans-serif;
+    --display-font: "Arial Narrow", "Poppins", "Segoe UI", sans-serif;
     --classic-accent: var(--blog-accent, #075da6);
     --classic-on-accent: white;
     --classic-profile: #589888;
