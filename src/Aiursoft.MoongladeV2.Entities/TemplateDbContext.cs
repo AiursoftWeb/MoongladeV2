@@ -32,6 +32,8 @@ public abstract class TemplateDbContext(DbContextOptions options) : IdentityDbCo
 
     public DbSet<CustomPage> CustomPages => Set<CustomPage>();
 
+    public DbSet<FriendLink> FriendLinks => Set<FriendLink>();
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);

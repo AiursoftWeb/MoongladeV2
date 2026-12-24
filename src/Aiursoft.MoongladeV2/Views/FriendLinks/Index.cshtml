@@ -1,0 +1,56 @@
+@model Aiursoft.MoongladeV2.Models.FriendLinksViewModel
+@{
+    var editing = Model.Input.Id != Guid.Empty;
+}
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h3 class="mb-0">@Localizer["Friend Links"]</h3>
+    <a asp-action="Export" class="btn btn-outline-primary"><i data-lucide="download"></i> @Localizer["Export CSV"]</a>
+</div>
+<div class="card">
+    <form asp-action="Save" method="post" class="card-body">
+        <input type="hidden" asp-for="Input.Id" />
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-danger p-3" role="alert">@Localizer["Enter a site name and a valid HTTP or HTTPS address."]</div>
+        }
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label" asp-for="Input.Title">@Localizer["Site name"]</label>
+                <input class="form-control" asp-for="Input.Title" required maxlength="64" />
+            </div>
+            <div class="col-md">
+                <label class="form-label" asp-for="Input.LinkUrl">@Localizer["Website"]</label>
+                <input class="form-control" type="url" asp-for="Input.LinkUrl" required maxlength="256" placeholder="https://example.com" />
+            </div>
+            <div class="col-md-auto">
+                <button class="btn btn-primary" type="submit">@(editing ? Localizer["Save"] : Localizer["Add link"])</button>
+                @if (editing)
+                {
+                    <a asp-action="Index" asp-route-id="" class="btn btn-light">@Localizer["Cancel"]</a>
+                }
+            </div>
+        </div>
+    </form>
+</div>
+<div class="card">
+    <div class="card-body">
+        <p class="text-muted mb-2">@Localizer["Links appear in the sidebar in alphabetical order."]</p>
+        @foreach (var link in Model.Links)
+        {
+            <div class="d-flex flex-wrap align-items-center gap-3 border-top py-3">
+                <div class="flex-grow-1 text-break" style="min-width:0">
+                    <a href="@link.LinkUrl" target="_blank" rel="noopener noreferrer" class="fw-bold">@link.Title <i data-lucide="arrow-up-right"></i></a>
+                    <small class="d-block text-muted">@link.LinkUrl</small>
+                </div>
+                <a class="btn btn-outline-primary" asp-action="Index" asp-route-id="@link.Id">@Localizer["Edit"]</a>
+                <details>
+                    <summary class="text-danger">@Localizer["Delete"]</summary>
+                    <form method="post" asp-action="Delete" class="mt-2">
+                        <input type="hidden" name="id" value="@link.Id" />
+                        <button type="submit" class="btn btn-danger btn-sm">@Localizer["Confirm deletion"]</button>
+                    </form>
+                </details>
+            </div>
+        }
+    </div>
+</div>

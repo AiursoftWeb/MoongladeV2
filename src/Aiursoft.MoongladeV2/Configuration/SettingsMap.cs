@@ -31,6 +31,7 @@ public class SettingsMap
     public const string FeedItemCount = "FeedItemCount";
     public const string FeedFullContent = "FeedFullContent";
     public const string BlogTheme = "BlogTheme";
+    public const string ShowFriendLinks = "ShowFriendLinks";
     public const string BlogLinks = "BlogLinks";
     public const string BlogDescription = "BlogDescription";
     public const string ShowAuthorInfo = "ShowAuthorInfo";
@@ -303,6 +304,14 @@ public class SettingsMap
             Description = Localizer["One link per line, e.g. GitHub | https://github.com/aiursoftweb"],
             Type = SettingType.Text,
             DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = ShowFriendLinks,
+            Name = Localizer["Show Friend Links"],
+            Description = Localizer["Display friend links in the blog sidebar."],
+            Type = SettingType.Bool,
+            DefaultValue = "True"
         },
         new GlobalSettingDefinition
         {

@@ -249,4 +249,6 @@
   <data name="Light theme highlights. Use a hex color such as #075DA6 or leave blank." xml:space="preserve"><value>浅色模式的强调色，例如 #075DA6。留空恢复默认。</value></data>
   <data name="Review new comments" xml:space="preserve"><value>评论先审后发</value></data>
   <data name="Hold new comments and replies for approval. Existing pending comments still need approval when this is switched off." xml:space="preserve"><value>新评论和回复需通过审核后显示。关闭此选项后，已有待审评论仍需审核。</value></data>
+  <data name="Show Friend Links" xml:space="preserve"><value>显示友情链接</value></data>
+  <data name="Display friend links in the blog sidebar." xml:space="preserve"><value>在博客侧栏展示友情链接。</value></data>
 </root>

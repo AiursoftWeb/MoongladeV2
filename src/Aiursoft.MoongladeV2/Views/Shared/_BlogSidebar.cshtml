@@ -11,6 +11,8 @@
     if (string.IsNullOrWhiteSpace(name)) name = Model.AppName ?? "";
     var initials = string.Concat(name.Split(' ', StringSplitOptions.RemoveEmptyEntries)
         .Take(2).Select(word => StringInfo.GetNextTextElement(word))).ToUpper(CultureInfo.CurrentCulture);
+    var friends = string.Equals(await Settings.GetSettingValueAsync(SettingsMap.ShowFriendLinks), "True", StringComparison.OrdinalIgnoreCase)
+        ? await Settings.GetFriendLinksAsync() : [];
     var links = await Settings.GetBlogLinksAsync();
     var description = await Settings.GetSettingValueAsync(SettingsMap.BlogDescription);
     var feedSuffix = string.IsNullOrWhiteSpace(Model.CurrentTag) ? "" : "/" + Uri.EscapeDataString(Model.CurrentTag);
@@ -62,6 +64,16 @@
                     }
                 </div>
                 <a class="all-tags" asp-controller="Blog" asp-action="Tags">@Localizer["All tags"] <i data-lucide="arrow-right"></i></a>
+            </section>
+        }
+        @if (friends.Count > 0)
+        {
+            <section class="sidebar-links friend-links">
+                <h2><i data-lucide="link-2"></i>@Localizer["Friend Links"]</h2>
+                @foreach (var friend in friends)
+                {
+                    <a href="@friend.LinkUrl" target="_blank" rel="noopener noreferrer">@friend.Title <i data-lucide="arrow-up-right"></i></a>
+                }
             </section>
         }
     </aside>
