@@ -28,4 +28,9 @@
     <value>篇博文</value>
   </data>
 
+  <data name="Featured" xml:space="preserve"><value>精选</value></data>
+  <data name="Top 10 posts" xml:space="preserve"><value>文章排行榜</value></data>
+  <data name="Most read" xml:space="preserve"><value>阅读量前十</value></data>
+  <data name="Most discussed" xml:space="preserve"><value>评论数前十</value></data>
+  <data name="No comments yet." xml:space="preserve"><value>暂无评论。</value></data>
 </root>

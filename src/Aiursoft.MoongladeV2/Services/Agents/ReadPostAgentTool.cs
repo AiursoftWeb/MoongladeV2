@@ -128,7 +128,7 @@ public sealed class ReadPostAgentTool(
                 ["label"] = citation.Label,
                 ["postId"] = doc.Id.ToString("D"),
                 ["title"] = citation.Title,
-                ["publishedDate"] = doc.CreationTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                ["publishedDate"] = (doc.PublishedAt ?? doc.CreationTime).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
                 ["tags"] = doc.Tags ?? string.Empty,
                 ["url"] = citation.Url,
                 ["offset"] = clampedOffset,

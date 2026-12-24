@@ -64,7 +64,7 @@ public class GlobalSettingsController(GlobalSettingsService settingsService) : C
         }
         catch (InvalidOperationException e)
         {
-            ModelState.AddModelError(string.Empty, e.Message);
+            TempData["SettingError"] = e.Message;
             return RedirectToAction(nameof(Index));
         }
 

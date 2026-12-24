@@ -22,7 +22,7 @@ public class CommentsController(
     [AllowAnonymous]
     public async Task<IActionResult> Captcha([FromQuery] Guid documentId)
     {
-        if (!await db.MarkdownDocuments.AnyAsync(d => d.Id == documentId && d.IsPublic))
+        if (!await db.MarkdownDocuments.AnyAsync(d => d.Id == documentId && d.IsPublic && !d.CommentsDisabled))
             return NotFound();
 
         Response.Headers.CacheControl = "no-store";
@@ -64,16 +64,16 @@ public class CommentsController(
                 return BadRequest();
         }
 
-        var documentExists = await db.MarkdownDocuments
-            .AnyAsync(d => d.Id == documentId && d.IsPublic);
-        if (!documentExists)
+        var document = await db.MarkdownDocuments.AsNoTracking()
+            .FirstOrDefaultAsync(d => d.Id == documentId && d.IsPublic && !d.CommentsDisabled);
+        if (document == null)
             return NotFound();
 
         if (parentCommentId.HasValue)
         {
             var parent = await db.Comments
                 .FirstOrDefaultAsync(c => c.Id == parentCommentId.Value && c.DocumentId == documentId);
-            if (parent == null || parent.ParentCommentId != null) // max 2 levels
+            if (parent == null || parent.PendingReview || parent.ParentCommentId != null) // max 2 levels
                 return BadRequest();
         }
 
@@ -86,22 +86,36 @@ public class CommentsController(
             GuestEmail = userId == null ? normalizedGuestEmail : null,
             ParentCommentId = parentCommentId,
             Content = content.Trim(),
+            PendingReview = await globalSettingsService.GetBoolSettingAsync(SettingsMap.ModerateComments),
             CreatedAt = DateTime.UtcNow
         };
 
         db.Comments.Add(comment);
         await db.SaveChangesAsync();
 
-        var document = await db.MarkdownDocuments
-            .Where(d => d.Id == documentId)
-            .FirstOrDefaultAsync();
-        return LocalRedirect($"{PostUrlService.BuildUrl(document!)}#comments");
+        if (comment.PendingReview) TempData["CommentPending"] = true;
+        return LocalRedirect($"{PostUrlService.BuildUrl(document)}#comments");
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    [Authorize(Policy = AppPermissionNames.CanManageComments)]
+    public async Task<IActionResult> Approve([FromForm] Guid commentId)
+    {
+        var comment = await db.Comments.SingleOrDefaultAsync(c => c.Id == commentId);
+        if (comment == null) return NotFound();
+        if (comment.PendingReview)
+        {
+            comment.PendingReview = false;
+            comment.ReviewedAt = DateTime.UtcNow;
+            await db.SaveChangesAsync();
+        }
+        return RedirectToAction("Comments", "Admin");
     }
 
     [HttpPost]
     [Authorize]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Delete([Required][FromForm] Guid commentId)
+    public async Task<IActionResult> Delete([Required][FromForm] Guid commentId, [FromQuery] bool fromAdmin = false)
     {
         var comment = await db.Comments
             .Include(c => c.Replies)
@@ -121,6 +135,7 @@ public class CommentsController(
         db.Comments.Remove(comment);
         await db.SaveChangesAsync();
 
+        if (fromAdmin && canManageComments) return RedirectToAction("Comments", "Admin");
         var document = await db.MarkdownDocuments
             .Where(d => d.Id == comment.DocumentId)
             .FirstOrDefaultAsync();

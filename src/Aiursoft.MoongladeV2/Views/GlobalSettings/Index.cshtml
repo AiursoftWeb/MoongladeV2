@@ -11,13 +11,45 @@
     </div>
 </div>
 
+@if (TempData["SettingError"] is string error)
+{
+    <div class="alert alert-danger p-3" role="alert">@error</div>
+}
+@{
+    var theme = Model.Settings.Single(s => s.Key == SettingsMap.BlogTheme);
+}
+<section class="card" id="blog-theme">
+    <div class="card-body d-flex align-items-center flex-wrap gap-3">
+        <div class="me-auto">
+            <h4 class="mb-1"><i data-lucide="palette" class="me-1"></i> @SettingsLocalizer[theme.Name]</h4>
+            <p class="mb-0 text-muted">@SettingsLocalizer[theme.Description]</p>
+        </div>
+        <form asp-action="Edit" method="post" id="form-BlogTheme" class="d-flex gap-2">
+            <input type="hidden" name="Key" value="@SettingsMap.BlogTheme" />
+            @foreach (var key in new[] { "classic", "modern" })
+            {
+                var selected = theme.Value == key;
+                <button type="submit" name="Value" value="@key" aria-pressed="@(selected ? "true" : "false")"
+                        disabled="@(theme.IsOverriddenByConfig || selected)"
+                        class="btn @(selected ? "btn-primary" : "btn-outline-secondary")">
+                    <i data-lucide="@(selected ? "check" : key == "classic" ? "calendar-days" : "mountain")"></i>
+                    @SettingsLocalizer[theme.ChoiceOptions![key]]
+                </button>
+            }
+        </form>
+        @if (theme.IsOverriddenByConfig)
+        {
+            <span class="badge bg-warning text-dark">@Localizer["This setting is overridden by configuration."]</span>
+        }
+    </div>
+</section>
 <div class="card">
     <div class="card-header">
         <h5 class="card-title">@Localizer["System Configuration"]</h5>
         <h6 class="card-subtitle text-muted">@Localizer["Manage global application settings. Configuration overrides are read-only."]</h6>
     </div>
     <div class="table-responsive">
-        <table class="table table-hover mb-0">
+        <table class="table table-hover mb-0 blog-table settings-table">
             <thead>
             <tr>
                 <th>@Localizer["Setting"]</th>
@@ -27,7 +59,7 @@
             </tr>
             </thead>
             <tbody>
-            @foreach (var item in Model.Settings)
+            @foreach (var item in Model.Settings.Where(s => s.Key != SettingsMap.BlogTheme))
             {
                 <tr>
                     <td>
@@ -121,7 +153,21 @@
                                 else
                                 {
                                     <div class="input-group input-group-sm">
-                                        <input type="text" name="Value" value="@item.Value" class="form-control" />
+                                        @if (item.Key is SettingsMap.BlogHeaderColor or SettingsMap.BlogLinkColor or SettingsMap.BlogAccentColor)
+                                        {
+                                            <input type="color" class="form-control form-control-color" aria-label="@SettingsLocalizer[item.Name]"
+                                                   value="@(string.IsNullOrEmpty(item.Value) ? "#075BA2" : item.Value)"
+                                                   oninput="this.nextElementSibling.value=this.value" />
+                                            <input type="text" name="Value" value="@item.Value" class="form-control" pattern="#[a-fA-F0-9]{6}" placeholder="#075BA2" />
+                                        }
+                                        else if (item.Key == SettingsMap.BlogLinks)
+                                        {
+                                            <textarea name="Value" rows="4" class="form-control">@item.Value</textarea>
+                                        }
+                                        else
+                                        {
+                                            <input type="text" name="Value" value="@item.Value" class="form-control" />
+                                        }
                                         <button class="btn btn-outline-secondary" type="submit">@Localizer["Save"]</button>
                                     </div>
                                 }
@@ -163,6 +209,7 @@
 
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section styles {
+    <link rel="stylesheet" href="~/styles/blog-admin.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/node_modules/dropify/dist/css/dropify.min.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/styles/uploader.css" asp-append-version="true" />
 }

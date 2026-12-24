@@ -199,4 +199,54 @@
     <value>是否在合同视图中显示合同页眉（徽标、地址等）。</value>
   </data>
 
+  <data name="Blog description" xml:space="preserve">
+    <value>博客简介</value>
+  </data>
+  <data name="A short introduction shown on the blog profile card." xml:space="preserve">
+    <value>显示在博客资料卡上的简短介绍。</value>
+  </data>
+  <data name="Sidebar links" xml:space="preserve">
+    <value>侧栏链接</value>
+  </data>
+  <data name="One link per line, e.g. GitHub | https://github.com/aiursoftweb" xml:space="preserve">
+    <value>每行一个链接，例如 GitHub | https://github.com/aiursoftweb</value>
+  </data>
+  <data name="Modern" xml:space="preserve">
+    <value>现代</value>
+  </data>
+  <data name="Classic" xml:space="preserve">
+    <value>经典</value>
+  </data>
+  <data name="Default blog theme" xml:space="preserve">
+    <value>默认博客主题</value>
+  </data>
+  <data name="This theme applies to all readers." xml:space="preserve">
+    <value>此主题对所有读者生效。</value>
+  </data>
+  <data name="Posts per page" xml:space="preserve"><value>每页文章数</value></data>
+  <data name="Show 1 to 100 posts per page." xml:space="preserve"><value>每页显示 1 至 100 篇文章。</value></data>
+  <data name="Popular tags" xml:space="preserve"><value>热门标签数量</value></data>
+  <data name="Show 0 to 60 tags in the sidebar." xml:space="preserve"><value>侧栏显示 0 至 60 个标签。</value></data>
+  <data name="Blog announcement" xml:space="preserve"><value>博客公告</value></data>
+  <data name="Short announcement above the post list." xml:space="preserve"><value>显示在文章列表上方的简短公告。</value></data>
+  <data name="Post footer" xml:space="preserve"><value>文章页脚</value></data>
+  <data name="Text shown below each article." xml:space="preserve"><value>显示在每篇文章末尾的文字。</value></data>
+  <data name="Feed title" xml:space="preserve"><value>订阅标题</value></data>
+  <data name="Leave blank to use the project name." xml:space="preserve"><value>留空时使用项目名称。</value></data>
+  <data name="Posts per feed" xml:space="preserve"><value>订阅文章数量</value></data>
+  <data name="Include 1 to 200 posts in RSS and Atom feeds." xml:space="preserve"><value>RSS 和 Atom 订阅中包含 1 至 200 篇文章。</value></data>
+  <data name="Full text feeds" xml:space="preserve"><value>全文订阅</value></data>
+  <data name="Include article content in RSS and Atom feeds." xml:space="preserve"><value>在 RSS 和 Atom 订阅中包含全文，关闭后仅提供摘要。</value></data>
+  <data name="Profile name" xml:space="preserve"><value>个人资料名称</value></data>
+  <data name="Leave blank to use the site name." xml:space="preserve"><value>留空时使用站点名称。</value></data>
+  <data name="Profile picture" xml:space="preserve"><value>个人头像</value></data>
+  <data name="Use an HTTPS image URL or a local path starting with /. Leave blank for the site logo." xml:space="preserve"><value>使用 HTTPS 图片网址或以 / 开头的站内路径。留空使用站点标志。</value></data>
+  <data name="Header color" xml:space="preserve"><value>导航栏颜色</value></data>
+  <data name="Light theme navigation background. Use a dark hex color such as #075BA2 or leave blank." xml:space="preserve"><value>浅色模式的导航背景，建议使用较深的颜色，例如 #075BA2。留空恢复默认。</value></data>
+  <data name="Link color" xml:space="preserve"><value>链接颜色</value></data>
+  <data name="Light theme links. Use a hex color such as #0669C6 or leave blank." xml:space="preserve"><value>浅色模式的链接颜色，例如 #0669C6。留空恢复默认。</value></data>
+  <data name="Accent color" xml:space="preserve"><value>强调色</value></data>
+  <data name="Light theme highlights. Use a hex color such as #075DA6 or leave blank." xml:space="preserve"><value>浅色模式的强调色，例如 #075DA6。留空恢复默认。</value></data>
+  <data name="Review new comments" xml:space="preserve"><value>评论先审后发</value></data>
+  <data name="Hold new comments and replies for approval. Existing pending comments still need approval when this is switched off." xml:space="preserve"><value>新评论和回复需通过审核后显示。关闭此选项后，已有待审评论仍需审核。</value></data>
 </root>

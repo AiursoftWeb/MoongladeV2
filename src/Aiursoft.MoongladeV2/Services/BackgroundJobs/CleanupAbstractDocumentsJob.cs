@@ -40,9 +40,9 @@ public class CleanupAbstractDocumentsJob(
         var totalDeleted = 0;
 
         // 1. Delete LocalizedAbstracts whose parent document no longer exists.
-        var existingDocIds = await db.MarkdownDocuments.Select(d => d.Id).ToListAsync();
+        var existingDocIds = await db.MarkdownDocuments.IgnoreQueryFilters().Select(d => d.Id).ToListAsync();
 
-        var orphaned = await db.LocalizedAbstracts
+        var orphaned = await db.LocalizedAbstracts.IgnoreQueryFilters()
             .Where(la => !existingDocIds.Contains(la.DocumentId) && la.LastGeneratedAt < staleCutoff)
             .ExecuteDeleteAsync();
 

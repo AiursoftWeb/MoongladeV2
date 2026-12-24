@@ -40,7 +40,7 @@ public sealed class ViewCountService(
         {
             await using var scope = scopeFactory.CreateAsyncScope();
             var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
-            var counts = await db.MarkdownDocuments.AsNoTracking()
+            var counts = await db.MarkdownDocuments.IgnoreQueryFilters().AsNoTracking()
                 .Select(document => new { document.Id, document.ViewCount })
                 .ToListAsync(cancellationToken);
             foreach (var count in counts)
@@ -143,7 +143,7 @@ public sealed class ViewCountService(
             var missingIds = new HashSet<Guid>();
             foreach (var increment in increments)
             {
-                var document = await db.MarkdownDocuments.FindAsync([increment.Key], cancellationToken);
+                var document = await db.MarkdownDocuments.IgnoreQueryFilters().FirstOrDefaultAsync(d => d.Id == increment.Key, cancellationToken);
                 if (document == null) missingIds.Add(increment.Key);
                 else document.ViewCount = SaturatingAdd(document.ViewCount, increment.Value);
             }
@@ -160,7 +160,7 @@ public sealed class ViewCountService(
             {
                 var id = increment.Key;
                 var delta = increment.Value;
-                var updated = await db.MarkdownDocuments
+                var updated = await db.MarkdownDocuments.IgnoreQueryFilters()
                     .Where(document => document.Id == id)
                     .ExecuteUpdateAsync(setters => setters.SetProperty(
                         document => document.ViewCount,

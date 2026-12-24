@@ -4,7 +4,8 @@
 @{
     var rootComments = Model.AllComments
         .Where(c => c.ParentCommentId == null)
-        .OrderByDescending(c => c.CreatedAt)
+        .OrderByDescending(c => c.PendingReview || c.Replies.Any(r => r.PendingReview))
+        .ThenByDescending(c => c.CreatedAt)
         .ToList();
 }
 
@@ -17,8 +18,9 @@
     </div>
 </div>
 
-<form method="post" asp-controller="Comments" asp-action="DeleteSelected">
+<form id="comment-batch" method="post" asp-controller="Comments" asp-action="DeleteSelected">
     @Html.AntiForgeryToken()
+</form>
     <div class="card">
         <div class="card-header">
             <div class="d-flex flex-column flex-md-row align-items-md-center gap-2">
@@ -27,7 +29,7 @@
                     <h6 class="card-subtitle text-muted mb-0">@Model.AllComments.Count @Localizer["total comments"]</h6>
                 </div>
                 <div class="ms-md-auto">
-                    <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('@Localizer["Are you sure you want to delete the selected comments?"]')">
+                    <button type="submit" form="comment-batch" class="btn btn-outline-danger btn-sm" onclick="return confirm('@Localizer["Are you sure you want to delete the selected comments?"]')">
                         <i class="align-middle" data-lucide="trash-2"></i>
                         @Localizer["Delete Selected"]
                     </button>
@@ -66,7 +68,7 @@
                         {
                             <tr id="comment-row-@comment.Id">
                                 <td>
-                                    <input type="checkbox" class="comment-checkbox" name="commentIds" value="@comment.Id" />
+                                    <input type="checkbox" class="comment-checkbox" form="comment-batch" name="commentIds" value="@comment.Id" />
                                 </td>
                                 <td>
                                     <a href="@Aiursoft.MoongladeV2.Services.PostUrlService.BuildUrl(comment.Document)"
@@ -94,7 +96,13 @@
                                     <label class="text-muted small" data-utc-time="@comment.CreatedAt.ToHtmlDateTime()"></label>
                                 </td>
                                 <td class="text-end">
-                                    <form method="post" asp-controller="Comments" asp-action="Delete" class="d-inline"
+                                    @if (comment.PendingReview)
+                                    {
+                                        <form method="post" asp-controller="Comments" asp-action="Approve" class="d-inline">
+                                            <button class="btn btn-sm btn-success" name="commentId" value="@comment.Id">@Localizer["Approve"]</button>
+                                        </form>
+                                    }
+                                    <form method="post" asp-controller="Comments" asp-action="Delete" asp-route-fromAdmin="true" class="d-inline"
                                           onsubmit="return confirm('@Localizer["Are you sure you want to delete this comment and all its replies?"]')">
                                         @Html.AntiForgeryToken()
                                         <input type="hidden" name="commentId" value="@comment.Id" />
@@ -132,7 +140,13 @@
                                             <label class="text-muted small" data-utc-time="@reply.CreatedAt.ToHtmlDateTime()"></label>
                                         </td>
                                         <td class="text-end">
-                                            <form method="post" asp-controller="Comments" asp-action="Delete" class="d-inline"
+                                            @if (reply.PendingReview)
+                                            {
+                                                <form method="post" asp-controller="Comments" asp-action="Approve" class="d-inline">
+                                                    <button class="btn btn-sm btn-success" name="commentId" value="@reply.Id">@Localizer["Approve"]</button>
+                                                </form>
+                                            }
+                                            <form method="post" asp-controller="Comments" asp-action="Delete" asp-route-fromAdmin="true" class="d-inline"
                                                   onsubmit="return confirm('@Localizer["Are you sure you want to delete this reply?"]')">
                                                 @Html.AntiForgeryToken()
                                                 <input type="hidden" name="commentId" value="@reply.Id" />
@@ -151,7 +165,6 @@
             </div>
         }
     </div>
-</form>
 
 <div class="modal fade" id="commentContentModal" tabindex="-1" aria-labelledby="commentContentModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-scrollable">

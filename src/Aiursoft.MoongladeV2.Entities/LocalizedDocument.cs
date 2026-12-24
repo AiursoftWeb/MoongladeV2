@@ -28,7 +28,7 @@ public class LocalizedDocument
     [MaxLength(200)]
     public string LocalizedTitle { get; set; } = string.Empty;
 
-    [MaxLength(65535)]
+    [MaxLength(MarkdownDocument.MaxContentLength)]
     public string LocalizedContent { get; set; } = string.Empty;
 
     /// <summary>

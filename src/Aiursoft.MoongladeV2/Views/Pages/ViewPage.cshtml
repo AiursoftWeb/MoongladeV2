@@ -1,21 +1,34 @@
+@using Aiursoft.MoongladeV2.Authorization
+@inject Microsoft.AspNetCore.Authorization.IAuthorizationService Authorization
 @model Aiursoft.MoongladeV2.Models.CustomPageViewModels.PageViewModel
 
 <vc:marketing-navbar></vc:marketing-navbar>
 
-<main class="container py-4 py-lg-5">
+<div class="blog-width blog-page @(Model.HideSidebar ? "" : "blog-index")">
+    <div class="post-feed">
     @if (Model.IsPreview)
     {
         <div class="alert alert-info" role="alert"><div class="alert-message">@Localizer["This is a preview. The page may not be published."]</div></div>
     }
+    @if ((await Authorization.AuthorizeAsync(User, null, AppPermissionNames.CanManageCustomPages)).Succeeded)
+    {
+        <a class="d-inline-block mb-3" asp-action="Edit" asp-route-id="@Model.Id"><i data-lucide="pencil"></i> @Localizer["Edit"]</a>
+    }
     <article class="custom-page">
         @Html.Raw(Model.SanitizedHtmlContent)
     </article>
-</main>
+    </div>
+    @if (!Model.HideSidebar)
+    {
+        <partial name="_BlogSidebar" model="@(new Aiursoft.MoongladeV2.Models.BlogViewModels.IndexViewModel { AppName = Model.AppName })" />
+    }
+</div>
 
 <vc:marketing-footer></vc:marketing-footer>
 
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section styles {
+    <partial name="_BlogStyles" />
     <partial name="_SocialMeta" model="Model.SocialMeta" />
     @if (!string.IsNullOrWhiteSpace(Model.CssContent))
     {

@@ -37,9 +37,84 @@
     </div>
 </div>
 
-<form asp-action="SaveNew" method="post" id="markdown-form" class="d-flex flex-column h-100 pb-0">
+<div asp-validation-summary="All" class="text-danger mx-3" role="alert"></div>
+<form asp-action="@(Model.IsEditing ? "SaveUpdate" : "SaveNew")" method="post" enctype="multipart/form-data" id="markdown-form" class="d-flex flex-column h-100 pb-0">
     @Html.AntiForgeryToken()
     <input type="hidden" asp-for="ConfirmHistoricalSlugReuse" />
+    <input type="hidden" asp-for="Revision" />
+    <input type="hidden" name="OptionsSubmitted" value="true" />
+    <dialog id="post-options" class="bg-body text-body border-0 shadow-lg rounded-3 p-0" aria-labelledby="options-title">
+        <div class="d-flex align-items-center px-4 py-3 border-bottom">
+            <h3 id="options-title" class="h4 mb-0">@Localizer["Post settings"]</h3>
+            <button type="button" class="btn-close ms-auto" aria-label="@Localizer["Close"]" onclick="this.closest('dialog').close()"></button>
+        </div>
+        <div class="p-4 d-grid gap-3">
+            <div>
+                <label asp-for="Tags" class="form-label">@Localizer["Tags"]</label>
+                <input asp-for="Tags" maxlength="500" placeholder="@Localizer["Separate tags with commas"]" class="form-control" />
+                <div class="d-flex flex-wrap gap-1 mt-2">
+                    @foreach (var tag in Model.SuggestedTags.Take(10))
+                    {
+                        <button type="button" class="btn btn-sm btn-light rounded-pill" data-add-tag="@tag">+ @tag</button>
+                    }
+                </div>
+            </div>
+            <fieldset>
+                <legend class="form-label fs-5">@Localizer["Categories"]</legend>
+                <div class="d-flex flex-wrap gap-3">
+                    @foreach (var category in Model.Categories)
+                    {
+                        <label><input type="checkbox" class="form-check-input" name="CategoryIds" value="@category.Id" checked="@Model.CategoryIds.Contains(category.Id)" /> @category.Name</label>
+                    }
+                    @if (canPublish)
+                    {
+                        <a asp-controller="Publishing" asp-action="Index" target="_blank">@Localizer["Manage categories and tags"] ↗</a>
+                    }
+                </div>
+            </fieldset>
+            <div>
+                <label asp-for="HeroImageUrl" class="form-label">@Localizer["Cover image"]</label>
+                <div class="input-group">
+                    <input asp-for="HeroImageUrl" maxlength="500" class="form-control" placeholder="https://" />
+                    <label for="cover-file" class="btn btn-outline-primary">@Localizer["Upload"]</label>
+                    <input type="file" accept="image/*" id="cover-file" hidden />
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <label asp-for="AuthorOverride" class="form-label">@Localizer["Author name"]</label>
+                    <input asp-for="AuthorOverride" maxlength="100" class="form-control" placeholder="@Localizer["Use account name"]" />
+                </div>
+                <div class="col-sm-6">
+                    <label asp-for="OriginalLanguage" class="form-label">@Localizer["Original language"]</label>
+                    <select asp-for="OriginalLanguage" class="form-select">
+                        <option value="">@Localizer["Detect automatically"]</option>
+                        @foreach (var language in Aiursoft.MoongladeV2.Models.HomeViewModels.IndexViewModel.Languages.OrderBy(c => c.DisplayName))
+                        {
+                            <option value="@language.Name">@language.DisplayName · @language.Name</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div>
+                <label asp-for="OriginUrl" class="form-label">@Localizer["Original article URL"]</label>
+                <input asp-for="OriginUrl" maxlength="1000" class="form-control" placeholder="https://" />
+            </div>
+            <div>
+                <label asp-for="PublishedAt" class="form-label">@Localizer["Publication time (UTC)"]</label>
+                <input asp-for="PublishedAt" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+                <small class="text-muted">@Localizer["Leave blank to use the first publication time."]</small>
+            </div>
+            <div class="d-flex flex-wrap gap-3">
+                <label><input asp-for="IsFeatured" class="form-check-input" /> @Localizer["Featured"]</label>
+                <label><input asp-for="CommentsDisabled" class="form-check-input" /> @Localizer["Disable comments"]</label>
+                <label><input asp-for="ExcludeFromFeed" class="form-check-input" /> @Localizer["Exclude from feeds"]</label>
+            </div>
+        </div>
+        <div class="text-end border-top px-4 py-3">
+            <button type="button" class="btn btn-primary" onclick="this.closest('dialog').close()">@Localizer["Continue editing"]</button>
+        </div>
+    </dialog>
     <!-- Unified Sticky Toolbar -->
     <div class="editor-toolbar sticky-top bg-white border-bottom py-2 px-3 mb-0 d-flex align-items-center justify-content-between z-3">
         <!-- Left: View Switcher -->
@@ -78,7 +153,7 @@
                 <div class="editor-slug-control">
                     <div class="editor-slug-row" title="@Localizer["Post URL"]">
                         <i data-lucide="link-2" aria-hidden="true"></i>
-                        <span class="editor-slug-prefix">/post/@Model.PublishedAt.ToString("yyyy/MM/dd", CultureInfo.InvariantCulture)/</span>
+                        <span class="editor-slug-prefix">/post/@((Model.PublishedAt ?? DateTime.UtcNow).ToString("yyyy/MM/dd", CultureInfo.InvariantCulture))/</span>
                         <input asp-for="Slug" class="editor-slug-input" maxlength="200" pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
                                placeholder="@Localizer["Leave empty for automatic generation"]"
                                aria-label="@Localizer["Post URL"]" aria-describedby="slug-help" />
@@ -99,9 +174,9 @@
             @if (!string.IsNullOrEmpty(Model.PublicLink))
             {
                 <div class="input-group input-group-sm d-none d-xl-flex border rounded shadow-sm" style="width: auto; max-width: 200px;">
-                    <input type="text" class="form-control bg-light border-0" id="public-link" readonly value="@Model.PublicLink" title="@Localizer["Share Link"]" />
-                    <button class="btn btn-light border-0 text-muted" type="button" id="copy-link-button" title="@Localizer["Copy Link"]">
-                        <i class="align-middle" data-lucide="link"></i>
+                    <input type="text" class="form-control bg-light border-0" id="public-link" readonly value="@Model.PublicLink" title="@(Model.IsPublic ? Localizer["Share Link"] : Localizer["Private preview for editors only"])" />
+                    <button class="btn btn-light border-0 text-muted" type="button" id="copy-link-button" title="@(Model.IsPublic ? Localizer["Copy Link"] : Localizer["Private preview for editors only"])">
+                        <i class="align-middle" data-lucide="@(Model.IsPublic ? "link" : "lock")"></i>
                     </button>
                 </div>
             }
@@ -113,6 +188,9 @@
                     @Localizer["More"]
                 </button>
                 <div class="dropdown-menu dropdown-menu-end editor-secondary-actions" id="editor-more-menu" aria-labelledby="editor-more-button">
+                    <button type="button" class="dropdown-item btn btn-sm btn-light" id="options-button" title="@Localizer["Post settings"]" onclick="document.getElementById('post-options').showModal()">
+                        <i class="align-middle" data-lucide="sliders-horizontal"></i> <span class="editor-action-label">@Localizer["Post settings"]</span>
+                    </button>
                     @if ((User.Identity?.IsAuthenticated ?? false) && Model.IsEditing)
                     {
                         @if (canPublish)
@@ -202,6 +280,9 @@
         <link rel="stylesheet" href="~/node_modules/@@highlightjs/cdn-assets/styles/github.min.css" asp-append-version="true" />
     }
     <style>
+        #post-options { width: min(94vw, 560px); max-height: 90dvh; overflow: auto; }
+        #post-options::backdrop { background: rgba(12, 19, 32, .52); }
+        #post-options .form-label { font-weight: 600; }
         main.content {
             padding: 0 !important;
         }
@@ -364,6 +445,7 @@
             border-color: #323d4b !important;
         }
         
+        .editor-view-controls, .editor-actions { flex-shrink: 0; white-space: nowrap; }
         @@media (min-width: 992px) {
             .editor-secondary-actions {
                 display: flex;
@@ -390,10 +472,16 @@
                 background-color: var(--bs-btn-hover-bg);
             }
         }
-        @@media (min-width: 992px) and (max-width: 1399.98px) {
+        @@media (min-width: 992px) and (max-width: 1699.98px) {
+            .editor-secondary-actions .dropdown-item { padding-inline: .5rem; }
             .editor-action-label {
                 display: none;
             }
+        }
+        @@media (min-width: 992px) and (max-width: 1280px) {
+            .editor-heading { padding-inline: .5rem !important; }
+            .editor-actions .input-group, .editor-actions .vr { display: none !important; }
+            #view-mode-switcher-desktop label { font-size: 0; padding-inline: .6rem !important; }
         }
         @@media (max-width: 991.98px) {
             .editor-toolbar {
@@ -584,19 +672,6 @@
     <script id="MathJax-script" defer src="~/node_modules/mathjax/es5/tex-mml-chtml.js" asp-append-version="true"></script>
     <script>
         document.addEventListener("DOMContentLoaded", async function () {
-            const fallbackEditorElement = document.getElementById('markdown-editor');
-            const fallbackSaveButton = document.getElementById('save-button');
-            const isEditingPage = @(Model.IsEditing.ToString().ToLowerInvariant());
-
-            if (fallbackEditorElement && fallbackSaveButton) {
-                fallbackEditorElement.addEventListener('input', function () {
-                    if (!isEditingPage) return;
-                    isDirty = true;
-                    fallbackSaveButton.disabled = false;
-                    fallbackSaveButton.classList.replace('btn-secondary', 'btn-primary');
-                });
-            }
-
                 let markdownEditorInstance;
                 let markdownEditorController;
                 const markdownEditorElement = document.getElementById('markdown-editor');
@@ -607,18 +682,60 @@
                 const saveButton = document.getElementById('save-button');
                 const markdownForm = document.getElementById('markdown-form');
 
-                ['Title', 'Slug'].forEach(function (id) {
-                    document.getElementById(id)?.addEventListener('input', function () {
-                        if (!isAuthenticated) return;
-                        document.getElementById('ConfirmHistoricalSlugReuse').value = 'false';
-                        isDirty = true;
-                        updateSaveButtonState();
+                let changeNumber = 0;
+                let saving = false;
+                let uploading = false;
+                const options = document.getElementById('post-options');
+                function markChanged() {
+                    changeNumber++;
+                    isDirty = true;
+                    updateSaveButtonState();
+                }
+                markdownForm.addEventListener('input', event => {
+                    if (event.target.matches('#Title, #Slug, #markdown-editor, #post-options input, #post-options select')) markChanged();
+                });
+                options.querySelectorAll('[data-add-tag]').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const input = document.getElementById('Tags');
+                        const tags = input.value.split(/[,;|，、]/).map(tag => tag.trim()).filter(Boolean);
+                        const tag = button.dataset.addTag;
+                        if (!tags.some(t => t.toLowerCase() === tag.toLowerCase())) {
+                            input.value = [...tags, tag].join(', ');
+                            markChanged();
+                        }
                     });
+                });
+                document.getElementById('cover-file').addEventListener('change', async event => {
+                    const input = event.target;
+                    if (!input.files.length || uploading) return;
+                    uploading = true;
+                    input.disabled = true;
+                    try {
+                        const body = new FormData();
+                        body.append('file', input.files[0]);
+                        const response = await fetch('@Html.Raw(Storage.GetUploadUrl($"markdown-images/{Guid.NewGuid():N}"))', { method: 'POST', body });
+                        if (!response.ok) throw new Error();
+                        const result = await response.json();
+                        document.getElementById('HeroImageUrl').value = result.internetPath || result.InternetPath;
+                        markChanged();
+                    } catch {
+                        alert(@Json.Serialize(Localizer["Image upload failed!"].Value));
+                    } finally {
+                        uploading = false;
+                        input.value = '';
+                        input.disabled = false;
+                    }
+                });
+                window.addEventListener('beforeunload', event => {
+                    if (isDirty) {
+                        event.preventDefault();
+                        event.returnValue = '';
+                    }
                 });
 
                 function updateSaveButtonState() {
                     if (!saveButton || !isAuthenticated) return;
-                    if (!isEditing || isDirty) {
+                    if (!saving && (!isEditing || isDirty)) {
                         saveButton.disabled = false;
                         saveButton.classList.replace('btn-secondary', 'btn-primary');
                     } else {
@@ -627,54 +744,70 @@
                     }
                 }
 
-                async function doSave() {
-                    if (!isAuthenticated) return;
-                    if (isEditing && !isDirty) return;
-
-                    if (markdownEditorController) {
-                        markdownEditorController.syncTextarea();
-                    }
+                async function doSave(visibility) {
+                    if (!isAuthenticated || saving || (isEditing && !isDirty && !visibility)) return;
+                    if (uploading) return alert(@Json.Serialize(Localizer["Wait for the cover to finish uploading."].Value));
+                    markdownEditorController?.syncTextarea();
                     if (!isEditing) {
-                        isDirty = false;
-                        markdownForm.submit();
+                        markdownForm.requestSubmit();
                         return;
                     }
 
-                    const tokenInput = document.querySelector('input[name="__RequestVerificationToken"]');
-                    const formData = new FormData();
-                    formData.append('InputMarkdown', markdownEditorController
-                        ? markdownEditorController.getValue()
-                        : markdownEditorElement?.value || '');
-                    formData.append('Title', document.getElementById('Title')?.value || '');
-                    formData.append('DocumentId', document.getElementById('DocumentId')?.value || '');
-                    formData.append('Slug', document.getElementById('Slug')?.value || '');
-                    formData.append('ConfirmHistoricalSlugReuse', document.getElementById('ConfirmHistoricalSlugReuse')?.value || 'false');
-                    formData.append('__RequestVerificationToken', tokenInput ? tokenInput.value : '');
+                    saving = true;
+                    const version = changeNumber;
+                    const formData = new FormData(markdownForm);
+                    if (visibility) formData.set('Visibility', visibility);
+                    const buttons = markdownForm.querySelectorAll('#save-button, #publish-button, #unpublish-button');
+                    buttons.forEach(button => button.disabled = true);
+                    const failure = @Json.Serialize(Localizer["Could not save. Your edits are still here."].Value);
                     try {
-                        const response = await fetch('/Home/SaveUpdate', { method: 'POST', body: formData });
-                        if (response.status === 409) {
-                            const failure = await response.json();
-                            if (failure.code === 'ConfirmationRequired' && confirm(failure.error + '\n\nSave anyway?')) {
-                                document.getElementById('ConfirmHistoricalSlugReuse').value = 'true';
-                                isDirty = true;
-                                return doSave();
-                            }
-                            alert(failure.error);
+                        let response = await fetch(markdownForm.action, { method: 'POST', body: formData });
+                        let data = await response.json();
+                        if (data.code === 'ConfirmationRequired' && confirm(data.error + '\n\nSave anyway?')) {
+                            formData.set('ConfirmHistoricalSlugReuse', 'true');
+                            response = await fetch(markdownForm.action, { method: 'POST', body: formData });
+                            data = await response.json();
+                        }
+                        if (!response.ok || !data.success) {
+                            alert(data.error || data.errors?.join('\n') || failure);
                             return;
                         }
-                        if (!response.ok) throw new Error('Save failed');
-                        const data = await response.json();
-                        if (data.success) {
-                            isDirty = false;
-                            updateSaveButtonState();
+                        document.getElementById('Revision').value = data.revision;
+                        document.getElementById('public-link').value = data.publicLink;
+                        document.querySelector('.editor-slug-prefix').textContent = '/post/' + data.date + '/';
+                        isDirty = version !== changeNumber;
+                        if (!isDirty) {
+                            document.getElementById('Slug').value = data.slug || '';
+                            if (visibility) {
+                                location.reload();
+                                return;
+                            }
                             const banner = document.getElementById('quick-save-banner');
                             banner.classList.add('show');
-                            setTimeout(function () { banner.classList.remove('show'); }, 1500);
+                            setTimeout(() => banner.classList.remove('show'), 1500);
+                        } else if (visibility) {
+                            alert(@Json.Serialize(Localizer["Publication status changed. Save your newer edits before reloading."].Value));
                         }
-                    } catch (error) {
-                        console.error('Quick save failed:', error);
+                    } catch {
+                        alert(failure);
+                    } finally {
+                        saving = false;
+                        buttons.forEach(button => button.disabled = false);
+                        updateSaveButtonState();
                     }
                 }
+
+                document.getElementById('publish-button')?.addEventListener('click', () => doSave('publish'));
+                document.getElementById('unpublish-button')?.addEventListener('click', () => doSave('unpublish'));
+                markdownForm.addEventListener('submit', event => {
+                    if (isEditing || uploading) {
+                        event.preventDefault();
+                        void doSave();
+                    } else {
+                        markdownEditorController?.syncTextarea();
+                        isDirty = false;
+                    }
+                });
 
                 if (saveButton && isEditing) {
                     saveButton.addEventListener('click', function () {
@@ -698,11 +831,10 @@
                         viewModeStorageKey: 'markdown-view-mode',
                         uploadUrl: '@Html.Raw(Storage.GetUploadUrl($"markdown-images/{Guid.NewGuid():N}"))',
                         mermaidTheme: '@(isDarkMode ? "dark" : "default")',
-                        onSave: doSave,
+                        onSave: () => doSave(),
                         onChange: function () {
                             if (!isAuthenticated) return;
-                            isDirty = true;
-                            updateSaveButtonState();
+                            markChanged();
                         },
                         onPreviewRendered: function (markdown) {
                             const htmlOutput = document.getElementById('html-output');
@@ -731,18 +863,7 @@
 
                     updateSaveButtonState();
 
-                    if (markdownForm) {
-                        markdownForm.addEventListener('submit', function (event) {
-                            if (isEditing) {
-                                event.preventDefault();
-                                void doSave();
-                                return;
-                            }
-                            isDirty = false;
-                        });
-                    }
                 }
-
 
                 // --- View Mode Switcher ---
                 const editorCol = document.getElementById('editor-column');
@@ -833,42 +954,9 @@
                 const themeBtn = document.querySelector('.js-theme-toggle');
                 if (themeBtn) {
                     themeBtn.addEventListener('click', () => setTimeout(() => {
-                        if (isEditing) {
-                            void doSave();
-                        } else {
-                            document.getElementById('markdown-form').submit();
-                        }
+                        void doSave();
                     }, 1000));
                 }
-                // --- Publish / Unpublish ---
-                const publishBtn = document.getElementById('publish-button');
-                const unpublishBtn = document.getElementById('unpublish-button');
-                const docId = document.querySelector('input[name="DocumentId"]').value;
-
-                if (publishBtn) {
-                    publishBtn.addEventListener('click', async () => {
-                        const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
-                        const resp = await fetch(`/Home/MakePublic/${docId}`, {
-                            method: 'POST',
-                            headers: { 'RequestVerificationToken': token, 'Content-Type': 'application/x-www-form-urlencoded' },
-                            body: `__RequestVerificationToken=${encodeURIComponent(token)}`
-                        });
-                        if (resp.ok) location.reload();
-                    });
-                }
-
-                if (unpublishBtn) {
-                    unpublishBtn.addEventListener('click', async () => {
-                        const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
-                        const resp = await fetch(`/Home/MakePrivate/${docId}`, {
-                            method: 'POST',
-                            headers: { 'RequestVerificationToken': token, 'Content-Type': 'application/x-www-form-urlencoded' },
-                            body: `__RequestVerificationToken=${encodeURIComponent(token)}`
-                        });
-                        if (resp.ok) location.reload();
-                    });
-                }
-
                 // --- Public Link Copy ---
                 const cpLink = document.getElementById('copy-link-button');
                 const pubInp = document.getElementById('public-link');

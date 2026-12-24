@@ -61,6 +61,26 @@ public class GlobalSettingsService(
         return result;
     }
 
+    public async Task<IReadOnlyList<(string Label, string Url)>> GetBlogLinksAsync()
+    {
+        var links = new List<(string, string)>();
+        var value = await GetSettingValueAsync(SettingsMap.BlogLinks);
+        foreach (var line in value.Split('\n', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var parts = line.Split('|', 2, StringSplitOptions.TrimEntries);
+            if (parts.Length == 2 && parts[0].Length > 0 &&
+                Uri.TryCreate(parts[1], UriKind.Absolute, out var url) && url.Scheme is "https" or "http")
+            {
+                links.Add((parts[0], url.AbsoluteUri));
+            }
+        }
+        return links;
+    }
+
+    public static bool IsProfileImage(string value) =>
+        (value.StartsWith('/') && !value.StartsWith("//", StringComparison.Ordinal) && !value.Contains('\\')) ||
+        (Uri.TryCreate(value, UriKind.Absolute, out var url) && url.Scheme == Uri.UriSchemeHttps);
+
     public async Task<string> GetLogoUrlAsync()
     {
         var logoPath = await GetSettingValueAsync(SettingsMap.ProjectLogo);
@@ -141,6 +161,12 @@ public class GlobalSettingsService(
         var definition = SettingsMap.Definitions.FirstOrDefault(d => d.Key == key)
                          ?? throw new InvalidOperationException($"Setting {key} is not defined.");
 
+        if (key is SettingsMap.BlogHeaderColor or SettingsMap.BlogLinkColor or SettingsMap.BlogAccentColor &&
+            value.Length != 0 && !(value.Length == 7 && value[0] == '#' && value.Skip(1).All(Uri.IsHexDigit)))
+            throw new InvalidOperationException("Use a six-digit hex color or leave the field blank.");
+        if (key == SettingsMap.BlogAvatar && value.Length != 0 && !IsProfileImage(value))
+            throw new InvalidOperationException("Use an HTTPS image URL or a local path starting with /.");
+
         // Validation
         switch (definition.Type)
         {
@@ -151,6 +177,18 @@ public class GlobalSettingsService(
                 }
                 break;
             case SettingType.Number:
+                if (key is SettingsMap.BlogPageSize or SettingsMap.PopularTagCount or SettingsMap.FeedItemCount)
+                {
+                    var (min, max) = key switch
+                    {
+                        SettingsMap.BlogPageSize => (1, 100),
+                        SettingsMap.PopularTagCount => (0, 60),
+                        _ => (1, 200)
+                    };
+                    if (!int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var count) ||
+                        count < min || count > max)
+                        throw new InvalidOperationException($"Enter a whole number between {min} and {max}.");
+                }
                 if (!double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var number) ||
                     !double.IsFinite(number))
                 {

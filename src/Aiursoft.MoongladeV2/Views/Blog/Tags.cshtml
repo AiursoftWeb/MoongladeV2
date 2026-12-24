@@ -2,24 +2,33 @@
 
 <vc:marketing-navbar></vc:marketing-navbar>
 
-<main class="container py-4">
-    <h1 class="mb-3">@Localizer["Tags"]</h1>
-    <p class="text-muted">@Model.Tags.Count @Localizer["tags in total"]</p>
-
-    <div class="d-flex flex-wrap gap-2">
+<div class="blog-width blog-page blog-directory">
+    <div class="directory-heading">
+        <div>
+            <h1>@Localizer["Tags"]</h1>
+            <span>@Model.Tags.Count @Localizer["tags in total"]</span>
+        </div>
+        @if (Model.Tags.Count > 0)
+        {
+            <input class="form-control" type="search" id="tag-filter" aria-label="@Localizer["Filter tags"]" placeholder="@Localizer["Filter tags"]" />
+        }
+    </div>
+    <div class="tag-directory">
         @foreach (var item in Model.Tags)
         {
-            <a class="badge rounded-pill text-bg-light border text-decoration-none p-2" asp-controller="Blog" asp-action="Tag" asp-route-tag="@item.Tag">
-                @item.Tag <span class="text-muted">(@item.Count)</span>
+            <a asp-controller="Blog" asp-action="Tag" asp-route-tag="@item.Tag" data-tag="@item.Tag">
+                <i data-lucide="hash"></i>@item.Tag <span>@item.Count</span>
             </a>
         }
     </div>
-</main>
+    <p id="no-tags" role="status" hidden>@Localizer["No matching tags"]</p>
+</div>
 
 <vc:marketing-footer></vc:marketing-footer>
 
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section styles {
+    <partial name="_BlogStyles" />
     <partial name="_SocialMeta" model="Model.SocialMeta" />
     <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/rss" />
     <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="/atom" />

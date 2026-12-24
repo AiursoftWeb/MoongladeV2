@@ -1,0 +1,67 @@
+@using System.Globalization
+@using Aiursoft.MoongladeV2.Configuration
+@inject Aiursoft.MoongladeV2.Services.GlobalSettingsService Settings
+@model Aiursoft.MoongladeV2.Models.BlogViewModels.IndexViewModel
+
+@{
+    var avatar = await Settings.GetSettingValueAsync(SettingsMap.BlogAvatar);
+    var logo = Aiursoft.MoongladeV2.Services.GlobalSettingsService.IsProfileImage(avatar)
+        ? avatar : await Settings.GetLogoUrlAsync();
+    var name = await Settings.GetSettingValueAsync(SettingsMap.BlogProfileName);
+    if (string.IsNullOrWhiteSpace(name)) name = Model.AppName ?? "";
+    var initials = string.Concat(name.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        .Take(2).Select(word => StringInfo.GetNextTextElement(word))).ToUpper(CultureInfo.CurrentCulture);
+    var links = await Settings.GetBlogLinksAsync();
+    var description = await Settings.GetSettingValueAsync(SettingsMap.BlogDescription);
+    var feedSuffix = string.IsNullOrWhiteSpace(Model.CurrentTag) ? "" : "/" + Uri.EscapeDataString(Model.CurrentTag);
+}
+    <aside class="blog-sidebar">
+        <section class="site-profile">
+            <div class="profile-cover">
+                @if (logo != "/logo.svg")
+                {
+                    <img src="@logo" alt="" />
+                }
+            </div>
+            @if (logo == "/logo.svg")
+            {
+                <span class="classic-avatar" aria-hidden="true">@initials</span>
+            }
+            <img class="profile-logo" src="@(logo == "/logo.svg" ? "/images/moonglade.svg" : logo)" alt="" width="76" height="76" />
+            <h2>@name</h2>
+            @if (!string.IsNullOrWhiteSpace(description))
+            {
+                <p>@description</p>
+            }
+            <a class="profile-home" href="@await Settings.GetSettingValueAsync(SettingsMap.BrandHomeUrl)" target="_blank" rel="noopener">
+                @await Settings.GetSettingValueAsync(SettingsMap.BrandName) <i data-lucide="arrow-up-right"></i>
+            </a>
+            <div class="feed-links">
+                <a class="btn-rss" href="/rss@(feedSuffix)" title="@Localizer["RSS Feed"]"><i data-lucide="rss"></i> RSS</a>
+                <a href="/atom@(feedSuffix)"><i data-lucide="atom"></i> Atom</a>
+            </div>
+        </section>
+        @if (links.Count > 0)
+        {
+            <section class="sidebar-links">
+                <h2><i data-lucide="link"></i>@Localizer["Explore"]</h2>
+                @foreach (var link in links)
+                {
+                    <a href="@link.Url" target="_blank" rel="noopener">@link.Label <i data-lucide="arrow-up-right"></i></a>
+                }
+            </section>
+        }
+        @if (Model.TopTags.Any())
+        {
+            <section class="sidebar-tags">
+                <h2><i data-lucide="tags"></i>@Localizer["Popular Tags"]</h2>
+                <div class="tag-cloud">
+                    @foreach (var item in Model.TopTags)
+                    {
+                        <a class="blog-tag" asp-controller="Blog" asp-action="Tag" asp-route-tag="@item.Tag">@item.Tag <span>@item.Count</span></a>
+                    }
+                </div>
+                <a class="all-tags" asp-controller="Blog" asp-action="Tags">@Localizer["All tags"] <i data-lucide="arrow-right"></i></a>
+            </section>
+        }
+    </aside>

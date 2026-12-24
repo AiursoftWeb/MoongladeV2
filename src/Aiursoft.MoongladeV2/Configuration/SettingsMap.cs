@@ -18,9 +18,25 @@ public class SettingsMap
     public const string ShowContractHeader = "ShowContractHeader";
 
     // ── Blog ──────────────────────────────────────────────────────────────────
+    public const string BlogProfileName = "BlogProfileName";
+    public const string BlogAvatar = "BlogAvatar";
+    public const string BlogHeaderColor = "BlogHeaderColor";
+    public const string BlogLinkColor = "BlogLinkColor";
+    public const string BlogAccentColor = "BlogAccentColor";
+    public const string BlogPageSize = "BlogPageSize";
+    public const string PopularTagCount = "PopularTagCount";
+    public const string BlogAnnouncement = "BlogAnnouncement";
+    public const string PostFooter = "PostFooter";
+    public const string FeedTitle = "FeedTitle";
+    public const string FeedItemCount = "FeedItemCount";
+    public const string FeedFullContent = "FeedFullContent";
+    public const string BlogTheme = "BlogTheme";
+    public const string BlogLinks = "BlogLinks";
+    public const string BlogDescription = "BlogDescription";
     public const string ShowAuthorInfo = "ShowAuthorInfo";
 
     // ── Comments ──────────────────────────────────────────────────────────────
+    public const string ModerateComments = "ModerateComments";
     public const string EnableComments = "EnableComments";
     public const string AllowAnonymousComments = "AllowAnonymousComments";
 
@@ -165,6 +181,131 @@ public class SettingsMap
         // ── Blog ────────────────────────────────────────────────────────────────
         new GlobalSettingDefinition
         {
+            Key = BlogTheme,
+            Name = Localizer["Default blog theme"],
+            Description = Localizer["This theme applies to all readers."],
+            Type = SettingType.Choice,
+            ChoiceOptions = new Dictionary<string, string>
+            {
+                ["modern"] = Localizer["Modern"],
+                ["classic"] = Localizer["Classic"]
+            },
+            DefaultValue = "classic"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = BlogDescription,
+            Name = Localizer["Blog description"],
+            Description = Localizer["A short introduction shown on the blog profile card."],
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = BlogProfileName,
+            Name = Localizer["Profile name"],
+            Description = Localizer["Leave blank to use the site name."],
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = BlogAvatar,
+            Name = Localizer["Profile picture"],
+            Description = Localizer["Use an HTTPS image URL or a local path starting with /. Leave blank for the site logo."],
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = BlogHeaderColor,
+            Name = Localizer["Header color"],
+            Description = Localizer["Light theme navigation background. Use a dark hex color such as #075BA2 or leave blank."],
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = BlogLinkColor,
+            Name = Localizer["Link color"],
+            Description = Localizer["Light theme links. Use a hex color such as #0669C6 or leave blank."],
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = BlogAccentColor,
+            Name = Localizer["Accent color"],
+            Description = Localizer["Light theme highlights. Use a hex color such as #075DA6 or leave blank."],
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = BlogPageSize,
+            Name = Localizer["Posts per page"],
+            Description = Localizer["Show 1 to 100 posts per page."],
+            Type = SettingType.Number,
+            DefaultValue = "10"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = PopularTagCount,
+            Name = Localizer["Popular tags"],
+            Description = Localizer["Show 0 to 60 tags in the sidebar."],
+            Type = SettingType.Number,
+            DefaultValue = "15"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = BlogAnnouncement,
+            Name = Localizer["Blog announcement"],
+            Description = Localizer["Short announcement above the post list."],
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = PostFooter,
+            Name = Localizer["Post footer"],
+            Description = Localizer["Text shown below each article."],
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = FeedTitle,
+            Name = Localizer["Feed title"],
+            Description = Localizer["Leave blank to use the project name."],
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = FeedItemCount,
+            Name = Localizer["Posts per feed"],
+            Description = Localizer["Include 1 to 200 posts in RSS and Atom feeds."],
+            Type = SettingType.Number,
+            DefaultValue = "50"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = FeedFullContent,
+            Name = Localizer["Full text feeds"],
+            Description = Localizer["Include article content in RSS and Atom feeds."],
+            Type = SettingType.Bool,
+            DefaultValue = "True"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = BlogLinks,
+            Name = Localizer["Sidebar links"],
+            Description = Localizer["One link per line, e.g. GitHub | https://github.com/aiursoftweb"],
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
             Key = ShowAuthorInfo,
             Name = Localizer["Show Author Info"],
             Description = Localizer["Show author name and avatar at the top of blog post pages."],
@@ -180,6 +321,14 @@ public class SettingsMap
             Description = Localizer["Enable the comment system on all blog posts."],
             Type = SettingType.Bool,
             DefaultValue = "True"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = ModerateComments,
+            Name = Localizer["Review new comments"],
+            Description = Localizer["Hold new comments and replies for approval. Existing pending comments still need approval when this is switched off."],
+            Type = SettingType.Bool,
+            DefaultValue = "False"
         },
         new GlobalSettingDefinition
         {

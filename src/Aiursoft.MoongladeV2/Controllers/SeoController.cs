@@ -40,12 +40,12 @@ public class SeoController(
         var posts = await dbContext.MarkdownDocuments
             .AsNoTracking()
             .Where(d => d.IsPublic)
-            .OrderByDescending(d => d.CreationTime)
+            .OrderByDescending(d => d.PublishedAt ?? d.CreationTime)
             .Select(d => new
             {
                 d.Id,
                 d.Slug,
-                d.CreationTime,
+                CreationTime = d.PublishedAt ?? d.CreationTime,
                 d.UpdatedAt,
                 d.Tags
             })
@@ -140,7 +140,7 @@ public class SeoController(
         var posts = await dbContext.MarkdownDocuments
             .AsNoTracking()
             .Where(d => d.IsPublic)
-            .OrderByDescending(d => d.CreationTime)
+            .OrderByDescending(d => d.PublishedAt ?? d.CreationTime)
             .Select(d => new
             {
                 d.Id,
@@ -149,7 +149,7 @@ public class SeoController(
                 d.Content,
                 d.MetaDescription,
                 d.SourceCulture,
-                d.CreationTime,
+                CreationTime = d.PublishedAt ?? d.CreationTime,
                 d.Tags
             })
             .ToListAsync(cancellationToken);

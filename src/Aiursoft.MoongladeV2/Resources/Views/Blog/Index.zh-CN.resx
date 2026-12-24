@@ -88,4 +88,7 @@
     <value>文章</value>
   </data>
 
+  <data name="Popular" xml:space="preserve">
+    <value>热门</value>
+  </data>
 </root>

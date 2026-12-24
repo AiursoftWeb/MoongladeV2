@@ -126,7 +126,7 @@ public class SubscriptionControllerTests : TestBase
                     Title = "DotNet Article",
                     Content = "All about .NET architecture.",
                     Slug = "dotnet-article",
-                    Tags = "dotnet,backend",
+                    Tags = "dotnet,backend,CI/CD",
                     IsPublic = true,
                     UserId = adminUser.Id,
                     CreationTime = DateTime.UtcNow.AddMinutes(-30)
@@ -159,6 +159,13 @@ public class SubscriptionControllerTests : TestBase
         var pythonAtomXml = await pythonAtom.Content.ReadAsStringAsync();
         StringAssert.Contains(pythonAtomXml, "Python Machine Learning");
         Assert.IsFalse(pythonAtomXml.Contains("DotNet Article"));
+
+        var tagPage = await Http.GetStringAsync("/tags/CI%2FCD");
+        StringAssert.Contains(tagPage, "DotNet Article");
+        StringAssert.Contains(tagPage, "href=\"/rss/CI%2FCD\"");
+        StringAssert.Contains(tagPage, "href=\"/atom/CI%2FCD\"");
+        StringAssert.Contains(await Http.GetStringAsync("/rss/CI%2FCD"), "DotNet Article");
+        StringAssert.Contains(await Http.GetStringAsync("/atom/CI%2FCD"), "DotNet Article");
 
         // 3. Nonexistent tag returns empty feed with 200 OK
         var emptyTagRss = await Http.GetAsync("/rss/nonexistent-tag");

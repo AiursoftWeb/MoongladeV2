@@ -55,4 +55,26 @@
     <value>试用仪表板</value>
   </data>
 
+  <data name="Dark mode" xml:space="preserve">
+    <value>深色模式</value>
+  </data>
+  <data name="Navigation" xml:space="preserve">
+    <value>导航</value>
+  </data>
+  <data name="Could not switch theme." xml:space="preserve">
+    <value>无法切换主题。</value>
+  </data>
+  <data name="Modern" xml:space="preserve">
+    <value>现代</value>
+  </data>
+  <data name="Classic" xml:space="preserve">
+    <value>经典</value>
+  </data>
+  <data name="Blog theme" xml:space="preserve">
+    <value>博客主题</value>
+  </data>
+  <data name="Site default" xml:space="preserve">
+    <value>跟随站点</value>
+  </data>
+  <data name="Follow system appearance" xml:space="preserve"><value>跟随系统明暗</value></data>
 </root>

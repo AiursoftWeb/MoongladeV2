@@ -12,7 +12,7 @@
             <div class="card-body">
                 <div class="text-center">
                     <h2 class="h4 card-title fw-bold">@Localizer["Are you sure?"]</h2>
-                    <p class="mb-3 text-muted">@Localizer["This action is irreversible. You are about to permanently delete the following document:"]</p>
+                    <p class="mb-3 text-muted">@Localizer["This post will be hidden. Restore it from the recycle bin at any time."]</p>
                 </div>
 
                 <div class="list-group list-group-flush my-4">
@@ -45,7 +45,7 @@
                     <form asp-action="Delete" class="d-inline-block">
                         <input type="hidden" asp-for="@Model.Document.Id" />
                         <button type="submit" class="btn btn-danger">
-                            <i class="align-middle me-2" data-lucide="trash-2"></i> @Localizer["Yes, delete this document"]
+                            <i class="align-middle me-2" data-lucide="trash-2"></i> @Localizer["Move to recycle bin"]
                         </button>
                     </form>
                     <a asp-action="Posts" class="btn btn-light">@Localizer["Cancel"]</a>

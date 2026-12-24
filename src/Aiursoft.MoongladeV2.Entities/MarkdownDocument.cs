@@ -12,7 +12,9 @@ public class MarkdownDocument
     [MaxLength(100)]
     public string? Title { get; set; }
 
-    [MaxLength(65535)]
+    public const int MaxContentLength = 1_000_000;
+
+    [MaxLength(MaxContentLength)]
     public string? Content { get; set; }
 
     public DateTime CreationTime { get; init; } = DateTime.UtcNow;
@@ -33,6 +35,27 @@ public class MarkdownDocument
     /// Whether the document is public for everyone to view.
     /// </summary>
     public bool IsPublic { get; set; }
+
+    [ConcurrencyCheck]
+    public Guid Revision { get; set; }
+
+    public DateTime? PublishedAt { get; set; }
+
+    [ConcurrencyCheck]
+    public DateTime? DeletedAt { get; set; }
+
+    [MaxLength(100)]
+    public string? AuthorOverride { get; set; }
+
+    [MaxLength(1000)]
+    public string? OriginUrl { get; set; }
+
+    public bool CommentsDisabled { get; set; }
+    public bool ExcludeFromFeed { get; set; }
+    public bool SourceCultureManual { get; set; }
+
+    public ICollection<BlogCategory> Categories { get; set; } = new List<BlogCategory>();
+    public ICollection<PostLike> Likes { get; init; } = new List<PostLike>();
 
     // ── Blog metadata ──────────────────────────────────────────────────────────
 

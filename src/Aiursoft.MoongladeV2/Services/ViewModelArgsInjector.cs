@@ -135,7 +135,8 @@ public class ViewModelArgsInjector(
         toInject.PageTitle = localizer[toInject.PageTitle ?? "View"];
 #pragma warning restore DL0001
         toInject.AppName = globalSettingsService.GetSettingValueAsync(SettingsMap.ProjectName).GetAwaiter().GetResult();
-        toInject.Theme = UiTheme.Light;
+        toInject.Theme = context.Request.Cookies[ThemeController.ThemeCookieKey] == true.ToString()
+            ? UiTheme.Dark : UiTheme.Light;
         toInject.SidebarTheme = UiSidebarTheme.Default;
         toInject.Layout = UiLayout.Fluid;
         toInject.ContentNoPadding = true;

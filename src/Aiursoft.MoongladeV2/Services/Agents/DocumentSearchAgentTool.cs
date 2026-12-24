@@ -156,7 +156,7 @@ public sealed class DocumentSearchAgentTool(
                     ["label"] = citation.Label,
                     ["postId"] = doc.Id.ToString("D"),
                     ["title"] = citation.Title,
-                    ["publishedDate"] = doc.CreationTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                    ["publishedDate"] = (doc.PublishedAt ?? doc.CreationTime).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
                     ["tags"] = doc.Tags ?? string.Empty,
                     ["url"] = citation.Url,
                     ["excerpt"] = citation.Excerpt
@@ -213,7 +213,7 @@ public sealed class DocumentSearchAgentTool(
 
         var ordered = scored
             .OrderByDescending(x => x.Score)
-            .ThenByDescending(x => x.Doc.CreationTime)
+            .ThenByDescending(x => (x.Doc.PublishedAt ?? x.Doc.CreationTime))
             .ToList();
 
         return (ordered.Take(take).Select(x => x.Doc).ToList(), ordered.Count);

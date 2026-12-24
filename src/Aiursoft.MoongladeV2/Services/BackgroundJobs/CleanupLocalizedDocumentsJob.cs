@@ -42,11 +42,11 @@ public class CleanupLocalizedDocumentsJob(
         var totalDeleted = 0;
 
         // 1. Delete LocalizedDocuments whose parent MarkdownDocument no longer exists.
-        var existingDocIds = await db.MarkdownDocuments
+        var existingDocIds = await db.MarkdownDocuments.IgnoreQueryFilters()
             .Select(d => d.Id)
             .ToListAsync();
 
-        var orphaned = await db.LocalizedDocuments
+        var orphaned = await db.LocalizedDocuments.IgnoreQueryFilters()
             .Where(ld => !existingDocIds.Contains(ld.DocumentId) && ld.LastLocalizedAt < staleCutoff)
             .ExecuteDeleteAsync();
 

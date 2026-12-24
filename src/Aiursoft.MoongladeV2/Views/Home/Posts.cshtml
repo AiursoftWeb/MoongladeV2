@@ -1,24 +1,32 @@
 @using Aiursoft.WebTools
 @using Aiursoft.MoongladeV2.Authorization
 @model Aiursoft.MoongladeV2.Models.HomeViewModels.PostsViewModel
+@inject Microsoft.AspNetCore.Authorization.IAuthorizationService Authorization
 @inject DocumentAuthorizationService DocumentAuthorization
 
 @{
     var accessLevel = await DocumentAuthorization.GetAccessLevelAsync(User);
 }
 
-<style>
-    .clickable-row {
-        cursor: pointer;
-    }
-</style>
+@section styles {
+    <link rel="stylesheet" href="~/styles/blog-admin.css" asp-append-version="true" />
+}
 
 <div class="row mb-2 mb-xl-3">
     <div class="col-auto d-none d-sm-block">
         <h3>@Localizer["Posts"]</h3>
     </div>
 
-    <div class="col-auto ms-auto mt-n1">
+    <div class="col-auto ms-auto post-tools">
+        @if ((await Authorization.AuthorizeAsync(User, null, AppPermissionNames.CanManageGlobalSettings)).Succeeded)
+        {
+            <a asp-controller="GlobalSettings" asp-action="Index" asp-fragment="blog-theme" class="btn btn-light"><i data-lucide="palette"></i> @Localizer["Blog theme"]</a>
+        }
+        <a asp-action="Trash" class="btn btn-light"><i data-lucide="trash-2"></i> @Localizer["Recycle bin"]</a>
+        @if (accessLevel == DocumentAccessLevel.Full)
+        {
+            <a asp-controller="Publishing" asp-action="Index" class="btn btn-light"><i data-lucide="folders"></i> @Localizer["Categories and tags"]</a>
+        }
         <a asp-controller="Home" asp-action="Editor" class="btn btn-primary">
             <i class="align-middle" data-lucide="file-plus"></i> @Localizer["Write a new post"]
         </a>
@@ -34,7 +42,7 @@
             </div>
             <form method="get"
                   asp-action="Posts"
-                  class="ms-md-auto w-100 w-md-auto"
+                  class="ms-md-auto post-search"
                   role="search">
                 <div class="input-group">
                     <input type="search"
@@ -81,7 +89,7 @@
     else
     {
         <div class="table-responsive">
-            <table class="table table-hover mb-0">
+            <table class="table table-hover mb-0 blog-table posts-table">
                 <thead>
                 <tr>
                     <th>@Localizer["Title"]</th>
@@ -139,7 +147,7 @@
                         <td>
                             <label class="text-muted" data-utc-time="@doc.CreationTime.ToHtmlDateTime()"></label>
                         </td>
-                        <td>@(doc.Content?.Length ?? 0)</td>
+                        <td data-label="@Localizer["Length"]">@(doc.Content?.Length ?? 0)</td>
                         <td class="text-end">
                             @if (canModify)
                             {

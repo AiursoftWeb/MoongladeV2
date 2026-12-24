@@ -231,7 +231,6 @@
                     body: formData
                 })
                     .then(function (r) {
-                        if (!r.ok) throw new Error('Save failed');
                         return r.json();
                     })
                     .then(function (data) {

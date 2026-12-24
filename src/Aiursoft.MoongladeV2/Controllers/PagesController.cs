@@ -231,6 +231,8 @@ public class PagesController(
         return this.SimpleView(new PageViewModel
         {
             PageTitle = page.Title,
+            Id = page.Id,
+            HideSidebar = page.HideSidebar,
             Title = page.Title,
             MetaDescription = description,
             SanitizedHtmlContent = sanitizedHtml,
@@ -250,6 +252,7 @@ public class PagesController(
 
         var utc = lastModifiedUtc.Kind == DateTimeKind.Utc ? lastModifiedUtc : lastModifiedUtc.ToUniversalTime();
         var truncated = new DateTime(utc.Year, utc.Month, utc.Day, utc.Hour, utc.Minute, utc.Second, DateTimeKind.Utc);
+        Response.Headers.Append("Vary", "Cookie");
         Response.Headers.LastModified = truncated.ToString("R", CultureInfo.InvariantCulture);
 
         if (User.Identity?.IsAuthenticated == true)
