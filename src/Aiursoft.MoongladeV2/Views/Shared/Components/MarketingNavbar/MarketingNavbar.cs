@@ -25,20 +25,10 @@ public class MarketingNavbar(
             .Select(page => new CustomPageNavigationItem(page.Title, page.Slug))
             .ToArrayAsync();
 
-        var allRawTags = await dbContext.MarkdownDocuments
-            .AsNoTracking()
-            .Where(d => d.IsPublic && d.Tags != null)
-            .Select(d => d.Tags!)
-            .ToListAsync();
-
-        model.Categories = allRawTags
-            .SelectMany(BlogTagParser.ParseTags)
-            .GroupBy(tag => tag, StringComparer.OrdinalIgnoreCase)
-            .OrderByDescending(g => g.Count())
-            .ThenBy(g => g.Key, StringComparer.CurrentCulture)
-            .Take(12)
-            .Select(g => g.Key)
-            .ToArray();
+        model.Categories = await dbContext.BlogCategories.AsNoTracking()
+            .Where(c => c.Posts.Any(d => d.IsPublic))
+            .OrderBy(c => c.SortOrder).ThenBy(c => c.Name)
+            .Select(c => new CategoryNavigationItem(c.Id, c.Name)).ToArrayAsync();
 
         if (HttpContext.User.Identity?.IsAuthenticated == true)
         {

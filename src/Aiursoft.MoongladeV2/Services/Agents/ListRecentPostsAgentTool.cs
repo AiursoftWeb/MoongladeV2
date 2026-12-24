@@ -77,7 +77,7 @@ public sealed class ListRecentPostsAgentTool(
                 .AsNoTracking()
                 .Where(d => d.IsPublic)
                 .Include(d => d.LocalizedDocuments)
-                .OrderByDescending(d => d.CreationTime)
+                .OrderByDescending(d => (d.PublishedAt ?? d.CreationTime))
                 .ToListAsync(cancellationToken);
 
             var totalPublished = publicPosts.Count;
@@ -120,7 +120,7 @@ public sealed class ListRecentPostsAgentTool(
                     ["label"] = citation.Label,
                     ["postId"] = doc.Id.ToString("D"),
                     ["title"] = citation.Title,
-                    ["publishedDate"] = doc.CreationTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                    ["publishedDate"] = (doc.PublishedAt ?? doc.CreationTime).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
                     ["tags"] = doc.Tags ?? string.Empty,
                     ["url"] = citation.Url,
                     ["summary"] = excerpt

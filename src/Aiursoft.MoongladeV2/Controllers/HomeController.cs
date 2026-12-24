@@ -44,7 +44,68 @@ public class HomeController(
     {
         var accessLevel = await documentAuthorizationService.GetAccessLevelAsync(User);
         if (accessLevel == DocumentAccessLevel.None) return Forbid();
-        return this.StackView(new IndexViewModel("Untitled Post") { PublishedAt = DateTime.UtcNow });
+        var model = new IndexViewModel("Untitled Post");
+        await LoadOptionsAsync(model);
+        return this.StackView(model);
+    }
+
+    private async Task LoadOptionsAsync(IndexViewModel model)
+    {
+        model.Categories = await context.BlogCategories.AsNoTracking()
+            .OrderBy(c => c.SortOrder).ThenBy(c => c.Name).ToListAsync();
+        var tags = await context.MarkdownDocuments.AsNoTracking().Where(d => d.Tags != null)
+            .Select(d => d.Tags).ToListAsync();
+        model.SuggestedTags = tags.SelectMany(BlogTagParser.ParseTags)
+            .GroupBy(t => t, StringComparer.OrdinalIgnoreCase).OrderByDescending(g => g.Count())
+            .Take(24).Select(g => g.Key).ToList();
+    }
+
+    private static bool WebUrl(string value) =>
+        Uri.TryCreate(value, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https";
+
+    private async Task ApplyOptionsAsync(IndexViewModel model, MarkdownDocument doc)
+    {
+        if (!model.OptionsSubmitted) return;
+        if (model.HeroImageUrl is { } hero && !WebUrl(hero) && !Url.IsLocalUrl(hero))
+            ModelState.AddModelError(nameof(model.HeroImageUrl), "Use a local or HTTP(S) cover URL.");
+        if (model.OriginUrl is { } origin && !WebUrl(origin))
+            ModelState.AddModelError(nameof(model.OriginUrl), "Use an HTTP(S) source URL.");
+        if (model.PublishedAt > DateTime.UtcNow || model.PublishedAt?.Year < 1000)
+            ModelState.AddModelError(nameof(model.PublishedAt), "Select a valid past date in UTC.");
+        if (model.OriginalLanguage is { } language &&
+            !IndexViewModel.Languages.Any(c => c.Name == language))
+            ModelState.AddModelError(nameof(model.OriginalLanguage), "Select a valid language.");
+        var categories = await context.BlogCategories.Where(c => model.CategoryIds.Contains(c.Id)).ToListAsync();
+        if (categories.Count != model.CategoryIds.Distinct().Count())
+            ModelState.AddModelError(nameof(model.CategoryIds), "A selected category no longer exists.");
+        if (!ModelState.IsValid) return;
+
+        doc.Categories = categories;
+        doc.Tags = model.Tags == null ? null : string.Join(",", BlogTagParser.ParseTags(model.Tags));
+        doc.IsFeatured = model.IsFeatured;
+        doc.HeroImageUrl = model.HeroImageUrl;
+        doc.AuthorOverride = model.AuthorOverride?.Trim();
+        doc.OriginUrl = model.OriginUrl;
+        doc.CommentsDisabled = model.CommentsDisabled;
+        doc.ExcludeFromFeed = model.ExcludeFromFeed;
+        if (doc.SourceCultureManual || model.OriginalLanguage != null)
+        {
+            if (doc.SourceCulture != model.OriginalLanguage) doc.UpdatedAt = DateTime.UtcNow;
+            doc.SourceCulture = model.OriginalLanguage;
+            doc.SourceCultureManual = model.OriginalLanguage != null;
+        }
+        // A datetime-local field displays minutes. Keep the exact timestamp on an unrelated edit.
+        var previousDate = doc.PublishedAt ?? (doc.IsPublic ? doc.CreationTime : (DateTime?)null);
+        if (previousDate?.Ticks / TimeSpan.TicksPerMinute != model.PublishedAt?.Ticks / TimeSpan.TicksPerMinute)
+            doc.PublishedAt = model.PublishedAt ?? (doc.IsPublic ? previousDate : null);
+        else
+            doc.PublishedAt = previousDate;
+    }
+
+    private string EditorLink(MarkdownDocument doc)
+    {
+        var path = doc.IsPublic ? PostUrlService.BuildUrl(doc) : $"/share/{doc.Id}";
+        return $"{Request.Scheme}://{Request.Host}{Request.PathBase}{path}";
     }
 
     [HttpPost]
@@ -54,15 +115,18 @@ public class HomeController(
     {
         var accessLevel = await documentAuthorizationService.GetAccessLevelAsync(User);
         if (accessLevel == DocumentAccessLevel.None) return Forbid();
-        if (!ModelState.IsValid)
-        {
-            return this.StackView(model);
-        }
-
         var userId = userManager.GetUserId(User);
         if (string.IsNullOrWhiteSpace(userId))
         {
             return Unauthorized();
+        }
+
+        var newDocument = new MarkdownDocument { UserId = userId };
+        await ApplyOptionsAsync(model, newDocument);
+        if (!ModelState.IsValid)
+        {
+            await LoadOptionsAsync(model);
+            return this.StackView(model, viewName: nameof(Editor));
         }
 
         if (await context.MarkdownDocuments.AnyAsync(d => d.Id == model.DocumentId))
@@ -72,18 +136,19 @@ public class HomeController(
 
         model.DocumentId = Guid.NewGuid();
         logger.LogInformation("Creating a new document with ID: '{Id}'.", model.DocumentId);
-        var newDocument = new MarkdownDocument
-        {
-            Id = model.DocumentId,
-            Content = model.InputMarkdown.SafeSubstring(65535),
-            Title = string.IsNullOrWhiteSpace(model.Title)
-                ? model.InputMarkdown.SafeSubstring(40)
-                : model.Title.Trim(),
-            UserId = userId
-        };
+        newDocument.Id = model.DocumentId;
+        newDocument.Revision = Guid.NewGuid();
+        newDocument.Content = model.InputMarkdown;
+        newDocument.Title = string.IsNullOrWhiteSpace(model.Title)
+            ? model.InputMarkdown.SafeSubstring(40)
+            : model.Title.Trim();
         context.MarkdownDocuments.Add(newDocument);
         var slugResult = await postUrlService.ChangeAsync(newDocument, model.Slug, model.ConfirmHistoricalSlugReuse);
-        if (slugResult != SlugChangeResult.Success) return SlugErrorResult(model, slugResult, ajax: false);
+        if (slugResult != SlugChangeResult.Success)
+        {
+            await LoadOptionsAsync(model);
+            return SlugErrorResult(model, slugResult, ajax: false);
+        }
 
         await context.SaveChangesAsync();
         return RedirectToAction(nameof(Edit), new { id = model.DocumentId, saved = true });
@@ -95,7 +160,7 @@ public class HomeController(
         var accessLevel = await documentAuthorizationService.GetAccessLevelAsync(User);
         if (accessLevel == DocumentAccessLevel.None) return Forbid();
         var document = await context.MarkdownDocuments
-            .Include(d => d.User)
+            .Include(d => d.Categories)
             .FirstOrDefaultAsync(d => d.Id == id);
 
         if (document == null)
@@ -104,8 +169,6 @@ public class HomeController(
         }
 
         if (!DocumentAuthorizationService.CanModify(accessLevel, document)) return Forbid();
-
-        var publicLink = $"{Request.Scheme}://{Request.Host}{PostUrlService.BuildUrl(document)}";
 
         var model = new IndexViewModel(document.Title ?? "Untitled Post")
         {
@@ -116,10 +179,21 @@ public class HomeController(
             IsEditing = true,
             SavedSuccessfully = saved ?? false,
             IsPublic = document.IsPublic,
-            PublicLink = publicLink
-            ,Slug = document.Slug
-            ,PublishedAt = document.CreationTime
+            PublicLink = EditorLink(document),
+            Slug = document.Slug,
+            Revision = document.Revision,
+            PublishedAt = document.PublishedAt ?? (document.IsPublic ? document.CreationTime : null),
+            Tags = document.Tags,
+            CategoryIds = document.Categories.Select(c => c.Id).ToArray(),
+            HeroImageUrl = document.HeroImageUrl,
+            IsFeatured = document.IsFeatured,
+            AuthorOverride = document.AuthorOverride,
+            OriginUrl = document.OriginUrl,
+            OriginalLanguage = document.SourceCultureManual ? document.SourceCulture : null,
+            CommentsDisabled = document.CommentsDisabled,
+            ExcludeFromFeed = document.ExcludeFromFeed
         };
+        await LoadOptionsAsync(model);
 
         return this.StackView(model: model, viewName: nameof(Editor));
     }
@@ -149,7 +223,7 @@ public class HomeController(
             return Unauthorized();
         }
 
-        var documentInDb = await context.MarkdownDocuments
+        var documentInDb = await context.MarkdownDocuments.Include(d => d.Categories)
             .FirstOrDefaultAsync(d => d.Id == model.DocumentId);
 
         if (documentInDb == null)
@@ -159,13 +233,25 @@ public class HomeController(
 
         if (!DocumentAuthorizationService.CanModify(accessLevel, documentInDb)) return Forbid();
 
-        var content = model.InputMarkdown.SafeSubstring(65535);
+        if (model.Visibility != null && accessLevel != DocumentAccessLevel.Full) return Forbid();
+        if (model.Visibility is not (null or "publish" or "unpublish")) return BadRequest();
+        if (model.Revision.HasValue && model.Revision != documentInDb.Revision)
+            return Conflict(new { error = "This post changed in another session. Copy your edits before reloading." });
+
+        await ApplyOptionsAsync(model, documentInDb);
+        if (!ModelState.IsValid)
+            return BadRequest(new { errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage) });
+        documentInDb.Revision = Guid.NewGuid();
+        if (model.Visibility != null) documentInDb.IsPublic = model.Visibility == "publish";
+        if (documentInDb.IsPublic) documentInDb.PublishedAt ??= DateTime.UtcNow;
+
+        var content = model.InputMarkdown;
         if (documentInDb.Content != content || documentInDb.Title != model.Title)
         {
             documentInDb.UpdatedAt = DateTime.UtcNow;
             documentInDb.Content = content;
             documentInDb.Title = model.Title;
-            documentInDb.SourceCulture = null;
+            if (!documentInDb.SourceCultureManual) documentInDb.SourceCulture = null;
             // A detection job may have classified the previous revision while this edit was being saved.
             context.Entry(documentInDb).Property(d => d.SourceCulture).IsModified = true;
         }
@@ -185,7 +271,15 @@ public class HomeController(
             });
         }
 
-        return Ok(new { success = true, documentId = model.DocumentId });
+        return Ok(new
+        {
+            success = true,
+            documentId = model.DocumentId,
+            revision = documentInDb.Revision,
+            publicLink = EditorLink(documentInDb),
+            slug = documentInDb.Slug,
+            date = (documentInDb.PublishedAt ?? DateTime.UtcNow).ToString("yyyy/MM/dd", CultureInfo.InvariantCulture)
+        });
     }
 
     private IActionResult SlugErrorResult(IndexViewModel model, SlugChangeResult result, bool ajax)
@@ -242,6 +336,61 @@ public class HomeController(
         return this.StackView(model);
     }
 
+    [Authorize, HttpGet]
+    public async Task<IActionResult> Trash()
+    {
+        var access = await documentAuthorizationService.GetAccessLevelAsync(User);
+        if (access == DocumentAccessLevel.None) return Forbid();
+        var posts = await context.MarkdownDocuments.IgnoreQueryFilters().AsNoTracking()
+            .Where(d => d.DeletedAt != null && (access == DocumentAccessLevel.Full || !d.IsPublic))
+            .OrderByDescending(d => d.DeletedAt).ToListAsync();
+        return this.StackView(new PostsViewModel { Posts = posts, PageTitle = "Recycle bin" });
+    }
+
+    [Authorize, HttpPost, ValidateAntiForgeryToken]
+    public Task<IActionResult> Restore(Guid id) => ChangeTrashAsync(id, false);
+
+    [Authorize(Policy = AppPermissionNames.CreateEditOrPublishAnyDocument), HttpPost, ValidateAntiForgeryToken]
+    public Task<IActionResult> Purge(Guid id) => ChangeTrashAsync(id, true);
+
+    private async Task<IActionResult> ChangeTrashAsync(Guid id, bool purge)
+    {
+        var access = await documentAuthorizationService.GetAccessLevelAsync(User);
+        var doc = await context.MarkdownDocuments.IgnoreQueryFilters()
+            .SingleOrDefaultAsync(d => d.Id == id && d.DeletedAt != null);
+        if (doc == null) return NotFound();
+        if (!DocumentAuthorizationService.CanModify(access, doc)) return Forbid();
+        if (purge)
+        {
+            // Non-relational providers only cascade to tracked dependents.
+            if (!context.Database.IsRelational())
+            {
+                await context.Comments.IgnoreQueryFilters().Where(c => c.DocumentId == id).LoadAsync();
+                await context.LocalizedDocuments.IgnoreQueryFilters().Where(l => l.DocumentId == id).LoadAsync();
+                await context.LocalizedAbstracts.IgnoreQueryFilters().Where(l => l.DocumentId == id).LoadAsync();
+                await context.PostLikes.IgnoreQueryFilters().Where(l => l.DocumentId == id).LoadAsync();
+                await context.PostSlugAliases.IgnoreQueryFilters().Where(a => a.DocumentId == id).LoadAsync();
+                await context.Entry(doc).Collection(d => d.Categories).LoadAsync();
+            }
+            context.MarkdownDocuments.Remove(doc);
+        }
+        else
+        {
+            doc.DeletedAt = null;
+            doc.Revision = Guid.NewGuid();
+        }
+
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return Conflict("The recycle bin changed. Reload before trying again.");
+        }
+        return RedirectToAction(nameof(Trash));
+    }
+
     // GET: /Home/Delete/{guid}
     [Authorize]
     public async Task<IActionResult> Delete(Guid? id)
@@ -289,7 +438,8 @@ public class HomeController(
 
         if (!DocumentAuthorizationService.CanModify(accessLevel, document)) return Forbid();
 
-        context.MarkdownDocuments.Remove(document);
+        document.DeletedAt = DateTime.UtcNow;
+        document.Revision = Guid.NewGuid();
         try
         {
             await context.SaveChangesAsync();
@@ -323,6 +473,10 @@ public class HomeController(
         if (!document.IsPublic)
         {
             document.IsPublic = true;
+            document.Revision = Guid.NewGuid();
+            document.PublishedAt ??= DateTime.UtcNow;
+            var result = await postUrlService.ChangeAsync(document, document.Slug, false);
+            if (result != SlugChangeResult.Success) return Conflict("Publication URL unavailable.");
             await context.SaveChangesAsync();
             var userId = userManager.GetUserId(User);
             logger.LogInformation("Document with ID: '{DocumentId}' was made public by user: '{UserId}'.",
@@ -351,6 +505,7 @@ public class HomeController(
         if (document.IsPublic)
         {
             document.IsPublic = false;
+            document.Revision = Guid.NewGuid();
             await context.SaveChangesAsync();
             var userId = userManager.GetUserId(User);
             logger.LogInformation("Document with ID: '{DocumentId}' was made private by user: '{UserId}'.",
@@ -463,8 +618,8 @@ public class HomeController(
             return NotFound("The document was not found.");
         }
 
-        localizedTitle = localizedTitle.SafeSubstring(200);
-        localizedContent = localizedContent.SafeSubstring(65535);
+        if (!ModelState.IsValid || localizedTitle is null or { Length: > 200 } || localizedContent is null or { Length: > MarkdownDocument.MaxContentLength })
+            return BadRequest(new { error = "Check the translation length. The limits are 200 characters for titles and 1,000,000 for content." });
 
         var existing = await context.LocalizedDocuments
             .FirstOrDefaultAsync(ld => ld.DocumentId == documentId &&
@@ -607,7 +762,8 @@ public class HomeController(
             return NotFound("The document was not found.");
         }
 
-        abstractText = abstractText.SafeSubstring(8192);
+        if (abstractText is null or { Length: > 8192 })
+            return BadRequest(new { error = "Abstracts must be at most 8192 characters." });
 
         var existing = await context.LocalizedAbstracts
             .FirstOrDefaultAsync(la => la.DocumentId == documentId &&

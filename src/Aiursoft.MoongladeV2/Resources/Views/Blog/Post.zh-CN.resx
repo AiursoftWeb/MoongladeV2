@@ -100,4 +100,23 @@
     <value>您的姓名</value>
   </data>
 
+  <data name="Share" xml:space="preserve">
+    <value>分享</value>
+  </data>
+  <data name="Copy link" xml:space="preserve">
+    <value>复制链接</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>已复制</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="Original" xml:space="preserve"><value>原文</value></data>
+  <data name="Viewing a translation" xml:space="preserve"><value>正在阅读译文</value></data>
+  <data name="Original article" xml:space="preserve"><value>查看原文出处</value></data>
+  <data name="Like" xml:space="preserve"><value>点赞</value></data>
+  <data name="Could not update your like. Please try again." xml:space="preserve"><value>点赞状态更新失败，请重试。</value></data>
+  <data name="Thank you. Your comment is waiting for review." xml:space="preserve"><value>评论已提交，将在审核通过后显示。</value></data>
 </root>

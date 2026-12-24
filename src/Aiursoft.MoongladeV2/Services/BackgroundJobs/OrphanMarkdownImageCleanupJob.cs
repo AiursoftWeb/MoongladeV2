@@ -33,15 +33,15 @@ public class OrphanMarkdownImageCleanupJob(
         // Load both source and localized documents. Do not parse Markdown here: an image can be
         // referenced by an absolute URL, HTML, reference-style Markdown, or another valid syntax.
         // A conservative path search is safer for a destructive cleanup job.
-        var allContent = await db.MarkdownDocuments
+        var allContent = await db.MarkdownDocuments.IgnoreQueryFilters()
             .AsNoTracking()
             .Select(d => d.Content)
             .ToListAsync();
-        allContent.AddRange(await db.LocalizedDocuments
+        allContent.AddRange(await db.LocalizedDocuments.IgnoreQueryFilters()
             .AsNoTracking()
             .Select(d => d.LocalizedContent)
             .ToListAsync());
-        allContent.AddRange(await db.MarkdownDocuments
+        allContent.AddRange(await db.MarkdownDocuments.IgnoreQueryFilters()
             .AsNoTracking()
             .Select(d => d.HeroImageUrl)
             .ToListAsync());

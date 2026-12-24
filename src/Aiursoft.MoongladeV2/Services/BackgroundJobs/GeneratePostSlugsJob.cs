@@ -29,7 +29,7 @@ public class GeneratePostSlugsJob(TemplateDbContext db, SlugGenerationService ge
                 // The author may have edited the draft or saved a slug during generation.
                 var sourceUpdatedAt = document.UpdatedAt;
                 await db.Entry(document).ReloadAsync();
-                if (db.Entry(document).State == EntityState.Detached || document.Slug != null ||
+                if (db.Entry(document).State == EntityState.Detached || document.DeletedAt != null || document.Slug != null ||
                     document.UpdatedAt != sourceUpdatedAt) continue;
 
                 var baseSlug = generated!;

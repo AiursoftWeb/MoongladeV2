@@ -86,7 +86,7 @@ public sealed class CurrentDocumentContextProvider(TemplateDbContext db) : IScop
             PostId: normalized,
             Title: string.IsNullOrWhiteSpace(title) ? "Untitled" : title,
             Url: PostUrlService.BuildUrl(document),
-            PublishedDate: document.CreationTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+            PublishedDate: (document.PublishedAt ?? document.CreationTime).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
             Tags: SanitizeInline(document.Tags, 160),
             OutlineHeadings: headings,
             Excerpt: excerpt,

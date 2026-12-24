@@ -24,6 +24,9 @@ public class GuestCommentTests : TestBase
         {
             using var scope = Server.Services.CreateScope();
             var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var settings = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
+            await settings.UpdateSettingAsync(SettingsMap.AllowAnonymousComments, "True");
+            await settings.UpdateSettingAsync(SettingsMap.ModerateComments, "False");
             var documents = await db.MarkdownDocuments
                 .Where(d => createdDocumentIds.Contains(d.Id))
                 .ToListAsync();
@@ -290,6 +293,44 @@ public class GuestCommentTests : TestBase
         var ediPayload = provider.CreateProtector("Edi.Captcha.Stateless").Unprotect(ediToken);
         using var json = JsonDocument.Parse(ediPayload);
         return json.RootElement.GetProperty("Code").GetString()!;
+    }
+
+    [TestMethod]
+    public async Task ModeratedComments_RequireApprovalBeforeAppearingOrReceivingReplies()
+    {
+        var id = await CreatePublicDocumentAsync();
+        var url = $"/post/{id}";
+        using var scope = Server!.Services.CreateScope();
+        var settings = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
+        await settings.UpdateSettingAsync(SettingsMap.AllowAnonymousComments, "True");
+        await settings.UpdateSettingAsync(SettingsMap.ModerateComments, "True");
+        var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+
+        async Task<HttpResponseMessage> Submit(string text, Guid? parent = null)
+        {
+            var (token, answer) = CreateCaptcha(id);
+            var data = new Dictionary<string, string>
+            {
+                ["documentId"] = id.ToString(), ["content"] = text, ["guestName"] = "Guest",
+                ["captchaToken"] = token, ["captchaAnswer"] = answer
+            };
+            if (parent.HasValue) data["parentCommentId"] = parent.Value.ToString();
+            return await PostForm("/Comments/Post", data, url);
+        }
+
+        AssertRedirect(await Submit("Awaiting approval"), url + "#comments");
+        Assert.IsFalse((await Http.GetStringAsync(url)).Contains("Awaiting approval"));
+        var root = await db.Comments.AsNoTracking().SingleAsync(c => c.DocumentId == id);
+        Assert.IsTrue(root.PendingReview);
+        Assert.AreEqual(HttpStatusCode.BadRequest, (await Submit("Premature reply", root.Id)).StatusCode);
+        await LoginAsAdmin();
+        StringAssert.Contains(await Http.GetStringAsync("/Admin/Comments"), "/Comments/Approve");
+        AssertRedirect(await PostForm("/Comments/Approve", new() { ["commentId"] = root.Id.ToString() },
+            "/Admin/Comments"), "/Admin/Comments");
+        StringAssert.Contains(await Http.GetStringAsync(url), "Awaiting approval");
+        AssertRedirect(await Submit("Private reply", root.Id), url + "#comments");
+        await settings.UpdateSettingAsync(SettingsMap.ModerateComments, "False");
+        Assert.IsFalse((await Http.GetStringAsync(url)).Contains("Private reply"));
     }
 
     private async Task<Guid> CreatePublicDocumentAsync()

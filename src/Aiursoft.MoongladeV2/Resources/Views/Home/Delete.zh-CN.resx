@@ -40,4 +40,6 @@
     <value>是的，删除此文档</value>
   </data>
 
+  <data name="This post will be hidden. Restore it from the recycle bin at any time." xml:space="preserve"><value>移入回收站后，这篇文章将不再显示。你可以随时恢复。</value></data>
+  <data name="Move to recycle bin" xml:space="preserve"><value>移入回收站</value></data>
 </root>

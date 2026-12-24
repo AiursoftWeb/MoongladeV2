@@ -14,8 +14,6 @@ public class FeedService(
     DocumentLocalizationService localizationService,
     MoongladeV2Service moongladeV2Service) : IScopedDependency
 {
-    private const int MaxFeedItems = 50;
-
     private static readonly XNamespace AtomNs = "http://www.w3.org/2005/Atom";
     private static readonly XNamespace ContentNs = "http://purl.org/rss/1.0/modules/content/";
     private static readonly XNamespace DcNs = "http://purl.org/dc/elements/1.1/";
@@ -36,7 +34,11 @@ public class FeedService(
         PrepareFeedDataAsync(HttpRequest request, string? tag, string feedPath, CancellationToken cancellationToken)
     {
         var baseUrl = $"{request.Scheme}://{request.Host}".TrimEnd('/');
-        var projectName = await globalSettingsService.GetSettingValueAsync(SettingsMap.ProjectName);
+        var maxFeedItems = Math.Clamp(await globalSettingsService.GetIntSettingAsync(SettingsMap.FeedItemCount), 1, 200);
+        var fullText = await globalSettingsService.GetBoolSettingAsync(SettingsMap.FeedFullContent);
+        var projectName = await globalSettingsService.GetSettingValueAsync(SettingsMap.FeedTitle);
+        if (string.IsNullOrWhiteSpace(projectName))
+            projectName = await globalSettingsService.GetSettingValueAsync(SettingsMap.ProjectName);
         if (string.IsNullOrWhiteSpace(projectName))
         {
             projectName = "Moonglade";
@@ -68,8 +70,8 @@ public class FeedService(
         var allPublic = await dbContext.MarkdownDocuments
             .AsNoTracking()
             .Include(d => d.User)
-            .Where(d => d.IsPublic)
-            .OrderByDescending(d => d.CreationTime)
+            .Where(d => d.IsPublic && !d.ExcludeFromFeed)
+            .OrderByDescending(d => (d.PublishedAt ?? d.CreationTime))
             .ToListAsync(cancellationToken);
 
         var filtered = allPublic.AsEnumerable();
@@ -78,7 +80,7 @@ public class FeedService(
             filtered = filtered.Where(d => BlogTagParser.ContainsTag(d.Tags, normalizedTag));
         }
 
-        var pagedDocuments = filtered.Take(MaxFeedItems).ToList();
+        var pagedDocuments = filtered.Take(maxFeedItems).ToList();
         var (localizedTitles, localizedContents) = await localizationService.LoadLocalizedStringsAsync(pagedDocuments);
         var localizedAbstracts = await localizationService.LoadLocalizedAbstractsAsync(pagedDocuments);
 
@@ -101,7 +103,9 @@ public class FeedService(
                 ? doc.User.DisplayName
                 : doc.User.UserName ?? "Author";
 
-            var htmlContent = moongladeV2Service.ConvertMarkdownToHtml(content);
+            var htmlContent = fullText
+                ? moongladeV2Service.ConvertMarkdownToHtml(content)
+                : System.Net.WebUtility.HtmlEncode(excerpt);
 
             return new FeedItemModel
             {
@@ -110,9 +114,9 @@ public class FeedService(
                 Url = postUrl,
                 Excerpt = excerpt,
                 ContentHtml = htmlContent,
-                PublishedAt = doc.CreationTime,
+                PublishedAt = (doc.PublishedAt ?? doc.CreationTime),
                 UpdatedAt = doc.UpdatedAt,
-                AuthorName = authorName,
+                AuthorName = doc.AuthorOverride ?? authorName,
                 Tags = BlogTagParser.ParseTags(doc.Tags)
             };
         }).ToList();

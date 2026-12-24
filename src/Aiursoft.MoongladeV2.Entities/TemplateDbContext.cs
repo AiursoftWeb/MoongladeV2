@@ -26,11 +26,25 @@ public abstract class TemplateDbContext(DbContextOptions options) : IdentityDbCo
 
     public DbSet<PostSlugAlias> PostSlugAliases => Set<PostSlugAlias>();
 
+    public DbSet<BlogCategory> BlogCategories => Set<BlogCategory>();
+
+    public DbSet<PostLike> PostLikes => Set<PostLike>();
+
     public DbSet<CustomPage> CustomPages => Set<CustomPage>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+
+        builder.Entity<MarkdownDocument>().HasQueryFilter(d => d.DeletedAt == null);
+        builder.Entity<Comment>().HasQueryFilter(c => c.Document.DeletedAt == null);
+        builder.Entity<PostLike>().HasQueryFilter(l => l.Document.DeletedAt == null);
+        // Fresh orphan rows must remain visible until the cleanup jobs' grace period expires.
+        builder.Entity<LocalizedAbstract>().HasQueryFilter(l =>
+            !MarkdownDocuments.IgnoreQueryFilters().Any(d => d.Id == l.DocumentId && d.DeletedAt != null));
+        builder.Entity<LocalizedDocument>().HasQueryFilter(l =>
+            !MarkdownDocuments.IgnoreQueryFilters().Any(d => d.Id == l.DocumentId && d.DeletedAt != null));
+        builder.Entity<PostSlugAlias>().HasQueryFilter(a => a.Document.DeletedAt == null);
 
         builder.Entity<MarkdownDocument>()
             .HasIndex(d => new { d.SlugDate, d.Slug })

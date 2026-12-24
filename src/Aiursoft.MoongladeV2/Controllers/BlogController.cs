@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Security.Claims;
 using Aiursoft.MoongladeV2.Configuration;
 using Aiursoft.MoongladeV2.Entities;
 using Aiursoft.MoongladeV2.Models;
@@ -25,12 +26,13 @@ public class BlogController(
     ViewCountService viewCountService,
     IOptions<HandleRobotsOptions> robotsOptions) : Controller
 {
-    private const int PageSize = 10;
-
     [HttpGet("/")]
-    public async Task<IActionResult> Index([FromQuery] int page = 1, [FromQuery] string sort = "recent")
+    public async Task<IActionResult> Index([FromQuery] int page = 1, [FromQuery] string sort = "recent",
+        Guid? category = null, bool? featured = null, int? year = null, int? month = null)
     {
-        return await RenderIndexPageAsync(page: page, sort: sort, query: null, tag: null);
+        if (!ModelState.IsValid || year is < 1 or > 9999 || month is < 1 or > 12 || (year == null && month != null))
+            return BadRequest();
+        return await RenderIndexPageAsync(page, sort, null, null, category, featured, year, month);
     }
 
     [HttpGet("/search")]
@@ -45,11 +47,11 @@ public class BlogController(
         var rawDocs = await dbContext.MarkdownDocuments
             .AsNoTracking()
             .Where(d => d.IsPublic && d.Tags != null)
-            .Select(d => new { d.Tags, d.CreationTime, d.UpdatedAt })
+            .Select(d => new { d.Tags, d.CreationTime, d.PublishedAt, d.UpdatedAt })
             .ToListAsync();
 
         var latestMod = rawDocs.Count > 0
-            ? rawDocs.Max(d => d.UpdatedAt > d.CreationTime ? d.UpdatedAt : d.CreationTime)
+            ? rawDocs.Max(d => d.UpdatedAt > (d.PublishedAt ?? d.CreationTime) ? d.UpdatedAt : (d.PublishedAt ?? d.CreationTime))
             : (DateTime?)null;
         if (TryHandleConditionalGet(latestMod))
         {
@@ -109,7 +111,7 @@ public class BlogController(
     [HttpGet("/tags/{tag}")]
     public async Task<IActionResult> Tag([FromRoute] string tag, [FromQuery] int page = 1, [FromQuery] string sort = "recent")
     {
-        return await RenderIndexPageAsync(page: page, sort: sort, query: null, tag: tag);
+        return await RenderIndexPageAsync(page: page, sort: sort, query: null, tag: BlogTagParser.FromRoute(tag));
     }
 
     [HttpGet("/archive")]
@@ -118,11 +120,11 @@ public class BlogController(
         var documents = await dbContext.MarkdownDocuments
             .AsNoTracking()
             .Where(d => d.IsPublic)
-            .OrderByDescending(d => d.CreationTime)
+            .OrderByDescending(d => (d.PublishedAt ?? d.CreationTime))
             .ToListAsync();
 
         var latestMod = documents.Count > 0
-            ? documents.Max(d => d.UpdatedAt > d.CreationTime ? d.UpdatedAt : d.CreationTime)
+            ? documents.Max(d => d.UpdatedAt > (d.PublishedAt ?? d.CreationTime) ? d.UpdatedAt : (d.PublishedAt ?? d.CreationTime))
             : (DateTime?)null;
         if (TryHandleConditionalGet(latestMod))
         {
@@ -132,8 +134,11 @@ public class BlogController(
         var (localizedTitles, _) = await localizationService.LoadLocalizedStringsAsync(documents);
         var localizedAbstracts = await localizationService.LoadLocalizedAbstractsAsync(documents);
 
+        var commentCounts = await dbContext.Comments.Where(c => c.Document.IsPublic && !c.PendingReview)
+            .GroupBy(c => c.DocumentId).Select(g => new { Id = g.Key, Count = g.Count() })
+            .ToDictionaryAsync(x => x.Id, x => x.Count);
         var months = documents
-            .GroupBy(d => new DateTime(d.CreationTime.Year, d.CreationTime.Month, 1))
+            .GroupBy(d => new DateTime((d.PublishedAt ?? d.CreationTime).Year, (d.PublishedAt ?? d.CreationTime).Month, 1))
             .OrderByDescending(g => g.Key)
             .Select(group => new ArchiveMonthViewModel
             {
@@ -149,8 +154,9 @@ public class BlogController(
                     Excerpt = localizedAbstracts.TryGetValue(d.Id, out var abstractStr) && !string.IsNullOrWhiteSpace(abstractStr)
                         ? abstractStr
                         : BuildExcerpt(d.Content ?? string.Empty),
-                    PublishedAt = d.CreationTime,
+                    PublishedAt = (d.PublishedAt ?? d.CreationTime),
                     ViewCount = viewCountService.GetCount(d.Id),
+                    CommentCount = commentCounts.GetValueOrDefault(d.Id),
                     IsFeatured = d.IsFeatured,
                     HeroImageUrl = d.HeroImageUrl,
                     Tags = BlogTagParser.ParseTags(d.Tags)
@@ -209,7 +215,8 @@ public class BlogController(
         var document = await dbContext.MarkdownDocuments
             .AsNoTracking()
             .Include(d => d.User)
-            .FirstOrDefaultAsync(d => d.IsPublic && d.CreationTime.Date == date.Date && d.Slug == slug);
+            .Include(d => d.Categories)
+            .FirstOrDefaultAsync(d => d.IsPublic && (d.PublishedAt ?? d.CreationTime).Date == date.Date && d.Slug == slug);
 
         if (document != null) return await BuildPostResultAsync(document);
 
@@ -234,11 +241,53 @@ public class BlogController(
         var document = await dbContext.MarkdownDocuments
             .AsNoTracking()
             .Include(d => d.User)
+            .Include(d => d.Categories)
             .FirstOrDefaultAsync(d => d.IsPublic && d.Id == id);
 
         if (document == null) return NotFound("The post was not found.");
         if (!string.IsNullOrWhiteSpace(document.Slug)) return RedirectPermanent(PostUrlService.BuildUrl(document));
         return await BuildPostResultAsync(document);
+    }
+
+    private const string ReaderCookie = "Moonglade.Reader";
+
+    private string? GetReader()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (userId != null) return $"user:{userId}";
+        return Guid.TryParseExact(Request.Cookies[ReaderCookie], "N", out var id) ? $"guest:{id:N}" : null;
+    }
+
+    [HttpPost("/posts/{id:guid}/like"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> Like(Guid id, bool liked)
+    {
+        if (!await dbContext.MarkdownDocuments.AnyAsync(d => d.Id == id && d.IsPublic)) return NotFound();
+        var reader = GetReader();
+        if (reader == null)
+        {
+            var key = Guid.NewGuid().ToString("N");
+            Response.Cookies.Append(ReaderCookie, key, new CookieOptions
+            {
+                HttpOnly = true, Secure = Request.IsHttps, SameSite = SameSiteMode.Lax, MaxAge = TimeSpan.FromDays(365)
+            });
+            reader = $"guest:{key}";
+        }
+
+        var existing = await dbContext.PostLikes.SingleOrDefaultAsync(l => l.DocumentId == id && l.Reader == reader);
+        if (existing == null && liked)
+            dbContext.PostLikes.Add(new PostLike { DocumentId = id, Reader = reader });
+        else if (existing != null && !liked)
+            dbContext.PostLikes.Remove(existing);
+
+        try
+        {
+            await dbContext.SaveChangesAsync();
+        }
+        catch (DbUpdateException)
+        {
+            return Conflict();
+        }
+        return Ok(new { liked, count = await dbContext.PostLikes.CountAsync(l => l.DocumentId == id) });
     }
 
     private async Task<IActionResult> BuildPostResultAsync(MarkdownDocument? document)
@@ -248,72 +297,70 @@ public class BlogController(
             return NotFound("The post was not found.");
         }
 
-        var (localizedTitles, localizedContents) = await localizationService.LoadLocalizedStringsAsync([document]);
-        var (localizedMetaDescriptions, localizedTimestamps) = await localizationService.LoadLocalizedSeoAsync([document]);
-        var localizedAbstracts = await localizationService.LoadLocalizedAbstractsAsync([document]);
-
-        var title = localizedTitles.TryGetValue(document.Id, out var localizedTitle)
-            ? localizedTitle
-            : document.Title ?? "Untitled";
-        var markdownContent = localizedContents.TryGetValue(document.Id, out var localizedContent)
-            ? localizedContent
-            : document.Content ?? string.Empty;
+        var original = Request.Query["mode"] == "original";
+        var requestedLanguage = Request.Query["language"].ToString();
+        if (string.IsNullOrWhiteSpace(requestedLanguage)) requestedLanguage = localizationService.GetCurrentCulture();
+        var languages = await dbContext.LocalizedDocuments.AsNoTracking()
+            .Where(l => l.DocumentId == document.Id && l.LocalizedContent != "" && l.Culture != document.SourceCulture)
+            .Select(l => l.Culture).OrderBy(c => c).ToListAsync();
+        var translation = original || !languages.Contains(requestedLanguage) ? null :
+            await dbContext.LocalizedDocuments.AsNoTracking()
+                .SingleOrDefaultAsync(l => l.DocumentId == document.Id && l.Culture == requestedLanguage);
+        var title = !string.IsNullOrWhiteSpace(translation?.LocalizedTitle)
+            ? translation.LocalizedTitle : document.Title ?? "Untitled";
+        var markdownContent = translation?.LocalizedContent ?? document.Content ?? string.Empty;
+        var inLanguage = translation?.Culture ?? document.SourceCulture ?? CultureInfo.CurrentCulture.Name;
+        var summary = await dbContext.LocalizedAbstracts.AsNoTracking()
+            .Where(a => a.DocumentId == document.Id && a.Culture == inLanguage)
+            .Select(a => a.Abstract).FirstOrDefaultAsync();
 
         var comments = await dbContext.Comments
             .AsNoTracking()
             .Include(c => c.User)
-            .Include(c => c.Replies)
+            .Include(c => c.Replies.Where(r => !r.PendingReview))
                 .ThenInclude(r => r.User)
-            .Where(c => c.DocumentId == document.Id && c.ParentCommentId == null)
+            .Where(c => c.DocumentId == document.Id && !c.PendingReview && c.ParentCommentId == null)
             .OrderByDescending(c => c.CreatedAt)
             .ToListAsync();
 
-        var effectiveDocModified = document.UpdatedAt > document.CreationTime ? document.UpdatedAt : document.CreationTime;
+        var effectiveDocModified = document.UpdatedAt > (document.PublishedAt ?? document.CreationTime) ? document.UpdatedAt : (document.PublishedAt ?? document.CreationTime);
         var lastModified = effectiveDocModified;
-        if (localizedTimestamps.TryGetValue(document.Id, out var locAt) && locAt > lastModified)
+        if (translation != null && translation.LastLocalizedAt > lastModified)
+            lastModified = translation.LastLocalizedAt;
+
+        foreach (var comment in comments.Concat(comments.SelectMany(c => c.Replies)))
         {
-            lastModified = locAt;
+            var visibleSince = comment.ReviewedAt ?? comment.CreatedAt;
+            if (visibleSince > lastModified) lastModified = visibleSince;
         }
 
-        foreach (var comment in comments)
-        {
-            if (comment.CreatedAt > lastModified)
-            {
-                lastModified = comment.CreatedAt;
-            }
-            foreach (var reply in comment.Replies)
-            {
-                if (reply.CreatedAt > lastModified)
-                {
-                    lastModified = reply.CreatedAt;
-                }
-            }
-        }
-
-        if (TryHandleConditionalGet(lastModified))
+        if (!TempData.ContainsKey("CommentPending") && TryHandleConditionalGet(lastModified))
         {
             return StatusCode(StatusCodes.Status304NotModified);
         }
 
         var showAuthorInfo = await globalSettingsService.GetBoolSettingAsync(SettingsMap.ShowAuthorInfo);
-        var enableComments = await globalSettingsService.GetBoolSettingAsync(SettingsMap.EnableComments);
+        var enableComments = !document.CommentsDisabled && await globalSettingsService.GetBoolSettingAsync(SettingsMap.EnableComments);
         var allowAnonymousComments = await globalSettingsService.GetBoolSettingAsync(SettingsMap.AllowAnonymousComments);
         var (captchaImageBase64, captchaToken) = commentCaptchaService.Create(document.Id);
-        var viewCount = viewCountService.Increment(document.Id);
+        var viewCount = Request.Headers["DNT"] == "1"
+            ? viewCountService.GetCount(document.Id) : viewCountService.Increment(document.Id);
+        var reader = GetReader();
+        var likes = dbContext.PostLikes.Where(l => l.DocumentId == document.Id);
 
         var contentHtml = moongladeV2Service.ConvertMarkdownToHtml(markdownContent);
         var tags = BlogTagParser.ParseTags(document.Tags);
-        var authorName = !string.IsNullOrWhiteSpace(document.User.DisplayName)
+        var authorName = document.AuthorOverride ?? (!string.IsNullOrWhiteSpace(document.User.DisplayName)
             ? document.User.DisplayName
-            : document.User.UserName ?? "Unknown Author";
+            : document.User.UserName ?? "Unknown Author");
 
         var ctx = await GetSiteSeoContextAsync();
         var canonicalUrl = $"{ctx.BaseUrl}{PostUrlService.BuildUrl(document)}";
 
         var metaDescription = ResolvePostMetaDescription(
             document,
-            localizedMetaDescriptions.GetValueOrDefault(document.Id),
-            localizedAbstracts.GetValueOrDefault(document.Id),
+            translation?.MetaDescription,
+            summary,
             contentHtml,
             title);
 
@@ -327,17 +374,10 @@ public class BlogController(
             renderedHtml: contentHtml,
             configuredLogoUrl: ctx.LogoUrl,
             baseUrl: ctx.BaseUrl,
-            publishedAt: document.CreationTime,
+            publishedAt: (document.PublishedAt ?? document.CreationTime),
             modifiedAt: effectiveDocModified,
             author: showAuthorInfo ? authorName : null,
             tags: tags);
-
-        var currentCulture = localizationService.GetCurrentCulture();
-        var inLanguage = !string.IsNullOrWhiteSpace(currentCulture)
-            ? currentCulture
-            : (!string.IsNullOrWhiteSpace(document.SourceCulture)
-                ? document.SourceCulture
-                : CultureInfo.CurrentCulture.Name);
 
         var breadcrumbTrail = new List<(string Name, string Url)>
         {
@@ -373,7 +413,7 @@ public class BlogController(
                     ImageUrl = socialMeta.ImageUrl,
                     AuthorName = showAuthorInfo ? authorName : null,
                     InLanguage = inLanguage,
-                    DatePublished = document.CreationTime,
+                    DatePublished = (document.PublishedAt ?? document.CreationTime),
                     DateModified = effectiveDocModified,
                     WordCount = SeoMetadataExtractor.CountWordsFromHtml(contentHtml),
                     Tags = tags
@@ -386,10 +426,18 @@ public class BlogController(
         {
             PageTitle = title,
             DocumentId = document.Id,
+            Languages = languages,
+            ArticleLanguage = inLanguage,
+            Translated = translation != null,
+            Liked = reader != null && await likes.AnyAsync(l => l.Reader == reader),
+            LikeCount = await likes.CountAsync(),
+            OriginUrl = document.OriginUrl,
+            Footer = await globalSettingsService.GetSettingValueAsync(SettingsMap.PostFooter),
+            Categories = document.Categories.OrderBy(c => c.SortOrder).ThenBy(c => c.Name).ToList(),
             Title = title,
             AuthorName = authorName,
             AuthorAvatarPath = document.User.AvatarRelativePath,
-            PublishedAt = document.CreationTime,
+            PublishedAt = (document.PublishedAt ?? document.CreationTime),
             ViewCount = viewCount,
             HeroImageUrl = document.HeroImageUrl,
             ContentHtml = contentHtml,
@@ -407,11 +455,19 @@ public class BlogController(
         return this.SimpleView(model, viewName: nameof(Post));
     }
 
-    private async Task<IActionResult> RenderIndexPageAsync(int page, string sort, string? query, string? tag)
+    private async Task<IActionResult> RenderIndexPageAsync(int page, string sort, string? query, string? tag,
+        Guid? category = null, bool? featured = null, int? year = null, int? month = null)
     {
-        var normalizedSort = string.Equals(sort, "featured", StringComparison.OrdinalIgnoreCase)
-            ? "Featured"
-            : "Recent";
+        var pageSize = Math.Clamp(await globalSettingsService.GetIntSettingAsync(SettingsMap.BlogPageSize), 1, 100);
+        var categoryName = category == null ? null : await dbContext.BlogCategories
+            .Where(c => c.Id == category && c.Posts.Any(d => d.IsPublic)).Select(c => c.Name).SingleOrDefaultAsync();
+        if (category != null && categoryName == null) return NotFound();
+        var normalizedSort = sort?.ToLowerInvariant() switch
+        {
+            "featured" => "Featured",
+            "popular" => "Popular",
+            _ => "Recent"
+        };
         var normalizedTag = string.IsNullOrWhiteSpace(tag) ? null : tag.Trim();
         var normalizedQuery = string.IsNullOrWhiteSpace(query) ? null : query.Trim();
         var isSearch = HttpContext.Request.Path.StartsWithSegments("/search", StringComparison.OrdinalIgnoreCase) ||
@@ -438,7 +494,7 @@ public class BlogController(
                     .Where(d => d.IsPublic);
 
                 var aiResult = await vectorSearch.SearchAsync(
-                    baseQuery, normalizedQuery, page, PageSize);
+                    baseQuery, normalizedQuery, page, pageSize);
 
                 if (aiResult.UsedAi)
                 {
@@ -461,10 +517,12 @@ public class BlogController(
         }
         else
         {
-            var documents = await dbContext.MarkdownDocuments
-                .AsNoTracking()
-                .Where(d => d.IsPublic)
-                .ToListAsync();
+            var posts = dbContext.MarkdownDocuments.AsNoTracking().Where(d => d.IsPublic);
+            if (category != null) posts = posts.Where(d => d.Categories.Any(c => c.Id == category));
+            if (featured == true) posts = posts.Where(d => d.IsFeatured);
+            if (year != null) posts = posts.Where(d => (d.PublishedAt ?? d.CreationTime).Year == year);
+            if (month != null) posts = posts.Where(d => (d.PublishedAt ?? d.CreationTime).Month == month);
+            var documents = await posts.ToListAsync();
 
             var filtered = documents.AsEnumerable();
             if (!string.IsNullOrWhiteSpace(normalizedTag))
@@ -482,33 +540,36 @@ public class BlogController(
 
             filtered = normalizedSort switch
             {
+                "Popular" => filtered
+                    .OrderByDescending(d => viewCountService.GetCount(d.Id))
+                    .ThenByDescending(d => (d.PublishedAt ?? d.CreationTime)),
                 "Featured" => filtered
                     .OrderByDescending(d => d.IsFeatured)
-                    .ThenByDescending(d => d.CreationTime),
+                    .ThenByDescending(d => (d.PublishedAt ?? d.CreationTime)),
                 _ => filtered
-                    .OrderByDescending(d => d.CreationTime)
+                    .OrderByDescending(d => (d.PublishedAt ?? d.CreationTime))
             };
 
             allFiltered = filtered.ToList();
             totalPosts = allFiltered.Count;
-            var totalPages = Math.Max(1, (int)Math.Ceiling(totalPosts / (double)PageSize));
+            var totalPages = Math.Max(1, (int)Math.Ceiling(totalPosts / (double)pageSize));
             var currentPage = Math.Max(1, Math.Min(page, totalPages));
             pagedPosts = allFiltered
-                .Skip((currentPage - 1) * PageSize)
-                .Take(PageSize)
+                .Skip((currentPage - 1) * pageSize)
+                .Take(pageSize)
                 .ToList();
         }
 
         if (!isSearch && allFiltered.Count > 0)
         {
-            var latestMod = allFiltered.Max(d => d.UpdatedAt > d.CreationTime ? d.UpdatedAt : d.CreationTime);
+            var latestMod = allFiltered.Max(d => d.UpdatedAt > (d.PublishedAt ?? d.CreationTime) ? d.UpdatedAt : (d.PublishedAt ?? d.CreationTime));
             if (TryHandleConditionalGet(latestMod))
             {
                 return StatusCode(StatusCodes.Status304NotModified);
             }
         }
 
-        var totalPagesFinal = Math.Max(1, (int)Math.Ceiling(totalPosts / (double)PageSize));
+        var totalPagesFinal = Math.Max(1, (int)Math.Ceiling(totalPosts / (double)pageSize));
         var currentPageFinal = Math.Max(1, Math.Min(page, totalPagesFinal));
 
         var (localizedTitles, localizedContents) = await localizationService.LoadLocalizedStringsAsync(pagedPosts);
@@ -534,7 +595,7 @@ public class BlogController(
                     Url = PostUrlService.BuildUrl(d),
                     Title = title,
                     Excerpt = excerpt,
-                    PublishedAt = d.CreationTime,
+                    PublishedAt = (d.PublishedAt ?? d.CreationTime),
                     ViewCount = viewCountService.GetCount(d.Id),
                     IsFeatured = d.IsFeatured,
                     HeroImageUrl = d.HeroImageUrl,
@@ -543,12 +604,13 @@ public class BlogController(
             })
             .ToArray();
 
+        var tagCount = Math.Clamp(await globalSettingsService.GetIntSettingAsync(SettingsMap.PopularTagCount), 0, 60);
         var topTags = allFiltered
             .SelectMany(d => BlogTagParser.ParseTags(d.Tags))
             .GroupBy(tagName => tagName, StringComparer.OrdinalIgnoreCase)
             .OrderByDescending(g => g.Count())
             .ThenBy(g => g.Key, StringComparer.CurrentCulture)
-            .Take(30)
+            .Take(tagCount)
             .Select(g => new TagCountViewModel
             {
                 Tag = g.Key,
@@ -610,7 +672,10 @@ public class BlogController(
         }
         else
         {
-            var canonicalUrl = currentPageFinal > 1 ? $"{ctx.BaseUrl}/?page={currentPageFinal}" : $"{ctx.BaseUrl}/";
+            var canonicalUrl = ctx.BaseUrl + Url.Action(nameof(Index), "Blog", new
+            {
+                category, featured, year, month, page = currentPageFinal > 1 ? currentPageFinal : (int?)null
+            });
             var description = SeoMetadataExtractor.FitToSeoLimit(
                 $"{ctx.ProjectName} — Latest articles, announcements, and technical updates from {ctx.BrandName}.");
 
@@ -644,6 +709,11 @@ public class BlogController(
             PageTitle = pageTitle,
             SortBy = normalizedSort,
             SearchQuery = normalizedQuery,
+            Category = category,
+            CategoryName = categoryName,
+            Featured = featured,
+            Year = year,
+            Month = month,
             CurrentTag = normalizedTag,
             TotalPosts = totalPosts,
             CurrentPage = currentPageFinal,
@@ -695,6 +765,7 @@ public class BlogController(
 
         var utc = dt.Kind == DateTimeKind.Utc ? dt : dt.ToUniversalTime();
         var truncated = new DateTime(utc.Year, utc.Month, utc.Day, utc.Hour, utc.Minute, utc.Second, DateTimeKind.Utc);
+        Response.Headers.Append("Vary", "Cookie");
         Response.Headers.LastModified = truncated.ToString("R", CultureInfo.InvariantCulture);
 
         if (User.Identity?.IsAuthenticated == true)

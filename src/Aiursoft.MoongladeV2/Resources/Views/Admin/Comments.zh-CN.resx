@@ -79,4 +79,5 @@
     <value>条评论</value>
   </data>
 
+  <data name="Approve" xml:space="preserve"><value>审核通过</value></data>
 </root>

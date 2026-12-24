@@ -85,4 +85,7 @@
     <value>撰写新文章</value>
   </data>
 
+  <data name="Recycle bin" xml:space="preserve"><value>回收站</value></data>
+  <data name="Categories and tags" xml:space="preserve"><value>分类与标签</value></data>
+  <data name="Blog theme" xml:space="preserve"><value>博客主题</value></data>
 </root>

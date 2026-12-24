@@ -154,7 +154,8 @@ public class ViewModelArgsInjector(
     {
         toInject.PageTitle = LocalizePageTitle(toInject.PageTitle);
         toInject.AppName = globalSettingsService.GetSettingValueAsync(SettingsMap.ProjectName).GetAwaiter().GetResult();
-        toInject.Theme = UiTheme.Light;
+        toInject.Theme = context.Request.Cookies[ThemeController.ThemeCookieKey] == true.ToString()
+            ? UiTheme.Dark : UiTheme.Light;
         toInject.SidebarTheme = UiSidebarTheme.Default;
         toInject.Layout = UiLayout.Fluid;
         toInject.ContentNoPadding = true;

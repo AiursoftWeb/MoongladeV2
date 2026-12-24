@@ -35,6 +35,24 @@ public class ViewCountTests : TestBase
     }
 
     [TestMethod]
+    public async Task PopularSort_UsesLiveViewsAndExcludesDrafts()
+    {
+        var older = await CreateDocumentAsync(isPublic: true);
+        var newer = await CreateDocumentAsync(isPublic: true);
+        var draft = await CreateDocumentAsync(isPublic: false);
+        var counts = GetService<ViewCountService>();
+        counts.Increment(older);
+        counts.Increment(draft);
+        counts.Increment(draft);
+
+        var html = await Http.GetStringAsync("/?sort=popular");
+        var first = html.IndexOf($"href=\"/post/{older}\"", StringComparison.Ordinal);
+        var second = html.IndexOf($"href=\"/post/{newer}\"", StringComparison.Ordinal);
+        Assert.IsTrue(first >= 0 && first < second);
+        Assert.DoesNotContain($"/post/{draft}", html);
+    }
+
+    [TestMethod]
     public async Task ParallelIncrements_AreExactAcrossConsecutiveArchives()
     {
         var documentId = await CreateDocumentAsync(isPublic: true);

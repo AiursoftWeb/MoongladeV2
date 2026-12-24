@@ -47,6 +47,9 @@ public class Comment
     /// </summary>
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
+    public bool PendingReview { get; set; }
+    public DateTime? ReviewedAt { get; set; }
+
     // ── Navigation ─────────────────────────────────────────────────────────────
 
     [ForeignKey(nameof(DocumentId))]

@@ -1,62 +1,73 @@
 @model Aiursoft.MoongladeV2.Views.Shared.Components.MarketingNavbar.MarketingNavbarViewModel
+@using Aiursoft.MoongladeV2.Controllers
+@{
+    var dark = Context.Request.Cookies[ThemeController.ThemeCookieKey] == true.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+}
 
-<header class="sticky-top">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-2" href="/">
-                <img src="@Model.LogoUrl" alt="logo" style="width: 24px; height: 24px;" />
-                <span class="fw-semibold">@Model.ProjectName</span>
-            </a>
-
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#blog-navbar-content" aria-controls="blog-navbar-content" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="blog-navbar-content">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+<header class="blog-header sticky-top">
+    <nav class="blog-width navbar navbar-expand-lg navbar-dark">
+        <a class="blog-brand" href="/">
+            <img src="@(Model.LogoUrl == "/logo.svg" ? "/images/moonglade.svg" : Model.LogoUrl)" alt="" width="34" height="34" />
+            <span>@Model.ProjectName</span>
+        </a>
+        <button class="blog-icon blog-theme" type="button" aria-label="@Localizer["Dark mode"]" title="@Localizer["Dark mode"]"
+                aria-pressed="@(dark ? "true" : "false")" data-error="@Localizer["Could not switch theme."]">
+            <i data-lucide="moon"></i><i data-lucide="sun"></i>
+        </button>
+        <button class="blog-icon navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#blog-navbar-content"
+                aria-controls="blog-navbar-content" aria-expanded="false" aria-label="@Localizer["Navigation"]">
+            <i data-lucide="menu"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="blog-navbar-content">
+            <ul class="navbar-nav">
+                @if (Model.Categories.Count > 0)
+                {
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            @Localizer["Categories"]
-                        </a>
+                        <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i data-lucide="folder"></i>@Localizer["Categories"]
+                        </button>
                         <ul class="dropdown-menu">
                             @foreach (var category in Model.Categories)
                             {
-                                <li>
-                                    <a class="dropdown-item" asp-controller="Blog" asp-action="Tag" asp-route-tag="@category">@category</a>
-                                </li>
+                                <li><a class="dropdown-item" asp-controller="Blog" asp-action="Index" asp-route-category="@category.Id">@category.Name</a></li>
                             }
                         </ul>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="Blog" asp-action="Tags">@Localizer["Tags"]</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="Blog" asp-action="Archive">@Localizer["Archive"]</a>
-                    </li>
-                    @foreach (var customPage in Model.CustomPages)
-                    {
-                        <li class="nav-item">
-                            <a class="nav-link" asp-controller="Pages" asp-action="ViewPage" asp-route-slug="@customPage.Slug">@customPage.Title</a>
-                        </li>
-                    }
-                </ul>
-
-                <form class="d-flex me-lg-3 mb-2 mb-lg-0" asp-controller="Blog" asp-action="Search" method="get">
-                    <input class="form-control form-control-sm me-2" type="search" name="q" value="@Model.SearchQuery" placeholder="@Localizer["Search"]" aria-label="Search">
-                    <button class="btn btn-sm btn-outline-light" type="submit">@Localizer["Search"]</button>
-                </form>
-
-                @if (Model.IsSignedIn)
-                {
-                    <span class="navbar-text text-light me-3">@Model.CurrentUserDisplayName</span>
-                    <a asp-controller="Home" asp-action="Posts" class="btn btn-sm btn-primary">@Localizer["Dashboard"]</a>
                 }
-                else
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="@(action is "Tags" or "Tag" ? "page" : null)" asp-controller="Blog" asp-action="Tags"><i data-lucide="tag"></i>@Localizer["Tags"]</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="@(action == "Archive" ? "page" : null)" asp-controller="Blog" asp-action="Archive"><i data-lucide="archive"></i>@Localizer["Archive"]</a>
+                </li>
+                @foreach (var customPage in Model.CustomPages)
                 {
-                    <a asp-controller="Account" asp-action="Login" class="btn btn-sm btn-outline-light me-2">@Localizer["Login"]</a>
-                    <a asp-controller="Home" asp-action="Posts" class="btn btn-sm btn-primary">@Localizer["Dashboard"]</a>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Pages" asp-action="ViewPage" asp-route-slug="@customPage.Slug">@customPage.Title</a>
+                    </li>
                 }
-            </div>
+                <li class="nav-item">
+                    <button type="button" class="nav-link" id="blog-system-theme" aria-pressed="false"
+                            title="@Localizer["Follow system appearance"]" aria-label="@Localizer["Follow system appearance"]">
+                        <i data-lucide="monitor"></i><span class="d-lg-none">@Localizer["Follow system appearance"]</span>
+                    </button>
+                </li>
+            </ul>
+            <form class="blog-search" asp-controller="Blog" asp-action="Search" method="get" role="search">
+                <button class="blog-icon" type="submit" aria-label="@Localizer["Search"]"><i data-lucide="search"></i></button>
+                <input type="search" name="q" value="@Model.SearchQuery" placeholder="@Localizer["Search"]" aria-label="@Localizer["Search"]" />
+                <kbd aria-hidden="true">/</kbd>
+            </form>
+            @if (Model.IsSignedIn)
+            {
+                <a asp-controller="Home" asp-action="Posts" class="blog-account" title="@Model.CurrentUserDisplayName"><i data-lucide="layout-dashboard"></i>@Localizer["Dashboard"]</a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" class="blog-account"><i data-lucide="user-round"></i>@Localizer["Login"]</a>
+            }
         </div>
     </nav>
 </header>
+<script src="~/scripts/blog.js" asp-append-version="true" defer></script>

@@ -1,0 +1,34 @@
+@using Aiursoft.MoongladeV2.Authorization
+@inject DocumentAuthorizationService DocumentAuthorization
+@model Aiursoft.MoongladeV2.Models.HomeViewModels.PostsViewModel
+@{
+    var fullAccess = await DocumentAuthorization.GetAccessLevelAsync(User) == DocumentAccessLevel.Full;
+}
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">@Localizer["Recycle bin"]</h1>
+    <a asp-action="Posts">@Localizer["Back to posts"]</a>
+</div>
+<div class="card">
+    @if (Model.Posts.Count == 0)
+    {
+        <p class="card-body mb-0">@Localizer["The recycle bin is empty."]</p>
+    }
+    @foreach (var post in Model.Posts)
+    {
+        <div class="card-body border-bottom d-flex align-items-center flex-wrap gap-2">
+            <div class="me-auto">
+                <h4>@post.Title</h4>
+                <span class="text-muted">@(post.IsPublic ? Localizer["Published"] : Localizer["Draft"]) · @post.DeletedAt?.ToString("yyyy-MM-dd HH:mm") UTC</span>
+            </div>
+            <form asp-action="Restore" asp-route-id="@post.Id" method="post">
+                <button class="btn btn-primary">@Localizer["Restore"]</button>
+            </form>
+            @if (fullAccess)
+            {
+                <form asp-action="Purge" asp-route-id="@post.Id" method="post" data-confirm="@Localizer["Permanently delete this post, comments and translations?"]" onsubmit="return confirm(this.dataset.confirm)">
+                    <button class="btn btn-outline-danger">@Localizer["Delete permanently"]</button>
+                </form>
+            }
+        </div>
+    }
+</div>

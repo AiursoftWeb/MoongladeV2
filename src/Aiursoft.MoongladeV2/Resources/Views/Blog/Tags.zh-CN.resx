@@ -25,4 +25,10 @@
     <value>个标签</value>
   </data>
 
+  <data name="Filter tags" xml:space="preserve">
+    <value>筛选标签</value>
+  </data>
+  <data name="No matching tags" xml:space="preserve">
+    <value>没有匹配的标签</value>
+  </data>
 </root>

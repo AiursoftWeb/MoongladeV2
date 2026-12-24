@@ -1,0 +1,48 @@
+@model Aiursoft.MoongladeV2.Models.HomeViewModels.PublishingViewModel
+<div class="d-flex align-items-center flex-wrap gap-3 mb-3">
+    <h1 class="h3 mb-0 me-auto">@Localizer["Categories and tags"]</h1>
+    <a asp-action="Export" class="btn btn-outline-primary">@Localizer["Export posts"]</a>
+    <a asp-controller="Home" asp-action="Posts">@Localizer["Back to posts"]</a>
+</div>
+@if (TempData["PublishingError"] is string error)
+{
+    <div class="alert alert-danger p-3">@error</div>
+}
+<div class="row">
+    <section class="col-xl-6">
+        <div class="card card-body">
+            <h2 class="h4">@Localizer["Categories"]</h2>
+            <p class="text-muted">@Localizer["Lower numbers appear first in the navigation."]</p>
+            <form method="post" asp-action="Category" class="input-group mb-4">
+                <input class="form-control" required maxlength="80" name="name" placeholder="@Localizer["Category name"]" />
+                <input class="form-control" style="max-width:5rem" name="sortOrder" type="number" value="0" aria-label="@Localizer["Order"]" />
+                <button class="btn btn-primary">@Localizer["Add"]</button>
+            </form>
+            @foreach (var category in Model.Categories)
+            {
+                <form method="post" asp-action="Category" asp-route-id="@category.Id" class="input-group mb-2">
+                    <input class="form-control" required maxlength="80" name="name" value="@category.Name" aria-label="@Localizer["Category name"]" />
+                    <input class="form-control" style="max-width:5rem" name="sortOrder" type="number" value="@category.SortOrder" aria-label="@Localizer["Order"]" />
+                    <button class="btn btn-light">@Localizer["Save"]</button>
+                    <button class="btn btn-outline-danger" asp-action="DeleteCategory" asp-route-id="@category.Id" data-confirm="@Localizer["Remove this category from all posts?"]" onclick="return confirm(this.dataset.confirm)">@Localizer["Delete"]</button>
+                </form>
+            }
+        </div>
+    </section>
+    <section class="col-xl-6">
+        <div class="card card-body">
+            <h2 class="h4">@Localizer["Tags"]</h2>
+            <p class="text-muted">@Localizer["Rename a tag to an existing name to merge them."]</p>
+            @foreach (var tag in Model.Tags)
+            {
+                <form asp-action="Tag" method="post" class="input-group mb-2">
+                    <input type="hidden" name="tag" value="@tag.Key" />
+                    <span class="input-group-text">@tag.Value</span>
+                    <input class="form-control" name="replacement" value="@tag.Key" maxlength="500" required aria-label="@Localizer["Tag name"]" />
+                    <button class="btn btn-light">@Localizer["Rename"]</button>
+                    <button class="btn btn-outline-danger" name="remove" value="true" data-confirm="@Localizer["Remove this tag from all active posts?"]" onclick="return confirm(this.dataset.confirm)">@Localizer["Delete"]</button>
+                </form>
+            }
+        </div>
+    </section>
+</div>

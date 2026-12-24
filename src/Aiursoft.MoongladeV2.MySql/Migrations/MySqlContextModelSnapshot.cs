@@ -17,10 +17,32 @@ namespace Aiursoft.MoongladeV2.MySql.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
+
+            modelBuilder.Entity("Aiursoft.MoongladeV2.Entities.BlogCategory", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("BlogCategories");
+                });
 
             modelBuilder.Entity("Aiursoft.MoongladeV2.Entities.Comment", b =>
                 {
@@ -49,6 +71,12 @@ namespace Aiursoft.MoongladeV2.MySql.Migrations
 
                     b.Property<Guid?>("ParentCommentId")
                         .HasColumnType("char(36)");
+
+                    b.Property<bool>("PendingReview")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime?>("ReviewedAt")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<string>("UserId")
                         .HasMaxLength(450)
@@ -188,7 +216,7 @@ namespace Aiursoft.MoongladeV2.MySql.Migrations
 
                     b.Property<string>("LocalizedContent")
                         .IsRequired()
-                        .HasMaxLength(65535)
+                        .HasMaxLength(1000000)
                         .HasColumnType("longtext");
 
                     b.Property<string>("LocalizedTitle")
@@ -214,15 +242,29 @@ namespace Aiursoft.MoongladeV2.MySql.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("char(36)");
 
+                    b.Property<string>("AuthorOverride")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<bool>("CommentsDisabled")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<string>("Content")
-                        .HasMaxLength(65535)
+                        .HasMaxLength(1000000)
                         .HasColumnType("longtext");
 
                     b.Property<DateTime>("CreationTime")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<DateTime?>("DeletedAt")
+                        .IsConcurrencyToken()
+                        .HasColumnType("datetime(6)");
+
                     b.Property<byte[]>("Embedding")
                         .HasColumnType("longblob");
+
+                    b.Property<bool>("ExcludeFromFeed")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<string>("HeroImageUrl")
                         .HasMaxLength(500)
@@ -245,6 +287,17 @@ namespace Aiursoft.MoongladeV2.MySql.Migrations
                         .HasMaxLength(320)
                         .HasColumnType("varchar(320)");
 
+                    b.Property<string>("OriginUrl")
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<DateTime?>("PublishedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("Revision")
+                        .IsConcurrencyToken()
+                        .HasColumnType("char(36)");
+
                     b.Property<string>("Slug")
                         .HasMaxLength(200)
                         .HasColumnType("varchar(200)");
@@ -255,6 +308,9 @@ namespace Aiursoft.MoongladeV2.MySql.Migrations
                     b.Property<string>("SourceCulture")
                         .HasMaxLength(10)
                         .HasColumnType("varchar(10)");
+
+                    b.Property<bool>("SourceCultureManual")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<string>("Tags")
                         .HasMaxLength(500)
@@ -283,6 +339,20 @@ namespace Aiursoft.MoongladeV2.MySql.Migrations
                         .IsUnique();
 
                     b.ToTable("MarkdownDocuments");
+                });
+
+            modelBuilder.Entity("Aiursoft.MoongladeV2.Entities.PostLike", b =>
+                {
+                    b.Property<Guid>("DocumentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Reader")
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)");
+
+                    b.HasKey("DocumentId", "Reader");
+
+                    b.ToTable("PostLikes");
                 });
 
             modelBuilder.Entity("Aiursoft.MoongladeV2.Entities.PostSlugAlias", b =>
@@ -424,6 +494,21 @@ namespace Aiursoft.MoongladeV2.MySql.Migrations
                         .HasDatabaseName("UserNameIndex");
 
                     b.ToTable("AspNetUsers", (string)null);
+                });
+
+            modelBuilder.Entity("BlogCategoryMarkdownDocument", b =>
+                {
+                    b.Property<Guid>("CategoriesId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("PostsId")
+                        .HasColumnType("char(36)");
+
+                    b.HasKey("CategoriesId", "PostsId");
+
+                    b.HasIndex("PostsId");
+
+                    b.ToTable("BlogCategoryMarkdownDocument");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -616,6 +701,17 @@ namespace Aiursoft.MoongladeV2.MySql.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Aiursoft.MoongladeV2.Entities.PostLike", b =>
+                {
+                    b.HasOne("Aiursoft.MoongladeV2.Entities.MarkdownDocument", "Document")
+                        .WithMany("Likes")
+                        .HasForeignKey("DocumentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Document");
+                });
+
             modelBuilder.Entity("Aiursoft.MoongladeV2.Entities.PostSlugAlias", b =>
                 {
                     b.HasOne("Aiursoft.MoongladeV2.Entities.MarkdownDocument", "Document")
@@ -625,6 +721,21 @@ namespace Aiursoft.MoongladeV2.MySql.Migrations
                         .IsRequired();
 
                     b.Navigation("Document");
+                });
+
+            modelBuilder.Entity("BlogCategoryMarkdownDocument", b =>
+                {
+                    b.HasOne("Aiursoft.MoongladeV2.Entities.BlogCategory", null)
+                        .WithMany()
+                        .HasForeignKey("CategoriesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.MoongladeV2.Entities.MarkdownDocument", null)
+                        .WithMany()
+                        .HasForeignKey("PostsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -686,6 +797,8 @@ namespace Aiursoft.MoongladeV2.MySql.Migrations
             modelBuilder.Entity("Aiursoft.MoongladeV2.Entities.MarkdownDocument", b =>
                 {
                     b.Navigation("Comments");
+
+                    b.Navigation("Likes");
 
                     b.Navigation("LocalizedDocuments");
 

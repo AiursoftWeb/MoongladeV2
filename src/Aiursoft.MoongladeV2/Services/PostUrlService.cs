@@ -17,7 +17,7 @@ public partial class PostUrlService(TemplateDbContext db) : IScopedDependency
     public static string BuildUrl(MarkdownDocument document) =>
         string.IsNullOrWhiteSpace(document.Slug)
             ? $"/post/{document.Id}"
-            : $"/post/{document.CreationTime:yyyy/MM/dd}/{document.Slug}";
+            : $"/post/{(document.PublishedAt ?? document.CreationTime):yyyy/MM/dd}/{document.Slug}";
 
     public static string? Normalize(string? slug) =>
         string.IsNullOrWhiteSpace(slug) ? null : slug.Trim().ToLowerInvariant();
@@ -34,7 +34,9 @@ public partial class PostUrlService(TemplateDbContext db) : IScopedDependency
         var normalized = Normalize(requestedSlug);
         if (normalized != null && !IsValid(normalized))
             return SlugChangeResult.Invalid;
-        if (normalized == document.Slug)
+        var date = (document.PublishedAt ?? document.CreationTime).Date;
+        var oldDate = document.SlugDate ?? document.CreationTime.Date;
+        if (normalized == document.Slug && (normalized == null || date == oldDate))
             return SlugChangeResult.Success;
 
         var executionStrategy = db.Database.CreateExecutionStrategy();
@@ -44,13 +46,12 @@ public partial class PostUrlService(TemplateDbContext db) : IScopedDependency
                 ? await db.Database.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken)
                 : null;
 
-            var date = document.CreationTime.Date;
             if (normalized != null)
             {
-                var occupiedByCurrent = await db.MarkdownDocuments.AnyAsync(
-                    d => d.Id != document.Id && d.CreationTime.Date == date && d.Slug == normalized,
+                var occupiedByCurrent = await db.MarkdownDocuments.IgnoreQueryFilters().AnyAsync(
+                    d => d.Id != document.Id && (d.PublishedAt ?? d.CreationTime).Date == date && d.Slug == normalized,
                     cancellationToken);
-                var occupiedByAlias = await db.PostSlugAliases.AnyAsync(
+                var occupiedByAlias = await db.PostSlugAliases.IgnoreQueryFilters().AnyAsync(
                     a => a.DocumentId != document.Id && a.PublishedDate == date && a.Slug == normalized && a.ExpiresAt > DateTime.UtcNow,
                     cancellationToken);
                 if (occupiedByCurrent || occupiedByAlias)
@@ -69,13 +70,13 @@ public partial class PostUrlService(TemplateDbContext db) : IScopedDependency
             {
                 var retiredAt = DateTime.UtcNow;
                 var oldAlias = await db.PostSlugAliases.FirstOrDefaultAsync(
-                    a => a.DocumentId == document.Id && a.PublishedDate == date && a.Slug == document.Slug,
+                    a => a.DocumentId == document.Id && a.PublishedDate == oldDate && a.Slug == document.Slug,
                     cancellationToken);
                 if (oldAlias == null)
                 {
                     db.PostSlugAliases.Add(new PostSlugAlias
                     {
-                        Id = Guid.NewGuid(), DocumentId = document.Id, PublishedDate = date,
+                        Id = Guid.NewGuid(), DocumentId = document.Id, PublishedDate = oldDate,
                         Slug = document.Slug, RetiredAt = retiredAt,
                         ExpiresAt = retiredAt.AddDays(AliasLifetimeDays)
                     });

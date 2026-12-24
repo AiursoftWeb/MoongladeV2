@@ -28,8 +28,7 @@ public class CustomPage
     public required string CssContent { get; set; }
 
     /// <summary>
-    /// Retained as first-class data for lossless MoongladePure migration. The
-    /// current V2 public layout has no blog sidebar, so this flag is inert today.
+    /// Hide the public blog profile and sidebar links on this page.
     /// </summary>
     public bool HideSidebar { get; set; } = true;
 

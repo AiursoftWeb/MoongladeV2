@@ -1,0 +1,12 @@
+@using Aiursoft.MoongladeV2.Configuration
+@inject Aiursoft.MoongladeV2.Services.GlobalSettingsService Settings
+@{
+    var defaultTheme = await Settings.GetSettingValueAsync(SettingsMap.BlogTheme);
+}
+@* Apply the site theme before the first paint. Light/dark mode is independent. *@
+<script src="~/scripts/blog-appearance.js" asp-append-version="true" data-default-theme="@defaultTheme"
+        data-header="@await Settings.GetSettingValueAsync(SettingsMap.BlogHeaderColor)"
+        data-link="@await Settings.GetSettingValueAsync(SettingsMap.BlogLinkColor)"
+        data-accent="@await Settings.GetSettingValueAsync(SettingsMap.BlogAccentColor)"></script>
+<link rel="stylesheet" href="~/styles/blog.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/styles/blog-classic.css" asp-append-version="true" />
