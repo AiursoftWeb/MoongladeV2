@@ -213,6 +213,9 @@
   <data name="Roles" xml:space="preserve">
     <value>Vai trò</value>
   </data>
+  <data name="Search" xml:space="preserve">
+    <value>Tìm kiếm</value>
+  </data>
   <data name="Search posts..." xml:space="preserve">
     <value>Tìm kiếm bài viết...</value>
   </data>
@@ -254,6 +257,9 @@
   </data>
   <data name="Untitled Document" xml:space="preserve">
     <value>Tài liệu chưa đặt tên</value>
+  </data>
+  <data name="Untitled Post" xml:space="preserve">
+    <value>Bài đăng chưa có tiêu đề</value>
   </data>
   <data name="User Details" xml:space="preserve">
     <value>Thông tin người dùng</value>

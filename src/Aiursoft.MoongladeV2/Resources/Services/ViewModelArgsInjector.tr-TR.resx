@@ -210,6 +210,9 @@
   <data name="Roles" xml:space="preserve">
     <value>Roller</value>
   </data>
+  <data name="Search" xml:space="preserve">
+    <value>Ara</value>
+  </data>
   <data name="Search posts..." xml:space="preserve">
     <value>Gönderileri ara...</value>
   </data>
@@ -251,6 +254,9 @@
   </data>
   <data name="Untitled Document" xml:space="preserve">
     <value>Başlıksız Belge</value>
+  </data>
+  <data name="Untitled Post" xml:space="preserve">
+    <value>Başlıksız Gönderi</value>
   </data>
   <data name="User Details" xml:space="preserve">
     <value>Kullanıcı Detayları</value>

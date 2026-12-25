@@ -210,6 +210,9 @@
   <data name="Roles" xml:space="preserve">
     <value>Role</value>
   </data>
+  <data name="Search" xml:space="preserve">
+    <value>Szukaj</value>
+  </data>
   <data name="Search posts..." xml:space="preserve">
     <value>Szukaj wpisów...</value>
   </data>
@@ -251,6 +254,9 @@
   </data>
   <data name="Untitled Document" xml:space="preserve">
     <value>Dokument bez tytułu</value>
+  </data>
+  <data name="Untitled Post" xml:space="preserve">
+    <value>Post bez tytułu</value>
   </data>
   <data name="User Details" xml:space="preserve">
     <value>Szczegóły użytkownika</value>

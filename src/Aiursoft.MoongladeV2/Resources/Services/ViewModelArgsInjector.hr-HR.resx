@@ -201,6 +201,9 @@
   <data name="Roles" xml:space="preserve">
     <value>Uloge</value>
   </data>
+  <data name="Search" xml:space="preserve">
+    <value>Pretraga</value>
+  </data>
   <data name="Search posts..." xml:space="preserve">
     <value>Pretraži objave...</value>
   </data>
@@ -239,6 +242,9 @@
   </data>
   <data name="Untitled Document" xml:space="preserve">
     <value>Dokument bez naslova</value>
+  </data>
+  <data name="Untitled Post" xml:space="preserve">
+    <value>Neimenovani post</value>
   </data>
   <data name="User Details" xml:space="preserve">
     <value>Detalji korisnika</value>
