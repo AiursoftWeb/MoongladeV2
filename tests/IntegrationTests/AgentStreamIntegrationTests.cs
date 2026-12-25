@@ -48,6 +48,7 @@ public sealed class AgentStreamIntegrationTests : TestBase
     public async Task StreamEndpoint_PushesToolProgressAndTokenDeltas_ThenCompletesWithVerifiedCitations()
     {
         var postKey = $"BlogSse{Guid.NewGuid():N}";
+        var seededPostId = Guid.NewGuid();
         var step = 0;
         var streamOpened = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
@@ -100,7 +101,7 @@ public sealed class AgentStreamIntegrationTests : TestBase
                 var admin = await db.Users.FirstAsync();
                 db.MarkdownDocuments.Add(new MarkdownDocument
                 {
-                    Id = Guid.NewGuid(),
+                    Id = seededPostId,
                     UserId = admin.Id,
                     Title = $"{postKey} Guide",
                     Slug = $"{postKey.ToLowerInvariant()}-guide",
@@ -178,6 +179,17 @@ public sealed class AgentStreamIntegrationTests : TestBase
         finally
         {
             streamOpened.TrySetResult();
+            if (Server is not null)
+            {
+                using var scope = Server.Services.CreateScope();
+                var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+                var seeded = await db.MarkdownDocuments.FindAsync(seededPostId);
+                if (seeded is not null)
+                {
+                    db.MarkdownDocuments.Remove(seeded);
+                    await db.SaveChangesAsync();
+                }
+            }
             await ResetAgentSettingsAsync();
         }
     }
