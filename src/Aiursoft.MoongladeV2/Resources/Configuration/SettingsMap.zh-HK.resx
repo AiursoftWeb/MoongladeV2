@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -100,7 +99,7 @@
     <value>啟用基於嵌入的搜尋</value>
   </data>
   <data name="Enable the comment system on all blog posts." xml:space="preserve">
-    <value>於所有網誌文章啟用好評系統。</value>
+    <value>於所有網誌文章啟用留言系統。</value>
   </data>
   <data name="ICP Number" xml:space="preserve">
     <value>ICP編號</value>
@@ -130,7 +129,7 @@
     <value>OpenAI 聊天端點</value>
   </data>
   <data name="OpenAI-compatible chat completions endpoint used for post translation. E.g. https://ollama.example.com/v1/chat/completions. Leave empty to disable AI translation." xml:space="preserve">
-    <value>用於事後翻譯的 OpenAI 相容聊天補全端點。例如 https://ollama.example.com/v1/chat/completions。留空以停用 AI 翻譯。</value>
+    <value>用於文章翻譯的 OpenAI 相容聊天補全端點。例如 https://ollama.example.com/v1/chat/completions。留空以停用 AI 翻譯。</value>
   </data>
   <data name="Optional administrator guidance for the Blog Assistant. It can refine style or scope, but cannot override grounded-answer, citation, or safety rules." xml:space="preserve">
     <value>Blog Assistant 的選填管理員指引。可調整風格或範圍，但不可覆蓋基於事實的回答、引用或安全規則。</value>
@@ -154,7 +153,7 @@
     <value>適用於中國內地用戶的ICP備案號碼。留空則隱藏。</value>
   </data>
   <data name="The OpenAI-compatible chat completions endpoint used only by the Blog Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
-    <value>僅供 Blog Assistant 使用嘅 OpenAI 相容 chat completions endpoint。必須係包含 /v1/chat/completions 嘅完整 URL。</value>
+    <value>僅供網誌助理使用的 OpenAI 相容對話補全端點。必須為包含 /v1/chat/completions 的完整 URL。</value>
   </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>公司或項目的網址。例如 https://www.aiursoft.com</value>

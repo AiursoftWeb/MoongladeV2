@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -52,7 +51,7 @@
     <value>Embedding エンドポイント用の Bearer トークン。空の場合は OpenAI API トークンにフォールバックします。</value>
   </data>
   <data name="Bearer token for the OpenAI Chat Endpoint, e.g. sk-abc123. Leave empty if the endpoint does not require authentication." xml:space="preserve">
-    <value>OpenAIチャットエンドポイント用のベアートークン（例: sk-abc123）。エンドポイントが認証を必要としない場合は空のままにしてください。</value>
+    <value>OpenAIチャットエンドポイント用のベアラートークン（例: sk-abc123）。エンドポイントが認証を必要としない場合は空のままにしてください。</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>ブランドホームURL</value>
@@ -130,7 +129,7 @@
     <value>OpenAI チャットエンドポイント</value>
   </data>
   <data name="OpenAI-compatible chat completions endpoint used for post translation. E.g. https://ollama.example.com/v1/chat/completions. Leave empty to disable AI translation." xml:space="preserve">
-    <value>投稿後の翻訳に使用されるOpenAI互換のチャット完了エンドポイント。例: https://ollama.example.com/v1/chat/completions。AI翻訳を無効にするには空のままにしてください。</value>
+    <value>投稿の翻訳に使用される OpenAI 互換のチャット補完エンドポイント。例：https://ollama.example.com/v1/chat/completions。空のままにすると AI 翻訳が無効になります。</value>
   </data>
   <data name="Optional administrator guidance for the Blog Assistant. It can refine style or scope, but cannot override grounded-answer, citation, or safety rules." xml:space="preserve">
     <value>ブログアシスタント向けの任意の管理者ガイドラインです。スタイルや範囲の調整は可能ですが、根拠に基づく回答、引用、安全性に関するルールを上書きすることはできません。</value>

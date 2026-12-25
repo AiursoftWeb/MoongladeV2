@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -22,7 +21,7 @@
     <value>你已建立的所有文件清單。</value>
   </data>
   <data name="A list of all posts you have created." xml:space="preserve">
-    <value>列出你建立嘅所有文章。</value>
+    <value>列出您建立的所有文章。</value>
   </data>
   <data name="Actions" xml:space="preserve">
     <value>操作</value>
@@ -31,7 +30,7 @@
     <value>所有我的文件</value>
   </data>
   <data name="All My Posts" xml:space="preserve">
-    <value>我所有嘅文章</value>
+    <value>我所有的文章</value>
   </data>
   <data name="Clear" xml:space="preserve">
     <value>清除</value>

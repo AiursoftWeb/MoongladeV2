@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -28,82 +27,7 @@
     <value>返回文章</value>
   </data>
   <data name="By" xml:space="preserve">
-    <value>作者
-```
-
-or maybe &quot;作者&quot;. Let&apos;s see: In Chinese (Taiwan), &quot;作者&quot; and &quot;作者&quot; both exist. Which one is more appropriate? &quot;作者&quot; is used for &quot;author of a literary work&quot; (writing). &quot;作者&quot; also used. In blog context, I&apos;d say &quot;作者&quot;. But also &quot;作者&quot; could be fine.
-
-But maybe they want &quot;作者&quot;. Let&apos;s check usage: In Mandarin, &quot;作者&quot; means the person who wrote something, like the author. &quot;作者&quot; also means same. In standard Chinese, &quot;作者&quot; is more common, but &quot;作者&quot; also used. In Mainland China, &quot;作者&quot; is used; &quot;作者&quot; is a variant. In Taiwan, &quot;作者&quot; might be used. Let&apos;s check typical translation of &quot;By&quot; in blog context: Many translation guides show &quot;By&quot; -&gt; &quot;作者&quot;. For example, WordPress translation: &quot;By&quot; becomes &quot;作者&quot;. The WordPress translation for zh-CN is &quot;作者&quot;. In zh-TW, I think &quot;作者&quot; is also used. However, the term &quot;作者&quot; (zuò zhě) is more commonly used for &quot;author, writer&quot;. So translation &quot;作者&quot; is appropriate.
-
-Thus output:
-
-```
-作者
-```
-
-But we need to be careful: The translation is for the word &quot;By&quot;. The translation is likely &quot;作者&quot;. But sometimes in Chinese &quot;By&quot; can be translated as &quot;由&quot;. But given context, &quot;作者&quot; seems correct.
-
-Now the instruction: &quot;Please output the translated content and nothing else. Only output the translated content and wrap it in three backticks (```), like this: ``` Translated word here...``` So we output a code block with the translation inside triple backticks.
-
-Thus final answer:
-
-```
-作者
-```
-
-But check if &quot;作者&quot; or &quot;作者&quot; is more appropriate. Let&apos;s examine typical Chinese translation of &quot;By&quot; for blog meta label: Many Chinese blog themes (like WordPress Twenty Fifteen translation) use &quot;作者&quot;. For example, WordPress translation for &quot;By&quot; is &quot;作者&quot;. Let&apos;s verify: In WordPress for zh_TW (Traditional Chinese in Taiwan), the translation for &quot;By&quot; is &quot;作者&quot;. Indeed, many translations use &quot;作者&quot;. For instance, in WordPress translation: 
-- &quot;By&quot; (author) is &quot;作者&quot;. 
-But also WordPress translation uses &quot;作者&quot; for &quot;By&quot;. Let&apos;s check WordPress translation (maybe known): &quot;作者&quot; is used for &quot;author of the post&quot;. Actually, I&apos;m not entirely sure. Let&apos;s search memory: In WordPress for zh_TW, the translation for &quot;By&quot; is &quot;作者&quot;. Eg. in WordPress admin: &quot;By&quot; (post author) is &quot;作者&quot;. However, &quot;作者&quot; is also possible. Let&apos;s verify from known translation files: WordPress translation (zh_TW) uses &quot;作者&quot;. Actually, I recall that WordPress translation for &quot;By&quot; is &quot;作者&quot;. For example, in WordPress translation strings: $l10n[&apos;by&apos;] = &quot;作者&quot;; I&apos;m not sure. Let&apos;s search mental memory: WordPress translation for &quot;By&quot; (post author) is &quot;作者&quot;. But also &quot;由&quot;. However, I&apos;m leaning &quot;作者&quot;. Let&apos;s check typical Chinese blog: In Chinese blog &quot;作者&quot; is used as &quot;author&quot;. Eg. &quot;文章作者&quot; means author of article. Many Chinese blog posts show &quot;作者: XXX&quot;. So &quot;作者&quot; is correct. So output &quot;作者&quot;. However, &quot;作者&quot; is the reading &quot;zuò zhě&quot;. In Chinese, &quot;作者&quot; is used more often for &quot;author&quot;. Eg. &quot;作者: 张三&quot;. So that is probably correct.
-
-Thus answer: ```作者```.
-
-Wait, we must output only the translated content and wrap it in three backticks. The format: 
-```
-作者
-``` 
-But the instruction: &quot;Only output the translated content and wrap it in three backticks (```), like this: ``` Translated word here...```&quot;. The example shows:
-
-```
- Translated word here...
-```
-
-But they show a space before &quot;Translated word here...&quot; inside triple backticks. That may be ambiguous: Should there be a space after triple backticks? The example: 
-``` 
-Translated word here...
-``` 
-Actually they wrote:
-```
-Translated word here...
-``` 
-with the translation preceded by a space? The example shows:
-
-```
-Translated word here...
-```
-
-The instruction: &quot;Only output the translated content and wrap it in three backticks (```), like this:
-```
-Translated word here...
-```&quot;
-
-Thus they want triple backticks with the translation content inside. No extra line before or after. So we output exactly:
-
-```
-作者
-```
-
-Note: No extra whitespace. Or maybe they want exactly the translation inside, no extra newline after? The typical format is triple backticks, newline with content, newline then triple backticks. So output should be:
-
-```
-作者
-```
-
-No extra text.
-
-Thus final answer: ```作者``` but inside triple backticks:
-
-```
-作者</value>
+    <value>作者</value>
   </data>
   <data name="Cancel reply" xml:space="preserve">
     <value>取消回覆</value>

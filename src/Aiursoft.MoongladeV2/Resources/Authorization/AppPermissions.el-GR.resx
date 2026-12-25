@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -28,7 +27,7 @@
     <value>Επιτρέπει την ανάθεση ή την κατάργηση ρόλων για οποιονδήποτε χρήστη.</value>
   </data>
   <data name="Allows creating, editing, and deleting any draft post. Cannot publish, unpublish, edit, or delete published posts." xml:space="preserve">
-    <value>Επιτρέπει τη δημιουργία και επεξεργασία προσχεδίων αναρτήσεων. Δεν μπορεί να δημοσιεύσει.</value>
+    <value>Επιτρέπει τη δημιουργία, επεξεργασία και διαγραφή οποιουδήποτε προσχεδίου ανάρτησης. Δεν επιτρέπεται η δημοσίευση, αναίρεση δημοσίευσης, επεξεργασία ή διαγραφή δημοσιευμένων αναρτήσεων.</value>
   </data>
   <data name="Allows creating, editing, and publishing blog posts." xml:space="preserve">
     <value>Επιτρέπει τη δημιουργία, την επεξεργασία και τη δημοσίευση αναρτήσεων στο ιστολόγιο.</value>
@@ -88,7 +87,7 @@
     <value>Ανάθεση Ρόλων σε Χρήστες</value>
   </data>
   <data name="Create, Edit, and Delete Any Draft" xml:space="preserve">
-    <value>Δημιουργία ή Επεξεργασία Σχεδίων</value>
+    <value>Δημιουργία, Επεξεργασία και Διαγραφή Οποιουδήποτε Προσχεδίου</value>
   </data>
   <data name="Create, Edit, and Publish Any Post" xml:space="preserve">
     <value>Δημιουργία, Επεξεργασία και Δημοσίευση Οποιασδήποτε Ανάρτησης</value>
@@ -139,7 +138,7 @@
     <value>Ανάγνωση Όλων των Εγγράφων</value>
   </data>
   <data name="Read Permissions" xml:space="preserve">
-    <value>Ανάγνωση Επιτροπών</value>
+    <value>Ανάγνωση Δικαιωμάτων</value>
   </data>
   <data name="Read Roles" xml:space="preserve">
     <value>Ανάγνωση Ρόλων</value>
@@ -154,7 +153,7 @@
     <value>Προβολή Εργασιών Παρασκηνίου</value>
   </data>
   <data name="View System Context" xml:space="preserve">
-    <value>Προβολή Συστημικού Περιεχομένου</value>
+    <value>Προβολή Πλαισίου Συστήματος</value>
   </data>
 
 </root>

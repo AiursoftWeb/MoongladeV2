@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -28,7 +27,7 @@
     <value>任意のユーザーに対してロールの割り当てまたは削除を許可します。</value>
   </data>
   <data name="Allows creating, editing, and deleting any draft post. Cannot publish, unpublish, edit, or delete published posts." xml:space="preserve">
-    <value>下書き投稿の作成と編集を許可します。公開はできません。</value>
+    <value>任意の下書き投稿の作成、編集、削除を許可します。公開済み投稿の公開・非公開・編集・削除はできません。</value>
   </data>
   <data name="Allows creating, editing, and publishing blog posts." xml:space="preserve">
     <value>ブログ投稿の作成、編集、公開を許可します。</value>
@@ -88,7 +87,7 @@
     <value>ユーザーへのロール割り当て</value>
   </data>
   <data name="Create, Edit, and Delete Any Draft" xml:space="preserve">
-    <value>下書きの作成または編集</value>
+    <value>任意の下書きの作成・編集・削除</value>
   </data>
   <data name="Create, Edit, and Publish Any Post" xml:space="preserve">
     <value>すべての投稿の作成、編集、公開</value>

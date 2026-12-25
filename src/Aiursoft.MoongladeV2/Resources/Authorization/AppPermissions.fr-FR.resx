@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -25,34 +24,34 @@
     <value>Ajouter de nouveaux utilisateurs</value>
   </data>
   <data name="Allows assigning or removing roles for any user." xml:space="preserve">
-    <value>Permet d&apos;attribuer ou de retirer des rôles à tout utilisateur.</value>
+    <value>Permet d'attribuer ou de retirer des rôles à tout utilisateur.</value>
   </data>
   <data name="Allows creating, editing, and deleting any draft post. Cannot publish, unpublish, edit, or delete published posts." xml:space="preserve">
-    <value>Permet de créer et de modifier des brouillons de publications. Ne peut pas publier.</value>
+    <value>Permet de créer, modifier et supprimer tout brouillon d'article. Impossible de publier, dépublier, modifier ou supprimer les articles publiés.</value>
   </data>
   <data name="Allows creating, editing, and publishing blog posts." xml:space="preserve">
     <value>Permet de créer, modifier et publier des articles de blog.</value>
   </data>
   <data name="Allows creating, editing, publishing, and deleting any post. Full content management." xml:space="preserve">
-    <value>Permet de créer, modifier, publier et supprimer n&apos;importe quel article. Gestion complète du contenu.</value>
+    <value>Permet de créer, modifier, publier et supprimer n'importe quel article. Gestion complète du contenu.</value>
   </data>
   <data name="Allows creating, editing, publishing, and deleting custom pages." xml:space="preserve">
     <value>Permet de créer, de modifier, de publier et de supprimer des pages personnalisées.</value>
   </data>
   <data name="Allows deletion of any document, regardless of ownership." xml:space="preserve">
-    <value>Permet la suppression de n&apos;importe quel document, indépendamment de son propriétaire.</value>
+    <value>Permet la suppression de n'importe quel document, indépendamment de son propriétaire.</value>
   </data>
   <data name="Allows editing of any document, regardless of ownership." xml:space="preserve">
-    <value>Permet de modifier n&apos;importe quel document, indépendamment de son propriétaire.</value>
+    <value>Permet de modifier n'importe quel document, indépendamment de son propriétaire.</value>
   </data>
   <data name="Allows managing shares for any document, regardless of ownership. Includes toggling public access." xml:space="preserve">
-    <value>Permet de gérer les partages pour n&apos;importe quel document, indépendamment de la propriété. Inclut l&apos;activation/désactivation de l&apos;accès public.</value>
+    <value>Permet de gérer les partages pour n'importe quel document, indépendamment de la propriété. Inclut l'activation/désactivation de l'accès public.</value>
   </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Permet de modifier les noms des rôles et leurs permissions attribuées.</value>
   </data>
   <data name="Allows modification of user details like email and roles, and can also reset user passwords." xml:space="preserve">
-    <value>Permet de modifier les détails de l&apos;utilisateur tels que l&apos;e-mail et les rôles, et peut également réinitialiser les mots de passe des utilisateurs.</value>
+    <value>Permet de modifier les détails de l'utilisateur tels que l'e-mail et les rôles, et peut également réinitialiser les mots de passe des utilisateurs.</value>
   </data>
   <data name="Allows the permanent deletion of roles." xml:space="preserve">
     <value>Permet la suppression définitive des rôles.</value>
@@ -64,7 +63,7 @@
     <value>Permet de visualiser tous les documents du système, indépendamment de leur propriétaire.</value>
   </data>
   <data name="Allows viewing and modifying global application settings." xml:space="preserve">
-    <value>Permet de visualiser et de modifier les paramètres globaux de l&apos;application.</value>
+    <value>Permet de visualiser et de modifier les paramètres globaux de l'application.</value>
   </data>
   <data name="Allows viewing system-level information and settings." xml:space="preserve">
     <value>Permet de visualiser les informations et paramètres au niveau du système.</value>
@@ -88,13 +87,13 @@
     <value>Attribuer des rôles aux utilisateurs</value>
   </data>
   <data name="Create, Edit, and Delete Any Draft" xml:space="preserve">
-    <value>Créer ou modifier des brouillons</value>
+    <value>Créer, modifier et supprimer tout brouillon</value>
   </data>
   <data name="Create, Edit, and Publish Any Post" xml:space="preserve">
-    <value>Créer, modifier et publier n&apos;importe quel article</value>
+    <value>Créer, modifier et publier n'importe quel article</value>
   </data>
   <data name="Delete Any Document" xml:space="preserve">
-    <value>Supprimer n&apos;importe quel document</value>
+    <value>Supprimer n'importe quel document</value>
   </data>
   <data name="Delete Roles" xml:space="preserve">
     <value>Supprimer les rôles</value>
@@ -103,7 +102,7 @@
     <value>Supprimer des utilisateurs</value>
   </data>
   <data name="Edit Any Document" xml:space="preserve">
-    <value>Modifier n&apos;importe quel document</value>
+    <value>Modifier n'importe quel document</value>
   </data>
   <data name="Edit Role Information" xml:space="preserve">
     <value>Modifier les informations de rôle</value>
@@ -112,16 +111,16 @@
     <value>Modifier les informations utilisateur</value>
   </data>
   <data name="Grants permission to create new roles." xml:space="preserve">
-    <value>Accorde l&apos;autorisation de créer de nouveaux rôles.</value>
+    <value>Accorde l'autorisation de créer de nouveaux rôles.</value>
   </data>
   <data name="Grants permission to create new user accounts." xml:space="preserve">
-    <value>Accorde l&apos;autorisation de créer de nouveaux comptes utilisateur.</value>
+    <value>Accorde l'autorisation de créer de nouveaux comptes utilisateur.</value>
   </data>
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
-    <value>Accorde l&apos;autorisation de redémarrer l&apos;instance de l&apos;application. Peut entraîner des interruptions de disponibilité, mais tous les paramètres et le cache seront rechargés.</value>
+    <value>Accorde l'autorisation de redémarrer l'instance de l'application. Peut entraîner des interruptions de disponibilité, mais tous les paramètres et le cache seront rechargés.</value>
   </data>
   <data name="Manage Any Share" xml:space="preserve">
-    <value>Gérer n&apos;importe quel partage</value>
+    <value>Gérer n'importe quel partage</value>
   </data>
   <data name="Manage Comments" xml:space="preserve">
     <value>Gérer les commentaires</value>

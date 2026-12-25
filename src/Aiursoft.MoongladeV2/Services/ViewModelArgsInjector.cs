@@ -127,13 +127,32 @@ public class ViewModelArgsInjector(
         _ = localizer["Document Assistant"];
     }
 
+    private string LocalizePageTitle(string? pageTitle)
+    {
+        var title = pageTitle ?? "View";
+        const string editorSuffix = " - Post Editor";
+        if (title.EndsWith(editorSuffix, StringComparison.Ordinal))
+        {
+            var prefix = title[..^editorSuffix.Length];
+            var localizedPrefix = prefix == "Untitled Post" ? localizer["Untitled Post"].Value : prefix;
+            return $"{localizedPrefix} - {localizer["Post Editor"].Value}";
+        }
+        const string searchPrefix = "Search: ";
+        if (title.StartsWith(searchPrefix, StringComparison.Ordinal))
+        {
+            var query = title[searchPrefix.Length..];
+            return $"{localizer["Search"].Value}: {query}";
+        }
+#pragma warning disable DL0001
+        return localizer[title];
+#pragma warning restore DL0001
+    }
+
     public void InjectSimple(
         HttpContext context,
         UiStackLayoutViewModel toInject)
     {
-#pragma warning disable DL0001
-        toInject.PageTitle = localizer[toInject.PageTitle ?? "View"];
-#pragma warning restore DL0001
+        toInject.PageTitle = LocalizePageTitle(toInject.PageTitle);
         toInject.AppName = globalSettingsService.GetSettingValueAsync(SettingsMap.ProjectName).GetAwaiter().GetResult();
         toInject.Theme = UiTheme.Light;
         toInject.SidebarTheme = UiSidebarTheme.Default;
@@ -149,9 +168,7 @@ public class ViewModelArgsInjector(
         var projectName = globalSettingsService.GetSettingValueAsync(SettingsMap.ProjectName).GetAwaiter().GetResult();
         var brandName = globalSettingsService.GetSettingValueAsync(SettingsMap.BrandName).GetAwaiter().GetResult();
         var brandHomeUrl = globalSettingsService.GetSettingValueAsync(SettingsMap.BrandHomeUrl).GetAwaiter().GetResult();
-#pragma warning disable DL0001
-        toInject.PageTitle = localizer[toInject.PageTitle ?? "View"];
-#pragma warning restore DL0001
+        toInject.PageTitle = LocalizePageTitle(toInject.PageTitle);
         toInject.AppName = projectName;
         toInject.Theme = preferDarkTheme ? UiTheme.Dark : UiTheme.Light;
         toInject.SidebarTheme = preferDarkTheme ? UiSidebarTheme.Dark : UiSidebarTheme.Default;

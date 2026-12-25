@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -55,10 +54,10 @@
     <value>تطوير وتشغيل يدوي</value>
   </data>
   <data name="Execute `dotnet run` to run the app." xml:space="preserve">
-    <value>실행 `dotnet run` لتشغيل التطبيق.</value>
+    <value>نفّذ `dotnet run` لتشغيل التطبيق.</value>
   </data>
   <data name="Execute `npm install` at `wwwroot` folder." xml:space="preserve">
-    <value>실행 `npm install` 명령어를 `wwwroot` 폴더에서 실행하세요.</value>
+    <value>نفّذ `npm install` في مجلد `wwwroot`.</value>
   </data>
   <data name="First, install Docker. Then run the following commands in a Linux shell:" xml:space="preserve">
     <value>أولاً، قم بتثبيت Docker. ثم قم بتشغيل الأوامر التالية في غلاف لينكس:</value>
@@ -135,7 +134,7 @@
   <data name="Visit http://localhost:5000." xml:space="preserve">
     <value>قم بزيارة http://localhost:5000.</value>
   </data>
-  <data name="We&apos;re interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
+  <data name="We're interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
     <value>نحن مهتمون بآرائكم! يمكنك إرسال اقتراح أو طلب ميزة من خلال نظام تتبع المشكلات.</value>
   </data>
 

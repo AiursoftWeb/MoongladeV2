@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -100,7 +99,7 @@
     <value>เปิดใช้งานการค้นหาแบบใช้การฝังตัว</value>
   </data>
   <data name="Enable the comment system on all blog posts." xml:space="preserve">
-    <value>เปิดใช้งานระบบแสดงความคิดเห็น在所有บล็อกโพสต์</value>
+    <value>เปิดใช้งานระบบแสดงความคิดเห็นในทุกบทความบล็อก</value>
   </data>
   <data name="ICP Number" xml:space="preserve">
     <value>เลขที่ ICP</value>
@@ -130,7 +129,7 @@
     <value>จุดปลายทางการสนทนาของ OpenAI</value>
   </data>
   <data name="OpenAI-compatible chat completions endpoint used for post translation. E.g. https://ollama.example.com/v1/chat/completions. Leave empty to disable AI translation." xml:space="preserve">
-    <value>จุดจบของการส่งข้อความแชทที่เข้ากันได้กับ OpenAI ใช้สำหรับการแปลหลังการโพสต์ ตัวอย่างเช่น https://ollama.example.com/v1/chat/completions ปล่อยว่างไว้เพื่อปิดใช้งานการแปลด้วย AI</value>
+    <value>Endpoint สำหรับ Chat Completions ที่เข้ากันได้กับ OpenAI สำหรับใช้แปลโพสต์ เช่น https://ollama.example.com/v1/chat/completions เว้นว่างไว้เพื่อปิดใช้งานการแปลด้วย AI</value>
   </data>
   <data name="Optional administrator guidance for the Blog Assistant. It can refine style or scope, but cannot override grounded-answer, citation, or safety rules." xml:space="preserve">
     <value>คำแนะนำสำหรับผู้ดูแลระบบของ Blog Assistant (ไม่บังคับ) สามารถปรับแต่งรูปแบบหรือขอบเขตได้ แต่ไม่สามารถยกเลิกกฎการตอบแบบมีหลักฐาน การอ้างอิง หรือความปลอดภัยได้</value>

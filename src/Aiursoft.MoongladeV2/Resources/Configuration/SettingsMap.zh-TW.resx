@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -61,7 +60,7 @@
     <value>品牌名稱</value>
   </data>
   <data name="Comma-separated BCP-47 language codes to translate blog posts into, e.g. en-US,ja-JP,ko-KR,fr-FR. Leave empty to disable AI translation." xml:space="preserve">
-    <value>以逗號分隔的 BCP-47 語言代碼，用於將部落格文章翻譯成目標語言，例如 en-US、ja-JP、ko-KR、fr-FR。留空即可停用 AI 翻譯功能。</value>
+    <value>以逗號分隔的 BCP-47 語言代碼，用於將部落格文章翻譯成對應語言，例如 en-US,ja-JP,ko-KR,fr-FR。留空即可停用 AI 翻譯。</value>
   </data>
   <data name="Company Address" xml:space="preserve">
     <value>公司地址</value>
@@ -130,7 +129,7 @@
     <value>OpenAI 聊天端點</value>
   </data>
   <data name="OpenAI-compatible chat completions endpoint used for post translation. E.g. https://ollama.example.com/v1/chat/completions. Leave empty to disable AI translation." xml:space="preserve">
-    <value>用於翻譯後處理的 OpenAI 相容聊天完成端點。例如 https://ollama.example.com/v1/chat/completions。留空即可停用 AI 翻譯。</value>
+    <value>用於文章翻譯的 OpenAI 相容聊天補全端點。例如 https://ollama.example.com/v1/chat/completions。留空即可停用 AI 翻譯。</value>
   </data>
   <data name="Optional administrator guidance for the Blog Assistant. It can refine style or scope, but cannot override grounded-answer, citation, or safety rules." xml:space="preserve">
     <value>選用的管理員指引，適用於部落格助理。它可調整風格或範圍，但無法覆寫基於事實的回答、引用或安全性規則。</value>
