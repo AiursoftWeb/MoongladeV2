@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -52,7 +51,7 @@
     <value>無符合您搜尋查詢的文章。</value>
   </data>
   <data name="No posts found. Write your first post!" xml:space="preserve">
-    <value>未找到任何文章。撰寫你的第一篇帖子吧！</value>
+    <value>未找到任何文章。撰寫你的第一篇文章吧！</value>
   </data>
   <data name="Owner" xml:space="preserve">
     <value>擁有者</value>

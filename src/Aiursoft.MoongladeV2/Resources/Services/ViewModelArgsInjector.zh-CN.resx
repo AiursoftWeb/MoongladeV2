@@ -1,24 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
-    <resheader name="resmimetype">
-        <value>text/microsoft-resx</value>
-    </resheader>
-    <resheader name="version">
-        <value>1.3</value>
-    </resheader>
-    <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-    <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-      <data name="Abstract Localization" xml:space="preserve">
+        </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Abstract Localization" xml:space="preserve">
     <value>抽象本地化</value>
   </data>
   <data name="Access Denied" xml:space="preserve">
@@ -196,13 +195,13 @@
     <value>帖子编辑器</value>
   </data>
   <data name="Posts" xml:space="preserve">
-    <value>帖子</value>
+    <value>文章</value>
   </data>
   <data name="Profile" xml:space="preserve">
     <value>个人资料</value>
   </data>
   <data name="Profile Settings" xml:space="preserve">
-    <value>资料设置</value>
+    <value>个人资料设置</value>
   </data>
   <data name="Register" xml:space="preserve">
     <value>注册</value>
@@ -214,7 +213,7 @@
     <value>角色</value>
   </data>
   <data name="Search posts..." xml:space="preserve">
-    <value>搜索帖子...</value>
+    <value>搜索文章...</value>
   </data>
   <data name="Self Host" xml:space="preserve">
     <value>自托管</value>
@@ -265,7 +264,12 @@
     <value>用户</value>
   </data>
   <data name="Write Post" xml:space="preserve">
-    <value>撰写帖子</value>
+    <value>撰写文章</value>
   </data>
-
+  <data name="Untitled Post" xml:space="preserve">
+    <value>未命名文章</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>搜索</value>
+  </data>
 </root>

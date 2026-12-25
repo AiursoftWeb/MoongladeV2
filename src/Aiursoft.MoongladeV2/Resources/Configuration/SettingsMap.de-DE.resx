@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -37,7 +36,7 @@
     <value>Anonyme Kommentare erlauben</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>Benutzer können Nickname anpassen erlauben</value>
+    <value>Benutzern das Anpassen des Spitznamens erlauben</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Benutzern erlauben, ihren Spitznamen auf der Seite zur Profilverwaltung anzupassen.</value>
@@ -46,7 +45,7 @@
     <value>Besucher können ohne Anmeldung kommentieren. Besucher müssen einen Namen angeben und die Verifizierungsherausforderung bestehen.</value>
   </data>
   <data name="Allow visitors who are not signed in to use the Blog Assistant with stricter rate limits (up to 4 questions per 15 minutes per IP and a site-wide anonymous budget)." xml:space="preserve">
-    <value>Erlaubt Besuchern, die nicht angemeldet sind, den Blog-Assistenten mit strengeren Ratenbeschränkungen zu verwenden (maximal 4 Fragen pro 15 Minuten pro IP-Adresse und ein sitzendweites anonymes Kontingent).</value>
+    <value>Ermöglicht nicht angemeldeten Besuchern die Nutzung des Blog-Assistenten mit strengeren Ratenlimits (bis zu 4 Fragen pro 15 Minuten pro IP und ein websiteweites anonymes Kontingent).</value>
   </data>
   <data name="Bearer token for the Embedding Endpoint. Falls back to OpenAI API Token when empty." xml:space="preserve">
     <value>Bearer-Token für den Embedding-Endpunkt. Bei leerem Wert wird der OpenAI-API-Token verwendet.</value>
@@ -70,7 +69,7 @@
     <value>Unternehmens-E-Mail</value>
   </data>
   <data name="Company Phone" xml:space="preserve">
-    <value>Firmennummer</value>
+    <value>Firmentelefon</value>
   </data>
   <data name="Company Postcode" xml:space="preserve">
     <value>Firmen-Postleitzahl</value>
@@ -130,7 +129,7 @@
     <value>OpenAI-Chat-Endpunkt</value>
   </data>
   <data name="OpenAI-compatible chat completions endpoint used for post translation. E.g. https://ollama.example.com/v1/chat/completions. Leave empty to disable AI translation." xml:space="preserve">
-    <value>Endpunkt für OpenAI-kompatible Chat-Vervollständigungen, der für die Nachbearbeitung der Übersetzung verwendet wird. Z. B. https://ollama.example.com/v1/chat/completions. Leer lassen, um die KI-Übersetzung zu deaktivieren.</value>
+    <value>OpenAI-kompatibler Chat-Completions-Endpunkt, der für die Übersetzung von Beiträgen verwendet wird. Z. B. https://ollama.example.com/v1/chat/completions. Leer lassen, um KI-Übersetzung zu deaktivieren.</value>
   </data>
   <data name="Optional administrator guidance for the Blog Assistant. It can refine style or scope, but cannot override grounded-answer, citation, or safety rules." xml:space="preserve">
     <value>Optionale Administratoranweisungen für den Blog-Assistenten. Sie können den Stil oder den Umfang verfeinern, aber keine Regeln für fundierte Antworten, Zitate oder Sicherheit überschreiben.</value>
@@ -193,7 +192,7 @@
     <value>Entwürfe übersetzen</value>
   </data>
   <data name="Translate draft titles, content, and summaries before publication." xml:space="preserve">
-    <value>Übersetze Entwürftitel, -inhalte und -zusammenfassungen vor der Veröffentlichung.</value>
+    <value>Entwurfstitel, -inhalte und -zusammenfassungen vor der Veröffentlichung übersetzen.</value>
   </data>
   <data name="Whether to show the contract header (Logo, address, etc.) in the contract view." xml:space="preserve">
     <value>Ob der Vertragskopf (Logo, Adresse usw.) in der Vertragsansicht angezeigt werden soll.</value>

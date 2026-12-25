@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -28,7 +27,7 @@
     <value>訪客助手使用量暫時已達上限。請於 {0} 分鐘後再試，或登入以立即繼續。</value>
   </data>
   <data name="Please enter a question of at most 2000 characters." xml:space="preserve">
-    <value>請輸入不超過 2000 個字元嘅問題。</value>
+    <value>請輸入不超過 2000 個字元的問題。</value>
   </data>
   <data name="The assistant could not complete this turn. Please try again or start a new conversation." xml:space="preserve">
     <value>助手無法完成此回合。請重試或開始新對話。</value>

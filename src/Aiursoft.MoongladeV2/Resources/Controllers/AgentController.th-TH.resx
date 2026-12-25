@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -43,7 +42,7 @@
     <value>ผู้ช่วยยังไม่ได้ตั้งค่า</value>
   </data>
   <data name="The assistant reached its step limit before completing this answer. Send a follow-up message to continue from the current conversation." xml:space="preserve">
-    <value>ผู้ช่วย达到了ขีดจำกัดจำนวนขั้นตอนก่อนจะตอบคำถามนี้เสร็จสมบูรณ์ ส่งข้อความติดตามเพื่อสนทนาต่อจากบทสนทนาปัจจุบัน</value>
+    <value>ผู้ช่วยถึงขีดจำกัดจำนวนขั้นตอนก่อนจะตอบคำถามนี้เสร็จสมบูรณ์ ส่งข้อความติดตามเพื่อสนทนาต่อจากบทสนทนาปัจจุบัน</value>
   </data>
   <data name="The request could not be started. Wait a moment or start a new conversation." xml:space="preserve">
     <value>ไม่สามารถเริ่มคำขอได้ กรุณารอสักครู่หรือเริ่มการสนทนาใหม่</value>

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -55,7 +54,7 @@
     <value>개발 및 수동 실행</value>
   </data>
   <data name="Execute `dotnet run` to run the app." xml:space="preserve">
-    <value>dotnet run`을 실행하여 앱을 실행하세요.</value>
+    <value>`dotnet run`을 실행하여 앱을 실행하세요.</value>
   </data>
   <data name="Execute `npm install` at `wwwroot` folder." xml:space="preserve">
     <value>wwwroot 폴더에서 `npm install`을 실행하세요.</value>
@@ -79,7 +78,7 @@
     <value>MoongladeV2는 마크다운을 깔끔하고 정제된 HTML로 변환하는 간단한 도구입니다. 이 도구를 서버에 배포하고 문서를 즉시 관리하기 시작하세요.</value>
   </data>
   <data name="Open the `.sln` file." xml:space="preserve">
-    <value>.sln` 파일을 열어주세요.</value>
+    <value>`.sln` 파일을 열어주세요.</value>
   </data>
   <data name="Or with a custom port:" xml:space="preserve">
     <value>또는 사용자 지정 포트로:</value>
@@ -135,7 +134,7 @@
   <data name="Visit http://localhost:5000." xml:space="preserve">
     <value>http://localhost:5000으로 방문하세요.</value>
   </data>
-  <data name="We&apos;re interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
+  <data name="We're interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
     <value>귀하의 피드백에 관심이 있습니다! 제안이나 기능 요청은 이슈 트래커를 통해 제출할 수 있습니다.</value>
   </data>
 

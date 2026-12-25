@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,7 +18,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="Add New Roles" xml:space="preserve">
-    <value>नए भूमिकाएँ जोड़ें</value>
+    <value>नई भूमिकाएँ जोड़ें</value>
   </data>
   <data name="Add New Users" xml:space="preserve">
     <value>नए उपयोगकर्ता जोड़ें</value>
@@ -28,7 +27,7 @@
     <value>किसी भी उपयोगकर्ता को भूमिकाएँ सौंपने या हटाने की अनुमति देता है।</value>
   </data>
   <data name="Allows creating, editing, and deleting any draft post. Cannot publish, unpublish, edit, or delete published posts." xml:space="preserve">
-    <value>ड्राफ्ट पोस्ट बनाने और संपादित करने की अनुमति देता है। प्रकाशित नहीं कर सकता।</value>
+    <value>किसी भी ड्राफ्ट पोस्ट को बनाने, संपादित करने और हटाने की अनुमति देता है। प्रकाशित पोस्ट को प्रकाशित, अप्रकाशित, संपादित या हटा नहीं सकता।</value>
   </data>
   <data name="Allows creating, editing, and publishing blog posts." xml:space="preserve">
     <value>ब्लॉग पोस्ट बनाने, संपादित करने और प्रकाशित करने की अनुमति देता है।</value>
@@ -88,7 +87,7 @@
     <value>उपयोगकर्ताओं को भूमिकाएँ नियत करें</value>
   </data>
   <data name="Create, Edit, and Delete Any Draft" xml:space="preserve">
-    <value>मसौदे बनाएं या संपादित करें</value>
+    <value>किसी भी ड्राफ्ट को बनाएँ, संपादित करें और हटाएँ</value>
   </data>
   <data name="Create, Edit, and Publish Any Post" xml:space="preserve">
     <value>किसी भी पोस्ट को बनाएं, संपादित करें और प्रकाशित करें</value>

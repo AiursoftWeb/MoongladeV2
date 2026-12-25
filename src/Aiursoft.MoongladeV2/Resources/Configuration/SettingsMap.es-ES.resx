@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -130,7 +129,7 @@
     <value>Punto final de chat de OpenAI</value>
   </data>
   <data name="OpenAI-compatible chat completions endpoint used for post translation. E.g. https://ollama.example.com/v1/chat/completions. Leave empty to disable AI translation." xml:space="preserve">
-    <value>Punto final de completados de chat compatible con OpenAI utilizado para la traducción posterior. Por ejemplo, https://ollama.example.com/v1/chat/completions. Déjelo vacío para desactivar la traducción con IA.</value>
+    <value>Punto de conexión de chat completions compatible con OpenAI utilizado para la traducción de entradas. P. ej., https://ollama.example.com/v1/chat/completions. Déjalo vacío para desactivar la traducción con IA.</value>
   </data>
   <data name="Optional administrator guidance for the Blog Assistant. It can refine style or scope, but cannot override grounded-answer, citation, or safety rules." xml:space="preserve">
     <value>Orientación opcional del administrador para el Asistente de Blog. Puede refinar el estilo o el alcance, pero no puede anular las reglas de respuesta fundamentada, citas o seguridad.</value>
