@@ -568,6 +568,148 @@ public sealed class BlogAgentBackendTests
         Assert.IsTrue(logs.Contains("sensitive-tool-secret", StringComparison.Ordinal));
     }
 
+    [TestMethod]
+    public async Task SearchPostsTool_FindsTailRareTerm_IgnoresStopWords_AndHandlesMixedScript()
+    {
+        var (db, _, vectorSearch) = CreateContext(nameof(SearchPostsTool_FindsTailRareTerm_IgnoresStopWords_AndHandlesMixedScript));
+        await using var _ = db;
+        var (published, _) = await SeedPostsAsync(db);
+
+        var repeatedIntro = new StringBuilder();
+        repeatedIntro.AppendLine("## Overview");
+        for (var i = 0; i < 18; i++)
+        {
+            repeatedIntro.AppendLine($"The kernel tuning guide explains what we can configure for desktop performance paragraph {i}.");
+        }
+        repeatedIntro.AppendLine(new string('x', 2200));
+        repeatedIntro.AppendLine("## Memory Tuning");
+        repeatedIntro.AppendLine("We intentionally keep MGLRU disabled because of latency spike 11111-11111-11111-11111 on older GPUs.");
+        published.Content = repeatedIntro.ToString();
+        await db.SaveChangesAsync();
+
+        var searchTool = new DocumentSearchAgentTool(db, vectorSearch, new HttpContextAccessor());
+        searchTool.ConfigureExecution(0, "en-US", string.Empty);
+
+        var rareResult = await searchTool.ExecuteAsync(
+            new JObject { ["query"] = "what can we do about the 11111-11111-11111-11111 kernel" },
+            CancellationToken.None);
+        var rareExcerpt = ((JArray)rareResult["results"]!)[0]["excerpt"]!.Value<string>()!;
+        Assert.Contains("11111-11111-11111-11111", rareExcerpt);
+
+        var mixedResult = await searchTool.ExecuteAsync(
+            new JObject { ["query"] = "为什么不开MGLRU" },
+            CancellationToken.None);
+        var mixedExcerpt = ((JArray)mixedResult["results"]!)[0]["excerpt"]!.Value<string>()!;
+        Assert.Contains("MGLRU", mixedExcerpt);
+    }
+
+    [TestMethod]
+    public async Task CurrentDocumentContextProvider_PrioritizesTopLevelH2AndRetainsTailSection()
+    {
+        var (db, _, _) = CreateContext(nameof(CurrentDocumentContextProvider_PrioritizesTopLevelH2AndRetainsTailSection));
+        await using var _ = db;
+        var (published, _) = await SeedPostsAsync(db);
+
+        var sb = new StringBuilder();
+        sb.AppendLine("## Early Section");
+        for (var i = 1; i <= 22; i++)
+        {
+            sb.AppendLine($"### Early Subheading {i}");
+            sb.AppendLine("Details.");
+        }
+        sb.AppendLine("## Final Conclusion");
+        sb.AppendLine("Summary notes.");
+        published.Content = sb.ToString();
+        await db.SaveChangesAsync();
+
+        var provider = new CurrentDocumentContextProvider(db);
+        var resolved = await provider.ResolveAsync(published.Id.ToString("D"), "en-US");
+        Assert.IsNotNull(resolved);
+        Assert.AreEqual(CurrentDocumentContextProvider.MaxHeadingCount, resolved.OutlineHeadings.Count);
+        Assert.AreEqual("## Early Section", resolved.OutlineHeadings[0]);
+        Assert.AreEqual("## Final Conclusion", resolved.OutlineHeadings[^1]);
+    }
+
+    [TestMethod]
+    public async Task SearchPostsTool_ReturnsTotalLengthTruncatedAndHeadingsForLongPost()
+    {
+        var (db, _, vectorSearch) = CreateContext(nameof(SearchPostsTool_ReturnsTotalLengthTruncatedAndHeadingsForLongPost));
+        await using var _ = db;
+        var (published, _) = await SeedPostsAsync(db);
+
+        published.Content = "## Intro\n" + new string('A', DocumentSearchAgentTool.ExcerptLength + 600) +
+                            "\n\n## Tail Benchmark\nMeasured ZRAM_TAIL_RESULT_7788.";
+        await db.SaveChangesAsync();
+
+        var searchTool = new DocumentSearchAgentTool(db, vectorSearch, new HttpContextAccessor());
+        searchTool.ConfigureExecution(0, "en-US", string.Empty);
+
+        var result = await searchTool.ExecuteAsync(new JObject { ["query"] = "ZRAM_TAIL_RESULT_7788" }, CancellationToken.None);
+        var item = ((JArray)result["results"]!)[0];
+        Assert.IsTrue(item["truncated"]!.Value<bool>());
+        Assert.AreEqual(published.Content.Length, item["totalLength"]!.Value<int>());
+        var headings = item["headings"]!.Values<string>().ToArray();
+        CollectionAssert.Contains(headings, "## Intro");
+        CollectionAssert.Contains(headings, "## Tail Benchmark");
+        Assert.Contains("ZRAM_TAIL_RESULT_7788", item["excerpt"]!.Value<string>()!);
+    }
+
+    [TestMethod]
+    public async Task ReadPostTool_JumpsToSectionByExactSubstringAndOverlap_FallsBackGracefully_AndValidatesArgs()
+    {
+        var (db, _, vectorSearch) = CreateContext(nameof(ReadPostTool_JumpsToSectionByExactSubstringAndOverlap_FallsBackGracefully_AndValidatesArgs));
+        await using var _ = db;
+        var (published, _) = await SeedPostsAsync(db);
+
+        published.Content = "## Overview\n" + new string('P', 7000) +
+                            "\n\n## Production Kernel Tuning Guide\nTAIL_EXACT_SECTION_MARKER\n\n### Hardware Notes\nNotes.";
+        await db.SaveChangesAsync();
+
+        var searchTool = new DocumentSearchAgentTool(db, vectorSearch, new HttpContextAccessor());
+        searchTool.ConfigureExecution(0, "en-US", string.Empty);
+        var readTool = new ReadPostAgentTool(db, searchTool);
+
+        var exact = await readTool.ExecuteAsync(
+            new JObject { ["postId"] = published.Id.ToString("D"), ["section"] = "Production Kernel Tuning Guide" },
+            CancellationToken.None);
+        Assert.IsTrue(exact["matchedSection"]!.Value<bool>());
+        Assert.Contains("TAIL_EXACT_SECTION_MARKER", exact["content"]!.Value<string>()!);
+        CollectionAssert.Contains(exact["headings"]!.Values<string>().ToArray(), "## Production Kernel Tuning Guide");
+
+        var substring = await readTool.ExecuteAsync(
+            new JObject { ["postId"] = published.Id.ToString("D"), ["section"] = "Kernel Tuning" },
+            CancellationToken.None);
+        Assert.IsTrue(substring["matchedSection"]!.Value<bool>());
+        Assert.Contains("TAIL_EXACT_SECTION_MARKER", substring["content"]!.Value<string>()!);
+
+        var overlap = await readTool.ExecuteAsync(
+            new JObject { ["postId"] = published.Id.ToString("D"), ["section"] = "Guide about Kernel Production" },
+            CancellationToken.None);
+        Assert.IsTrue(overlap["matchedSection"]!.Value<bool>());
+        Assert.Contains("TAIL_EXACT_SECTION_MARKER", overlap["content"]!.Value<string>()!);
+
+        var missing = await readTool.ExecuteAsync(
+            new JObject { ["postId"] = published.Id.ToString("D"), ["section"] = "Nonexistent Banana Chapter" },
+            CancellationToken.None);
+        Assert.IsFalse(missing["matchedSection"]!.Value<bool>());
+        Assert.AreEqual(0, missing["offset"]!.Value<int>());
+
+        await Assert.ThrowsExactlyAsync<ArgumentException>(async () =>
+            await readTool.ExecuteAsync(
+                new JObject { ["postId"] = published.Id.ToString("D"), ["section"] = "   " },
+                CancellationToken.None));
+
+        await Assert.ThrowsExactlyAsync<ArgumentException>(async () =>
+            await readTool.ExecuteAsync(
+                new JObject { ["postId"] = published.Id.ToString("D"), ["section"] = new string('s', 201) },
+                CancellationToken.None));
+
+        await Assert.ThrowsExactlyAsync<ArgumentException>(async () =>
+            await readTool.ExecuteAsync(
+                new JObject { ["postId"] = published.Id.ToString("D"), ["unexpected"] = true },
+                CancellationToken.None));
+    }
+
     private sealed class CapturingLogger<T> : ILogger<T>
     {
         public List<string> Messages { get; } = [];
