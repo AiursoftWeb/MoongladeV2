@@ -25,7 +25,7 @@
     <value>关于 MoongladeV2</value>
   </data>
   <data name="Always create a personal fork before submitting PRs." xml:space="preserve">
-    <value>提交拉取请求前，请先创建个人分支。</value>
+    <value>提交拉取请求前，请先创建个人 Fork。</value>
   </data>
   <data name="and the default password is:" xml:space="preserve">
     <value>和默认密码是：</value>
