@@ -160,7 +160,7 @@ public sealed class ReadPostAgentTool(
             await searchTool.EmitProcessEventAsync(new DocumentProcessEvent(
                 0,
                 callContext.Iteration,
-                DocumentProcessEvent.DocumentationSearch,
+                DocumentProcessEvent.ToolExecution,
                 DocumentProcessEvent.Succeeded,
                 ToolName: Name,
                 Arguments: eventArgs,
