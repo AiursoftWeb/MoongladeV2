@@ -46,8 +46,11 @@
 @RenderBody()
 @if (showFloatingAssistant)
 {
+    var preferDarkAssistant = currentPostId != null &&
+        Context.Request.Cookies[ThemeController.ThemeCookieKey] == true.ToString();
     ViewData["AssistantCurrentDocPath"] = currentPostId;
     ViewData["AssistantCurrentDocTitle"] = currentPostTitle;
+    ViewData["AssistantPreferDark"] = preferDarkAssistant;
     <partial name="_DocumentAssistantWidget" />
 }
 @* ReSharper disable once Razor.SectionNotResolved *@

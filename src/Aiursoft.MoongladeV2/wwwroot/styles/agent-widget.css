@@ -29,7 +29,9 @@
     z-index: 1045;
 }
 
-html[data-bs-theme="dark"] .doc-assistant-root {
+html[data-bs-theme="dark"] .doc-assistant-root,
+body:has(.moonglade-blog-shell.darkmode) .doc-assistant-root,
+.doc-assistant-root.is-dark {
     --da-surface: #1b202c;
     --da-surface-subtle: #222837;
     --da-surface-elevated: #283042;
@@ -1438,11 +1440,15 @@ html[data-bs-theme="dark"] .doc-assistant-root {
     padding: 3px 0;
     resize: none;
     outline: none;
+    overflow-y: hidden;
     scrollbar-width: thin;
 }
 
 .doc-assistant-textarea::placeholder {
     color: var(--da-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .doc-assistant-composer-btns {

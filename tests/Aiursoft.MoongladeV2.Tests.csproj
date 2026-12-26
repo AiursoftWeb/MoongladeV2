@@ -23,6 +23,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="../src/Aiursoft.MoongladeV2/wwwroot/scripts/*.js" TargetPath="wwwroot/scripts/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../src/Aiursoft.MoongladeV2/wwwroot/styles/agent-widget.css" TargetPath="wwwroot/styles/agent-widget.css" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../src/Aiursoft.MoongladeV2/wwwroot/styles/blog.css" TargetPath="wwwroot/styles/blog.css" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../src/Aiursoft.MoongladeV2/wwwroot/styles/uploader.css" TargetPath="wwwroot/styles/uploader.css" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
