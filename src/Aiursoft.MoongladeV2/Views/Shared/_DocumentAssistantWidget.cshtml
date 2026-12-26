@@ -1,6 +1,7 @@
 @{
     var currentDocPath = ViewData["AssistantCurrentDocPath"] as string;
     var currentDocTitle = ViewData["AssistantCurrentDocTitle"] as string;
+    var preferDark = ViewData["AssistantPreferDark"] as bool? ?? false;
     var hasCurrentDoc = !string.IsNullOrWhiteSpace(currentDocPath) && !string.IsNullOrWhiteSpace(currentDocTitle);
     var isAuthenticated = User.Identity?.IsAuthenticated == true;
     var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
@@ -8,7 +9,7 @@
 }
 
 <div id="doc-assistant-widget"
-     class="doc-assistant-root d-print-none"
+     class="doc-assistant-root@(preferDark ? " is-dark" : string.Empty) d-print-none"
      data-current-doc-path="@(currentDocPath ?? string.Empty)"
      data-current-doc-title="@(currentDocTitle ?? string.Empty)">
 
