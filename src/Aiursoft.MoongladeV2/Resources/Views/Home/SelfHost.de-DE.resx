@@ -127,7 +127,7 @@
     <value>Der Standard-Benutzername ist:</value>
   </data>
   <data name="The following script will install/update this app on your Ubuntu server. Supports Ubuntu 25.04." xml:space="preserve">
-    <value>Der folgende Skript installiert oder aktualisiert diese App auf Ihrem Ubuntu-Server. Unterstützt Ubuntu 25.04.</value>
+    <value>Das folgende Skript installiert oder aktualisiert diese App auf Ihrem Ubuntu-Server. Unterstützt Ubuntu 25.04.</value>
   </data>
   <data name="Value" xml:space="preserve">
     <value>Wert</value>

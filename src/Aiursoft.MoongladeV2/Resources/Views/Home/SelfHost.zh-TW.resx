@@ -118,7 +118,7 @@
     <value>手動執行</value>
   </data>
   <data name="Self Host" xml:space="preserve">
-    <value>自行主機</value>
+    <value>自架設</value>
   </data>
   <data name="That will start a web server at http://localhost:5000 and you can test the app." xml:space="preserve">
     <value>這將在 http://localhost:5000 啟動一個網頁伺服器，您就可以測試應用程式了。</value>
