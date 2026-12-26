@@ -569,6 +569,76 @@ public sealed class BlogAgentBackendTests
     }
 
     [TestMethod]
+    public async Task DocumentConversationService_EmitsSucceededToolExecutionEventsForAllThreeBlogTools()
+    {
+        var (db, settings, vectorSearch) = CreateContext(nameof(DocumentConversationService_EmitsSucceededToolExecutionEventsForAllThreeBlogTools));
+        await using var _ = db;
+        var (published, _) = await SeedPostsAsync(db);
+
+        var searchTool = new DocumentSearchAgentTool(db, vectorSearch, new HttpContextAccessor());
+        var readPostTool = new ReadPostAgentTool(db, searchTool);
+        var listRecentTool = new ListRecentPostsAgentTool(db, searchTool);
+        var catalog = new DocumentAgentToolCatalog(searchTool, readPostTool, listRecentTool);
+        var limiter = new AgentRequestLimiter();
+
+        var client = new ScriptedModelClient(
+            _ => new AgentModelResponse(
+                [new ToolCallBlock(new ToolCall("c-search", DocumentSearchAgentTool.Name, new JObject { ["query"] = "Linux Desktops" }))],
+                AgentFinishReason.ToolCalls),
+            _ => new AgentModelResponse(
+                [new ToolCallBlock(new ToolCall("c-read", ReadPostAgentTool.Name, new JObject { ["postId"] = published.Id.ToString("D") }))],
+                AgentFinishReason.ToolCalls),
+            _ => new AgentModelResponse(
+                [new ToolCallBlock(new ToolCall("c-list", ListRecentPostsAgentTool.Name, new JObject { ["limit"] = 5 }))],
+                AgentFinishReason.ToolCalls),
+            _ => new AgentModelResponse(
+                [new TextBlock("Immutable snapshots and automatic updates keep the desktop reliable [D1].")]));
+
+        var runner = AgentRunnerFactory.CreateBounded(client);
+        var answerService = new GroundedDocumentAnswerService(runner, catalog, searchTool, limiter, settings);
+
+        var services = new ServiceCollection();
+        services.AddScoped<IDocumentTurnExecutor>(_ => answerService);
+        await using var provider = services.BuildServiceProvider();
+
+        var queue = new ImmediateQueue();
+        using var conversationService = new DocumentConversationService(
+            queue,
+            provider.GetRequiredService<IServiceScopeFactory>(),
+            limiter,
+            new FakeHostApplicationLifetime(),
+            TimeProvider.System,
+            NullLogger<DocumentConversationService>.Instance);
+
+        var admission = await conversationService.SendAsync("user-timeline", "Tell me about Linux desktops and recent posts.", null, "en-US", string.Empty, CancellationToken.None);
+        Assert.IsNull(admission.Error);
+        await Task.WhenAll(queue.Pending);
+
+        var snapshot = conversationService.Status("user-timeline", admission.ConversationId!.Value)!;
+        Assert.AreEqual("Completed", snapshot.State);
+        var assistant = snapshot.Messages.Single(m => m.Role == "assistant");
+        Assert.IsNotNull(assistant.ProcessEvents);
+
+        foreach (var expectedTool in new[] { DocumentSearchAgentTool.Name, ReadPostAgentTool.Name, ListRecentPostsAgentTool.Name })
+        {
+            var proposed = assistant.ProcessEvents!.FirstOrDefault(e =>
+                e.Kind == DocumentProcessEvent.ToolCall &&
+                e.Status == DocumentProcessEvent.Proposed &&
+                e.ToolName == expectedTool);
+            Assert.IsNotNull(proposed, $"Expected ToolCall Proposed event for '{expectedTool}'.");
+
+            var succeeded = assistant.ProcessEvents!.FirstOrDefault(e =>
+                e.Kind == DocumentProcessEvent.ToolExecution &&
+                e.Status == DocumentProcessEvent.Succeeded &&
+                e.ToolName == expectedTool);
+            Assert.IsNotNull(succeeded, $"Expected ToolExecution Succeeded event for '{expectedTool}'.");
+            Assert.IsNotNull(succeeded.ResultCount, $"Expected ResultCount on '{expectedTool}' summary event.");
+            Assert.IsNotNull(succeeded.Citations, $"Expected Citations on '{expectedTool}' summary event.");
+            Assert.IsTrue(succeeded.Citations!.Count >= 1, $"Expected at least 1 citation on '{expectedTool}' summary event.");
+        }
+    }
+
+    [TestMethod]
     public async Task SearchPostsTool_FindsTailRareTerm_IgnoresStopWords_AndHandlesMixedScript()
     {
         var (db, _, vectorSearch) = CreateContext(nameof(SearchPostsTool_FindsTailRareTerm_IgnoresStopWords_AndHandlesMixedScript));

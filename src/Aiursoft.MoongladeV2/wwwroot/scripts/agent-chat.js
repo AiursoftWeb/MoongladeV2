@@ -866,7 +866,7 @@
                     if (path && !step.path) step.path = path;
                     if (section && !step.section) step.section = section;
                     if (typeof ev.ResultCount === 'number') step.resultCount = ev.ResultCount;
-                    if (ev.Status === 'Started') {
+                    if (ev.Status === 'Started' && isLive) {
                         step.status = 'active';
                     } else if (ev.Status === 'Succeeded') {
                         step.status = (ev.ResultCount === 0) ? 'warn' : 'done';

@@ -750,11 +750,14 @@ public sealed class DocumentConversationService : IDisposable
             Sequence = ++conversation.NextProcessSequence
         };
 
+    private static bool IsSupportedPublicTool(string? toolName) =>
+        toolName is DocumentSearchAgentTool.Name or ReadPostAgentTool.Name or ListRecentPostsAgentTool.Name;
+
     private static bool IsPublicSearchSummary(DocumentProcessEvent processEvent) =>
         processEvent.Kind == DocumentProcessEvent.ToolExecution &&
         processEvent.Status == DocumentProcessEvent.Succeeded &&
-        processEvent.ToolName == DocumentSearchAgentTool.Name &&
-        processEvent.ResultCount is >= 0 and <= 5 &&
+        IsSupportedPublicTool(processEvent.ToolName) &&
+        processEvent.ResultCount is >= 0 and <= ListRecentPostsAgentTool.MaxLimit &&
         processEvent.Citations is { Count: <= 5 };
 
     private static DocumentProcessEvent? MapPublicEvent(AgentRunEvent value)
@@ -766,14 +769,24 @@ public sealed class DocumentConversationService : IDisposable
                 new DocumentProcessEvent(value.Sequence, value.Iteration, DocumentProcessEvent.ToolCall, DocumentProcessEvent.Proposed,
                     ToolName: DocumentSearchAgentTool.Name, Arguments: arguments,
                     ToolCallId: value.ToolCallId ?? value.ToolCall.Id),
-            AgentRunEventKind.ToolExecutionStarted when value.ToolName == DocumentSearchAgentTool.Name =>
+            AgentRunEventKind.ToolCallProposed when value.ToolName == ReadPostAgentTool.Name && value.ToolCall is not null &&
+                TryGetReadArguments(value.ToolCall.Arguments, out var readArguments) =>
+                new DocumentProcessEvent(value.Sequence, value.Iteration, DocumentProcessEvent.ToolCall, DocumentProcessEvent.Proposed,
+                    ToolName: ReadPostAgentTool.Name, Arguments: readArguments,
+                    ToolCallId: value.ToolCallId ?? value.ToolCall.Id),
+            AgentRunEventKind.ToolCallProposed when value.ToolName == ListRecentPostsAgentTool.Name && value.ToolCall is not null &&
+                TryGetListRecentArguments(value.ToolCall.Arguments, out var listArguments) =>
+                new DocumentProcessEvent(value.Sequence, value.Iteration, DocumentProcessEvent.ToolCall, DocumentProcessEvent.Proposed,
+                    ToolName: ListRecentPostsAgentTool.Name, Arguments: listArguments,
+                    ToolCallId: value.ToolCallId ?? value.ToolCall.Id),
+            AgentRunEventKind.ToolExecutionStarted when IsSupportedPublicTool(value.ToolName) =>
                 new DocumentProcessEvent(value.Sequence, value.Iteration, DocumentProcessEvent.ToolExecution, DocumentProcessEvent.Started,
-                    ToolName: DocumentSearchAgentTool.Name, ToolCallId: value.ToolCallId),
-            AgentRunEventKind.ToolExecutionCompleted when value.ToolName == DocumentSearchAgentTool.Name &&
+                    ToolName: value.ToolName, ToolCallId: value.ToolCallId),
+            AgentRunEventKind.ToolExecutionCompleted when IsSupportedPublicTool(value.ToolName) &&
                 value.ToolOutcome is not ToolOutcome.Succeeded && value.ToolOutcome is not null =>
                 new DocumentProcessEvent(value.Sequence, value.Iteration, DocumentProcessEvent.ToolExecution,
                     value.ToolOutcome == ToolOutcome.Deferred ? DocumentProcessEvent.Deferred : DocumentProcessEvent.Failed,
-                    ToolName: DocumentSearchAgentTool.Name, ToolCallId: value.ToolCallId),
+                    ToolName: value.ToolName, ToolCallId: value.ToolCallId),
             _ => null
         };
     }
@@ -786,6 +799,70 @@ public sealed class DocumentConversationService : IDisposable
         var value = query.Value<string>();
         if (string.IsNullOrWhiteSpace(value) || value.Length > 500) return false;
         arguments = new JObject { ["query"] = value };
+        return true;
+    }
+
+    private static bool TryGetReadArguments(JToken raw, out JToken arguments)
+    {
+        arguments = default!;
+        if (raw is not JObject obj) return false;
+        foreach (var prop in obj.Properties())
+        {
+            if (prop.Name is not ("postId" or "section" or "offset")) return false;
+        }
+
+        if (obj.Property("postId")?.Value is not JValue { Type: JTokenType.String } postIdToken) return false;
+        var postId = postIdToken.Value<string>()?.Trim();
+        if (string.IsNullOrWhiteSpace(postId) || postId.Length > 64) return false;
+
+        var cleaned = new JObject { ["postId"] = postId };
+        if (obj.TryGetValue("section", out var sectionToken))
+        {
+            if (sectionToken is not JValue { Type: JTokenType.String }) return false;
+            var section = sectionToken.Value<string>()?.Trim();
+            if (string.IsNullOrWhiteSpace(section) || section.Length > 200) return false;
+            cleaned["section"] = section;
+        }
+
+        if (obj.TryGetValue("offset", out var offsetToken))
+        {
+            if (offsetToken is not JValue { Type: JTokenType.Integer }) return false;
+            var offset = offsetToken.Value<int>();
+            if (offset < 0) return false;
+            cleaned["offset"] = offset;
+        }
+
+        arguments = cleaned;
+        return true;
+    }
+
+    private static bool TryGetListRecentArguments(JToken raw, out JToken arguments)
+    {
+        arguments = default!;
+        if (raw is not JObject obj) return false;
+        foreach (var prop in obj.Properties())
+        {
+            if (prop.Name is not ("limit" or "tag")) return false;
+        }
+
+        var cleaned = new JObject();
+        if (obj.TryGetValue("limit", out var limitToken))
+        {
+            if (limitToken is not JValue { Type: JTokenType.Integer }) return false;
+            var limit = limitToken.Value<int>();
+            if (limit < 1 || limit > ListRecentPostsAgentTool.MaxLimit) return false;
+            cleaned["limit"] = limit;
+        }
+
+        if (obj.TryGetValue("tag", out var tagToken))
+        {
+            if (tagToken is not JValue { Type: JTokenType.String }) return false;
+            var tag = tagToken.Value<string>()?.Trim() ?? string.Empty;
+            if (tag.Length > 100) return false;
+            cleaned["tag"] = tag;
+        }
+
+        arguments = cleaned;
         return true;
     }
 

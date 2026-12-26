@@ -130,7 +130,7 @@ public sealed class ListRecentPostsAgentTool(
             await searchTool.EmitProcessEventAsync(new DocumentProcessEvent(
                 0,
                 callContext.Iteration,
-                DocumentProcessEvent.DocumentationSearch,
+                DocumentProcessEvent.ToolExecution,
                 DocumentProcessEvent.Succeeded,
                 ToolName: Name,
                 Arguments: new JObject
@@ -139,7 +139,7 @@ public sealed class ListRecentPostsAgentTool(
                     ["tag"] = tagFilter ?? string.Empty
                 },
                 ResultCount: selected.Count,
-                Citations: foundCitations.ToArray(),
+                Citations: foundCitations.Take(5).ToArray(),
                 ToolCallId: callContext.ToolCallId), cancellationToken);
 
             return new JObject

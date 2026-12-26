@@ -191,7 +191,7 @@ public sealed class DocumentSearchAgentTool(
                 await processObserver(new DocumentProcessEvent(
                     0,
                     callContext.Iteration,
-                    DocumentProcessEvent.DocumentationSearch,
+                    DocumentProcessEvent.ToolExecution,
                     DocumentProcessEvent.Succeeded,
                     ToolName: Name,
                     Arguments: new JObject { ["query"] = query },
