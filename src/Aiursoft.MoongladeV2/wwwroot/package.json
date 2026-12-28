@@ -6,7 +6,7 @@
   "license": "MIT",
   "dependencies": {
     "@aiursoft/uistack": "^2.0.48",
-    "@aiursoft/uistack-markdown-ui": "1.2.39",
+    "@aiursoft/uistack-markdown-ui": "1.2.40",
     "@fontsource/cascadia-code": "5.3.1",
     "@highlightjs/cdn-assets": "^11.13.0",
     "codemirror": "^5.65.21",
