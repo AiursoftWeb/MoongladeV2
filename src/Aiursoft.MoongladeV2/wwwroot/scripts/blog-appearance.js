@@ -18,6 +18,7 @@
         const mode = root.dataset.bsTheme;
         document.querySelector('.blog-theme')?.setAttribute('aria-pressed', String(mode === 'dark'));
         document.getElementById('blog-system-theme')?.setAttribute('aria-pressed', String(followSystem));
+        document.getElementById('doc-assistant-widget')?.classList.toggle('is-dark', mode === 'dark');
         document.querySelectorAll('[data-code-theme]').forEach(style => {
             style.media = style.dataset.codeTheme === mode ? 'all' : 'not all';
         });

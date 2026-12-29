@@ -76,7 +76,8 @@ public sealed class FloatingAssistantDarkPostTests : BrowserTestBase
             Assert.IsNotNull(response);
             Assert.IsTrue(response.Ok, $"Expected HTTP 200 for post page, got {response.Status}.");
 
-            await Expect(Page.Locator("main.moonglade-blog-shell.darkmode")).ToBeVisibleAsync();
+            await Expect(Page.Locator("html")).ToHaveAttributeAsync("data-bs-theme", "dark");
+            await Expect(Page.Locator("article.article-post-slug")).ToBeVisibleAsync();
             await Expect(Page.Locator("#doc-assistant-widget")).ToHaveClassAsync(new Regex("\\bis-dark\\b"));
 
             await Page.Locator("#doc-assistant-toggle").ClickAsync();
