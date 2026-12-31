@@ -66,6 +66,9 @@
   <data name="My documents" xml:space="preserve">
     <value>मेरे दस्तावेज़</value>
   </data>
+  <data name="Privacy Policy" xml:space="preserve">
+    <value>गोपनीयता नीति</value>
+  </data>
   <data name="Project" xml:space="preserve">
     <value>प्रोजेक्ट</value>
   </data>
@@ -91,7 +94,4 @@
     <value>टैग्स</value>
   </data>
 
-  <data name="Privacy Policy" xml:space="preserve">
-    <value>गोपनीयता नीति</value>
-  </data>
 </root>

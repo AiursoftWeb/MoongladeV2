@@ -66,6 +66,9 @@
   <data name="My documents" xml:space="preserve">
     <value>Мої документи</value>
   </data>
+  <data name="Privacy Policy" xml:space="preserve">
+    <value>Політика конфіденційності</value>
+  </data>
   <data name="Project" xml:space="preserve">
     <value>Проєкт</value>
   </data>
@@ -91,7 +94,4 @@
     <value>Теги</value>
   </data>
 
-  <data name="Privacy Policy" xml:space="preserve">
-    <value>Політика конфіденційності</value>
-  </data>
 </root>

@@ -66,6 +66,9 @@
   <data name="My documents" xml:space="preserve">
     <value>我的文档</value>
   </data>
+  <data name="Privacy Policy" xml:space="preserve">
+    <value>隐私政策</value>
+  </data>
   <data name="Project" xml:space="preserve">
     <value>项目</value>
   </data>
@@ -91,7 +94,4 @@
     <value>标签</value>
   </data>
 
-  <data name="Privacy Policy" xml:space="preserve">
-    <value>隐私政策</value>
-  </data>
 </root>
