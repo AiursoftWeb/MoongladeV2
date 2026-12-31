@@ -66,6 +66,9 @@
   <data name="My documents" xml:space="preserve">
     <value>مستنداتي</value>
   </data>
+  <data name="Privacy Policy" xml:space="preserve">
+    <value>سياسة الخصوصية</value>
+  </data>
   <data name="Project" xml:space="preserve">
     <value>المشروع</value>
   </data>
@@ -91,7 +94,4 @@
     <value>الوسوم</value>
   </data>
 
-  <data name="Privacy Policy" xml:space="preserve">
-    <value>سياسة الخصوصية</value>
-  </data>
 </root>

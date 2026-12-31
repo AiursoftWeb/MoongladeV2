@@ -66,6 +66,9 @@
   <data name="My documents" xml:space="preserve">
     <value>내 문서</value>
   </data>
+  <data name="Privacy Policy" xml:space="preserve">
+    <value>개인정보 보호정책</value>
+  </data>
   <data name="Project" xml:space="preserve">
     <value>프로젝트</value>
   </data>
@@ -91,7 +94,4 @@
     <value>태그</value>
   </data>
 
-  <data name="Privacy Policy" xml:space="preserve">
-    <value>개인정보 보호정책</value>
-  </data>
 </root>

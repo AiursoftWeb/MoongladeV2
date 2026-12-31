@@ -66,6 +66,9 @@
   <data name="My documents" xml:space="preserve">
     <value>Tài liệu của tôi</value>
   </data>
+  <data name="Privacy Policy" xml:space="preserve">
+    <value>Chính sách Bảo mật</value>
+  </data>
   <data name="Project" xml:space="preserve">
     <value>Dự án</value>
   </data>
@@ -91,7 +94,4 @@
     <value>Thẻ</value>
   </data>
 
-  <data name="Privacy Policy" xml:space="preserve">
-    <value>Chính sách Bảo mật</value>
-  </data>
 </root>

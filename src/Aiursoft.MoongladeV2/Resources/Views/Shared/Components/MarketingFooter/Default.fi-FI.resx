@@ -66,6 +66,9 @@
   <data name="My documents" xml:space="preserve">
     <value>Omat dokumentit</value>
   </data>
+  <data name="Privacy Policy" xml:space="preserve">
+    <value>Tietosuojaseloste</value>
+  </data>
   <data name="Project" xml:space="preserve">
     <value>Projekti</value>
   </data>
@@ -91,7 +94,4 @@
     <value>Tagit</value>
   </data>
 
-  <data name="Privacy Policy" xml:space="preserve">
-    <value>Tietosuojaseloste</value>
-  </data>
 </root>

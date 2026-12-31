@@ -39,6 +39,9 @@
   <data name="My documents" xml:space="preserve">
     <value>Moji dokumenti</value>
   </data>
+  <data name="Privacy Policy" xml:space="preserve">
+    <value>Politika privatnosti</value>
+  </data>
   <data name="RSS Feed" xml:space="preserve">
     <value>RSS feed</value>
   </data>
@@ -49,7 +52,4 @@
     <value>Oznake</value>
   </data>
 
-  <data name="Privacy Policy" xml:space="preserve">
-    <value>Politika privatnosti</value>
-  </data>
 </root>

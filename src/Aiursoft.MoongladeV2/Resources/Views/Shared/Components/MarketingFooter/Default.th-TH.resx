@@ -66,6 +66,9 @@
   <data name="My documents" xml:space="preserve">
     <value>เอกสารของฉัน</value>
   </data>
+  <data name="Privacy Policy" xml:space="preserve">
+    <value>นโยบายความเป็นส่วนตัว</value>
+  </data>
   <data name="Project" xml:space="preserve">
     <value>โครงการ</value>
   </data>
@@ -91,7 +94,4 @@
     <value>แท็ก</value>
   </data>
 
-  <data name="Privacy Policy" xml:space="preserve">
-    <value>นโยบายความเป็นส่วนตัว</value>
-  </data>
 </root>
