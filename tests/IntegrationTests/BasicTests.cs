@@ -240,4 +240,14 @@ await PostForm("/Account/LogOff", new Dictionary<string, string>(), includeToken
         Assert.Contains(newUserName, html);
         Assert.DoesNotContain(originalUserName, html);
     }
+
+    [TestMethod]
+    public async Task FooterContainsAiursoftPrivacyPolicyLinkTest()
+    {
+        var response = await Http.GetAsync("/");
+        response.EnsureSuccessStatusCode();
+        var html = await response.Content.ReadAsStringAsync();
+        Assert.Contains("href=\"https://www.aiursoft.com/privacy\"", html);
+        Assert.Contains("Privacy Policy", html);
+    }
 }
